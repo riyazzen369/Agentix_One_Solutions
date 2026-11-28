@@ -11,4 +11,5 @@
 - Fonts: `next/font/local` latin files + tiny ₹ subsets in `src/app/fonts/`.
 - Motion: page fade via `app/template.tsx`, CSS scroll-progress bar, staggered reveals; all disabled under prefers-reduced-motion.
 - Keep prices/policy wording identical across `site.ts`, `pricing.ts`, `legal.ts`, `agreement.ts`.
+- Claude Code plugin `minimalist-entrepreneur` (github.com/slavingia/skills, 10 business-advice skills: /find-community /validate-idea /mvp /processize /first-customers /pricing /marketing-plan /grow-sustainably /company-values /minimalist-review) is enabled for this repo via `.claude/settings.json`. Advice only — never changes site prices/policy wording without the owner's say-so.
 - Verify with `npm run lint && npm run typecheck && npm run build`.
