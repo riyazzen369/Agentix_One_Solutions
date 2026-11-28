@@ -13,7 +13,7 @@ import { applyServices } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "Services — Websites, Apps, AI Chatbots & Automation",
-  description: "Website development in Bengaluru, AI chatbot development, workflow automation, LinkedIn outreach, cold-call AI agents, payment follow-up automation and SOW documentation.",
+  description: "Website development in Bengaluru, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up automation.",
   path: "/services",
 });
 

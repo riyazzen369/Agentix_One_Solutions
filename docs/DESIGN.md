@@ -47,7 +47,7 @@ Rules: yellow dominates; black for type and borders; slate only for secondary co
 Hexagon built from a purple **"A"** and a white **"1"**, with a wordmark **AGENTIX** over **ONE SOLUTION**.
 
 - Geometry is a single source of truth in `src/lib/logo-paths.ts` (viewBox 200×200), used by `LogoMark.tsx`, the favicon, the share image and the exported brand files.
-- Files in `public/brand/`: `agentix-mark.svg` (scalable mark), `agentix-logo-dark.png` and `agentix-logo-yellow.png` (1600×1600 full lockups).
+- Files in `public/brand/`: `agentix-mark.svg` (scalable mark), `agentix-logo-dark.webp` and `agentix-logo-yellow.webp` (1600×1600 full lockups, WebP).
 - In the navbar the mark sits in a dark rounded tile so the white parts stay visible on yellow; in the footer and mobile menu the words are lemon with "ONE SOLUTION" in lavender.
 - The mark was redrawn by hand from the owner's original reference image (since removed from the repo) — close, not pixel-identical. Replace `logo-paths.ts` and the brand files if an original vector is supplied.
 

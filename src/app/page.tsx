@@ -16,7 +16,7 @@ import { TrustStrip } from "@/components/TrustStrip";
 export const metadata: Metadata = {
   ...pageMeta({
     title: "AI Agency in Bengaluru — Websites, AI Chatbots & Automation",
-    description: "Agentix One Solution is an AI automation agency in Bengaluru building websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-ups.",
+    description: "Agentix One Solution is a Bengaluru AI agency building websites, apps, AI chatbots, workflow automation, LinkedIn outreach and cold-call AI agents.",
     path: "/",
   }),
   title: { absolute: "Agentix One Solution — AI Agency in Bengaluru | AI Systems That Work While You Grow" },

@@ -29,6 +29,7 @@ Set in Vercel → Project → **Settings → Environment Variables** (Production
 | `SUPABASE_URL` | secret | `https://kgujijfpoucohmtlrbzn.supabase.co` (client sign-off database) |
 | `SUPABASE_PUBLISHABLE_KEY` | secret | Set in Vercel. Publishable key of the Agentix Supabase project; INSERT-only by row-level security. Get it from Supabase → Project Settings → API Keys |
 | `CONTACT_FROM_EMAIL` | secret | **Not set yet.** e.g. `Agentix Leads <leads@yourdomain.com>` on a domain verified in Resend |
+| `GOOGLE_SITE_VERIFICATION` | optional | Token from Search Console → "HTML tag" verification. Rendered as `<meta name="google-site-verification">`; omitted when unset |
 
 `NEXT_PUBLIC_*` values are embedded in the built pages, so **redeploy after changing them**.
 
@@ -109,3 +110,9 @@ Vercel builds each push (typically 1–3 minutes; builds may wait in a queue on 
 - Footer and Contact show the right email, phone, hours and LinkedIn link.
 - "Book free call" opens the lead form; a test lead arrives by email (once Resend is configured).
 - Mobile: menu opens, sticky "Book free call" bar visible, no horizontal scroll.
+
+## Search Console
+
+1. Add the property at https://search.google.com/search-console (URL-prefix: `https://agentixonesolutions.vercel.app`).
+2. Verify with the **HTML tag** method: copy only the `content` value into Vercel as `GOOGLE_SITE_VERIFICATION`, redeploy, then click Verify.
+3. Sitemaps → submit `sitemap.xml`. Check Pages → Indexing for any excluded URLs.

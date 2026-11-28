@@ -11,7 +11,7 @@ import { Button } from "@/components/Button";
 
 export const metadata: Metadata = pageMeta({
   title: "SOW & Legal Documentation",
-  description: "Every Agentix One Solution project starts with a clear Statement of Work covering scope, deliverables, timelines, payments, IP ownership, confidentiality and cancellation terms.",
+  description: "Every Agentix One Solution project starts with a clear Statement of Work: scope, deliverables, timelines, payments, IP, confidentiality and cancellation.",
   path: "/sow-legal",
 });
 

@@ -13,7 +13,7 @@ import { applyAutomations } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "AI Automations — Workflow, WhatsApp, LinkedIn & Payment Follow-Up",
-  description: "Workflow automation agency in India: lead qualification, WhatsApp follow-ups, CRM and Sheets automation, appointment booking, payment follow-up automation, LinkedIn outreach and cold-call AI agents.",
+  description: "Workflow automation agency in India: lead qualification, WhatsApp follow-ups, CRM and Sheets automation, booking, payment follow-ups and outreach.",
   path: "/ai-automations",
 });
 

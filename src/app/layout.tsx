@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { StickyMobileCTA } from "@/components/StickyMobileCTA";
 import { LeadModalProvider } from "@/components/LeadModal";
 import { RevealObserver } from "@/components/RevealObserver";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { OfferBanner } from "@/components/OfferBanner";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: site.locale, type: "website", url: "/", title: site.name, description: site.description },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
   formatDetection: { telephone: false },
+  // Search Console "HTML tag" verification: set GOOGLE_SITE_VERIFICATION in Vercel (omitted when unset).
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: "#FFF21A", width: "device-width", initialScale: 1 };
@@ -49,7 +52,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LeadModalProvider>
           <OfferBanner />
           <Navbar />
-          <main id="main">{children}</main>
+          <main id="main">
+            <Breadcrumbs />
+            {children}
+          </main>
           <Footer />
           <StickyMobileCTA />
         </LeadModalProvider>
