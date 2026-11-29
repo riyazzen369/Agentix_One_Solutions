@@ -11,5 +11,11 @@
 - Fonts: `next/font/local` latin files + tiny ₹ subsets in `src/app/fonts/`.
 - Motion: page fade via `app/template.tsx`, CSS scroll-progress bar, staggered reveals; all disabled under prefers-reduced-motion.
 - Keep prices/policy wording identical across `site.ts`, `pricing.ts`, `legal.ts`, `agreement.ts`.
-- Claude Code plugin `minimalist-entrepreneur` (github.com/slavingia/skills, 10 business-advice skills: /find-community /validate-idea /mvp /processize /first-customers /pricing /marketing-plan /grow-sustainably /company-values /minimalist-review) is enabled for this repo via `.claude/settings.json`. Advice only — never changes site prices/policy wording without the owner's say-so.
+- **Default for website building:** the `minimalist-entrepreneur` plugin (github.com/slavingia/skills, enabled in `.claude/settings.json`) is applied BEFORE building or changing the site — invoke the matching skill, give its advice in 1–2 lines, then build:
+  - new page/section/feature or scope question → `/minimalist-review` + `/mvp` (smallest useful version, manual-first)
+  - pricing, plans, offers → `/pricing` (proposals only)
+  - home/services/contact/CTAs/lead flow → `/first-customers` (`/validate-idea` for a new offering)
+  - blog, content, SEO/marketing pages → `/marketing-plan`
+  - about/values copy → `/company-values`; paid tools, hiring, spend → `/grow-sustainably`
+  Skills are advice only. This file's rules win on conflict: never change prices/policy wording without the owner's say-so, never invent clients/metrics, and keep design/code work on the usual tools.
 - Verify with `npm run lint && npm run typecheck && npm run build`.
