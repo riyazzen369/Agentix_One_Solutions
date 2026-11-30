@@ -2,9 +2,13 @@
   "extraKnownMarketplaces": {
     "minimalist-entrepreneur": {
       "source": { "source": "github", "repo": "slavingia/skills" }
+    },
+    "i-have-adhd": {
+      "source": { "source": "github", "repo": "ayghri/i-have-adhd" }
     }
   },
   "enabledPlugins": {
-    "minimalist-entrepreneur@minimalist-entrepreneur": true
+    "minimalist-entrepreneur@minimalist-entrepreneur": true,
+    "i-have-adhd@i-have-adhd": true
   }
 }

@@ -18,4 +18,5 @@
   - blog, content, SEO/marketing pages → `/marketing-plan`
   - about/values copy → `/company-values`; paid tools, hiring, spend → `/grow-sustainably`
   Skills are advice only. This file's rules win on conflict: never change prices/policy wording without the owner's say-so, never invent clients/metrics, and keep design/code work on the usual tools.
+- Plugin `i-have-adhd` (github.com/ayghri/i-have-adhd) is installed in MANUAL mode via `.claude/settings.json`: it only changes reply style (action first, numbered steps, no tangents) when the owner types `/i-have-adhd`. Not always-on; don't apply it otherwise.
 - Verify with `npm run lint && npm run typecheck && npm run build`.
