@@ -9,7 +9,7 @@ import { buttonClass } from "@/components/Button";
 
 export const metadata: Metadata = pageMeta({
   title: "Our Process — From Free AI Growth Call to Launch",
-  description: "How Agentix One Solution works: free AI growth call, AI opportunity audit, written scope and SOW, build and integration, then launch, training and optimization.",
+  description: "How Agentix One Solutions works: free AI growth call, AI opportunity audit, written scope and SOW, build and integration, then launch, training and optimization.",
   path: "/process",
 });
 
@@ -29,14 +29,14 @@ export default function ProcessPage() {
       <section className="container py-16 sm:py-20" aria-label="Process steps">
         <ProcessSteps detailed headingAs="h2" />
       </section>
-      <section aria-labelledby="principles" className="border-y-2 border-ink bg-alabaster">
+      <section aria-labelledby="principles" className="border-y border-line bg-surface">
         <div className="container py-16 sm:py-20">
           <SectionHeading id="principles" eyebrow="Principles" title="What you can expect" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p) => (
-              <div key={p.t} data-reveal className="rounded-brut border-2 border-ink bg-white p-6">
+              <div key={p.t} data-reveal className="rounded-brut border border-line bg-surface-2 p-6">
                 <h3 className="text-xl">{p.t}</h3>
-                <p className="mt-2 text-[15px] text-ink/80">{p.d}</p>
+                <p className="mt-2 text-[15px] text-fg/80">{p.d}</p>
               </div>
             ))}
           </div>

@@ -33,7 +33,7 @@ export function LoginForm() {
         <label htmlFor="admin-password" className="mb-1.5 block text-sm font-semibold">Password</label>
         <input id="admin-password" name="password" type="password" autoComplete="current-password" required className="field" />
       </div>
-      {error && <p role="alert" className="rounded-lg border-2 border-ink bg-alabaster p-3 text-sm font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-lg border border-line bg-surface p-3 text-sm font-medium text-red-400">{error}</p>}
       <button type="submit" disabled={busy} className={buttonClass("primary", "w-full disabled:opacity-70")}>
         {busy ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}
         {busy ? "Signing in…" : "Sign in"}

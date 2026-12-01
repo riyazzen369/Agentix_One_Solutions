@@ -1,4 +1,4 @@
-import { whatsappHref } from "@/content/site";
+import { mailtoSupport } from "@/content/site";
 import { Button, buttonClass } from "./Button";
 import { LeadButton } from "./LeadModal";
 
@@ -11,16 +11,14 @@ export function CTASection({
 }: Props) {
   return (
     <section aria-labelledby="cta-title" className="container py-16 sm:py-24">
-      <div data-reveal className="on-dark relative overflow-hidden rounded-[22px] border-2 border-ink bg-ink p-8 text-lemon shadow-brut-lg sm:p-14">
-        <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rotate-12 rounded-[32px] border-2 border-lemon bg-lavender sm:h-64 sm:w-64" />
+      <div data-reveal className="on-dark relative overflow-hidden rounded-brut border border-teal/40 bg-surface p-8 text-fg shadow-glow sm:p-14">
+        <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal/15 blur-3xl" />
         <div className="relative max-w-2xl">
           <h2 id="cta-title" className="text-4xl uppercase sm:text-6xl">{title}</h2>
-          <p className="mt-5 text-lg text-lemon/85 sm:text-xl">{text}</p>
+          <p className="mt-5 text-lg text-fg/85 sm:text-xl">{text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <LeadButton className={buttonClass("light")}>{primary}</LeadButton>
-            <Button href={whatsappHref()} variant="secondary" className="border-lemon bg-transparent text-lemon shadow-none hover:shadow-none hover:text-ink">
-              Chat on WhatsApp
-            </Button>
+            <LeadButton className={buttonClass("primary")}>{primary}</LeadButton>
+            <Button href={mailtoSupport()} variant="secondary">Email us</Button>
           </div>
         </div>
       </div>

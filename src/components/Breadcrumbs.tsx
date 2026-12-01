@@ -10,7 +10,7 @@ export function Breadcrumbs() {
   if (!trail) return null;
   return (
     <>
-      <nav aria-label="Breadcrumb" className="no-print border-b-2 border-ink bg-alabaster">
+      <nav aria-label="Breadcrumb" className="no-print border-b border-line bg-surface">
         <ol className="container flex flex-wrap items-center gap-x-2 text-sm">
           {trail.map((c, i) => {
             const last = i === trail.length - 1;
@@ -21,7 +21,7 @@ export function Breadcrumbs() {
                 ) : (
                   <>
                     <Link href={c.href} className="inline-flex min-h-[32px] items-center underline-offset-4 hover:underline">{c.name}</Link>
-                    <span aria-hidden className="text-slate">/</span>
+                    <span aria-hidden className="text-muted">/</span>
                   </>
                 )}
               </li>

@@ -3,7 +3,7 @@ import { z } from "zod";
 export const leadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
   businessName: z.string().trim().min(2, "Please enter your business name").max(120),
-  whatsapp: z
+  phone: z
     .string()
     .trim()
     .regex(/^\+?[\d\s-]+$/, "Use digits only, e.g. +91 98XXXXXXXX")

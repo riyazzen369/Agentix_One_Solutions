@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { leadSchemaChecked, type Lead } from "@/lib/lead-schema";
-import { formOptions, site, whatsappHref, SUCCESS_MSG } from "@/content/site";
+import { formOptions, mailtoSupport, site, SUCCESS_MSG } from "@/content/site";
 import { buttonClass } from "./Button";
 import { cn } from "@/lib/cn";
 
@@ -49,10 +49,12 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
     else delete next[name];
     syncSpend(next, on ? false : firstTime);
   };
+  const [fallbackBody, setFallbackBody] = useState("");
   const total = Object.values(spend).reduce((t, v) => t + (Number(v) || 0), 0);
 
   const onSubmit = async (data: Lead) => {
     setServerError("");
+    setFallbackBody(`Name: ${data.name}\nBusiness: ${data.businessName}\nPhone: ${data.phone}\nService: ${data.service}\n\n${data.message}`);
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
@@ -69,7 +71,7 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
 
   if (status === "success")
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-brut border-2 border-ink bg-mint p-6">
+      <div role="status" className="flex flex-col items-start gap-4 rounded-brut border border-line bg-teal/15 p-6">
         <CheckCircle2 aria-hidden className="h-10 w-10" />
         <p className="font-display text-xl font-bold leading-snug">{SUCCESS_MSG}</p>
         <button type="button" className="link-u font-semibold" onClick={() => setStatus("idle")}>
@@ -87,12 +89,12 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
   });
   const label = (name: FieldName, children: string) => (
     <label htmlFor={id(name)} className="mb-1.5 block text-sm font-semibold">
-      {children} <span aria-hidden className="text-slate">*</span>
+      {children} <span aria-hidden className="text-muted">*</span>
     </label>
   );
   const err = (name: FieldName) =>
     errors[name] ? (
-      <p id={id(`${name}-err`)} className="mt-1.5 text-sm font-medium text-red-700">
+      <p id={id(`${name}-err`)} className="mt-1.5 text-sm font-medium text-red-400">
         {errors[name]?.message}
       </p>
     ) : null;
@@ -121,16 +123,16 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
       <div className={cn("grid gap-4", !compact && "sm:grid-cols-2")}>
         {input("name", "Name", "text", "name")}
         {input("businessName", "Business name", "text", "organization")}
-        {input("whatsapp", "WhatsApp number", "tel", "tel", "+91 98XXXXXXXX")}
+        {input("phone", "Phone number", "tel", "tel", "+91 98XXXXXXXX")}
         {input("email", "Email", "email", "email")}
         {select("businessType", "Business type", formOptions.businessTypes)}
         {select("service", "Service needed", formOptions.services)}
         {select("callType", "Preferred call type", formOptions.callTypes)}
         <fieldset className={cn("min-w-0", !compact && "sm:col-span-2")} aria-describedby={id("spend-help")}>
           <legend className="mb-1 block text-sm font-semibold">
-            What have you paid for before? <span aria-hidden className="text-slate">*</span>
+            What have you paid for before? <span aria-hidden className="text-muted">*</span>
           </legend>
-          <p id={id("spend-help")} className="mb-3 text-xs text-slate">
+          <p id={id("spend-help")} className="mb-3 text-xs text-muted">
             Tick each service you already spent money on, then add roughly how much (₹). Approximate is fine; enter 0 if you don’t remember.
           </p>
           <ul className="space-y-2">
@@ -139,14 +141,14 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
               const amountErr = errors.previousSpend?.[formOptions.pastServices.filter((n) => n in spend).indexOf(name)]?.amount?.message;
               const aid = id(`amount-${i}`);
               return (
-                <li key={`${i}-${name}`} className={cn("rounded-lg border-2 border-ink bg-white", on && "bg-lemon/40")}>
+                <li key={`${i}-${name}`} className={cn("rounded-lg border border-line bg-surface-2", on && "bg-canvas/40")}>
                   <label className="flex min-h-[44px] cursor-pointer items-center gap-3 px-3 py-2 text-[15px] font-medium">
-                    <input type="checkbox" name="used" value={name} checked={on} onChange={(e) => toggleService(name, e.target.checked)} className="h-5 w-5 shrink-0 accent-ink" />
+                    <input type="checkbox" name="used" value={name} checked={on} onChange={(e) => toggleService(name, e.target.checked)} className="h-5 w-5 shrink-0 accent-teal" />
                     {name}
                   </label>
                   {on && (
                     <div className="px-3 pb-3">
-                      <label htmlFor={aid} className="mb-1 block text-xs font-semibold text-slate">
+                      <label htmlFor={aid} className="mb-1 block text-xs font-semibold text-muted">
                         Amount spent on {name} (₹)
                       </label>
                       <div className="flex items-center gap-2">
@@ -166,7 +168,7 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
                         />
                       </div>
                       {amountErr && (
-                        <p id={`${aid}-err`} className="mt-1.5 text-sm font-medium text-red-700">
+                        <p id={`${aid}-err`} className="mt-1.5 text-sm font-medium text-red-400">
                           {amountErr}
                         </p>
                       )}
@@ -175,9 +177,9 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
                 </li>
               );
             })}
-            <li className={cn("rounded-lg border-2 border-ink bg-white", firstTime && "bg-mint/40")}>
+            <li className={cn("rounded-lg border border-line bg-surface-2", firstTime && "bg-teal/10")}>
               <label className="flex min-h-[44px] cursor-pointer items-center gap-3 px-3 py-2 text-[15px] font-medium">
-                <input type="checkbox" name="firstTime" checked={firstTime} onChange={(e) => syncSpend(e.target.checked ? {} : spend, e.target.checked)} className="h-5 w-5 shrink-0 accent-ink" />
+                <input type="checkbox" name="firstTime" checked={firstTime} onChange={(e) => syncSpend(e.target.checked ? {} : spend, e.target.checked)} className="h-5 w-5 shrink-0 accent-teal" />
                 This is my first time — I haven’t paid for these before
               </label>
             </li>
@@ -188,7 +190,7 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
             </p>
           )}
           {(errors.previousSpend?.message || errors.previousSpend?.root?.message) && (
-            <p role="alert" className="mt-1.5 text-sm font-medium text-red-700">
+            <p role="alert" className="mt-1.5 text-sm font-medium text-red-400">
               {errors.previousSpend?.message ?? errors.previousSpend?.root?.message}
             </p>
           )}
@@ -207,13 +209,11 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
       </div>
 
       {status === "error" && (
-        <p role="alert" className="rounded-lg border-2 border-ink bg-alabaster p-3 text-sm font-medium">
+        <p role="alert" className="rounded-lg border border-line bg-surface p-3 text-sm font-medium">
           {serverError}{" "}
-          {site.contact.whatsapp && (
-            <a className="link-u" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-              Message us on WhatsApp instead.
-            </a>
-          )}
+          <a className="link-u" href={mailtoSupport("Enquiry from Agentix One Solutions", fallbackBody)}>
+            Email {site.contact.email} instead.
+          </a>
         </p>
       )}
 
@@ -221,7 +221,7 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
         {isSubmitting ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}
         {isSubmitting ? "Sending…" : "Get my free AI growth plan"}
       </button>
-      <p className="text-xs text-slate">
+      <p className="text-xs text-muted">
         By submitting, you agree to our <a className="link-u" href="/privacy-policy">Privacy Policy</a>. We never sell your data.
       </p>
     </form>

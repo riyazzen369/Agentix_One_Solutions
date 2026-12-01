@@ -1,6 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { normalizePhone, signoffSchema } from "@/lib/signoff-schema";
+import { sameOrigin } from "@/lib/same-origin";
+import { contactFrom, contactTo, emailConfigured, resendKey, supabaseAnonKey, supabaseConfigured, supabaseServiceKey, supabaseUrl } from "@/lib/env";
+import { site } from "@/content/site";
 import { AGREEMENT_HASH, AGREEMENT_VERSION, PROVIDER } from "@/content/signoff";
 
 const hits = new Map<string, number[]>();
@@ -23,23 +26,23 @@ function makeRef() {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-type SignRecord = { ref: string; signedAt: string; fullName: string; whatsapp: string; addressOrPlace: string; userAgent: string };
+type SignRecord = { ref: string; signedAt: string; fullName: string; phone: string; addressOrPlace: string; userAgent: string };
 
-// Insert-only: the publishable key cannot read, change or delete rows (enforced by row-level security).
+// Uses the server-only service key when set; otherwise the public anon key, which row-level security limits to INSERT only.
 async function saveToSupabase(r: SignRecord): Promise<boolean> {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return false;
+  const url = supabaseUrl();
+  const key = supabaseServiceKey() || supabaseAnonKey();
+  if (!supabaseConfigured()) return false;
   try {
-    const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/client_signoffs`, {
+    const res = await fetch(`${url}/rest/v1/client_signoffs`, {
       method: "POST",
       signal: AbortSignal.timeout(8000),
-      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { apikey: key, ...(supabaseServiceKey() ? { Authorization: `Bearer ${key}` } : {}), "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({
         ref: r.ref,
         created_at: r.signedAt,
         full_name: r.fullName,
-        whatsapp: r.whatsapp,
+        phone: r.phone,
         address_or_place: r.addressOrPlace,
         accepted_msa: true,
         accepted_sow: true,
@@ -60,13 +63,15 @@ async function saveToSupabase(r: SignRecord): Promise<boolean> {
 }
 
 async function emailOwner(r: SignRecord): Promise<boolean> {
-  const { RESEND_API_KEY: key, CONTACT_TO_EMAIL: to, CONTACT_FROM_EMAIL: from } = process.env;
-  if (!key || !to || !from) return false;
+  if (!emailConfigured()) return false;
+  const key = resendKey();
+  const from = contactFrom();
+  const to = contactTo();
   const rows: [string, string][] = [
     ["Reference", r.ref],
     ["Signed at (IST)", new Date(r.signedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" })],
     ["Name", r.fullName],
-    ["WhatsApp", r.whatsapp],
+    ["Phone", r.phone],
     ["Business address / place", r.addressOrPlace],
     ["Accepted", "Master Service Agreement; Statement of Work; Data & Platform Compliance Acknowledgement; terms and sign"],
     ["Signature method", "typed name"],
@@ -96,6 +101,8 @@ async function emailOwner(r: SignRecord): Promise<boolean> {
 
 export async function POST(req: NextRequest) {
   const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
+  if (!sameOrigin(req)) return fail("Request not allowed.", 403);
+  if (Number(req.headers.get("content-length") ?? 0) > 20_000) return fail("Request too large.", 413);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) return fail("Too many attempts. Please try again in a few minutes.", 429);
@@ -110,12 +117,12 @@ export async function POST(req: NextRequest) {
   const parsed = signoffSchema.safeParse(body);
   if (!parsed.success) return fail("Please check the form fields and tick all four boxes.");
 
-  const { website, startedAt, fullName, whatsapp, addressOrPlace } = parsed.data;
+  const { website, startedAt, fullName, phone, addressOrPlace } = parsed.data;
   const record: SignRecord = {
     ref: makeRef(),
     signedAt: new Date().toISOString(),
     fullName,
-    whatsapp: normalizePhone(whatsapp),
+    phone: normalizePhone(phone),
     addressOrPlace,
     userAgent: req.headers.get("user-agent") ?? "",
   };
@@ -124,7 +131,7 @@ export async function POST(req: NextRequest) {
   const tooFast = startedAt && Date.now() - Number(startedAt) < 3000;
   if (website || tooFast) return NextResponse.json({ ref: record.ref, signedAt: record.signedAt, version: AGREEMENT_VERSION });
 
-  const configured = !!(process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY) || !!process.env.RESEND_API_KEY;
+  const configured = supabaseConfigured() || emailConfigured();
   if (!configured && process.env.NODE_ENV !== "production") {
     console.info("[signoff] No storage configured — sign-off received:", record);
     return NextResponse.json({ ref: record.ref, signedAt: record.signedAt, version: AGREEMENT_VERSION });
@@ -133,7 +140,7 @@ export async function POST(req: NextRequest) {
   const [saved, emailed] = await Promise.all([saveToSupabase(record), emailOwner(record)]);
   if (!saved && !emailed) {
     console.error("[signoff] Could not store or email the sign-off", record.ref);
-    return fail("We couldn’t record your sign-off right now. Please message us on WhatsApp and we’ll record it for you.", 502);
+    return fail(configured ? `We couldn’t record your sign-off right now. Please email ${site.contact.email} and we’ll record it for you.` : `Online sign-off is not switched on yet. Please email ${site.contact.email} and we’ll record it for you.`, configured ? 502 : 503);
   }
   if (!saved) console.error("[signoff] Stored by email only (database save failed)", record.ref);
   return NextResponse.json({ ref: record.ref, signedAt: record.signedAt, version: AGREEMENT_VERSION });

@@ -1,41 +1,34 @@
 // Central, editable content for the whole site.
-// Anything marked [PLACEHOLDER] must be replaced with real business information.
+// Facts we do not know yet are NOT shown on the site (see HANDOFF.md for the list of values still needed).
+
+import { CONTACT_TO_DEFAULT } from "@/lib/env";
+
+export const PARENT_URL = "https://stellaragents.in";
 
 export const site = {
-  name: "Agentix One Solution",
+  name: "Agentix One Solutions",
   shortName: "Agentix",
+  parent: "Stellar Agents",
+  byline: "by Stellar Agents",
   tagline: "AI Systems That Work While You Grow",
   description:
-    "AI agency in Bengaluru building websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up systems for growing businesses.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com").replace(/\/$/, ""),
+    "Agentix One Solutions, by Stellar Agents, builds websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up systems for growing businesses.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://agentix.stellaragents.in").replace(/\/$/, ""),
   locale: "en_IN",
-  address: { locality: "Bengaluru", region: "Karnataka", country: "India", countryCode: "IN" },
+  address: { locality: "Chennai", region: "Tamil Nadu", country: "India", countryCode: "IN" },
   contact: {
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-    hours: "9:00 AM – 9:00 PM IST",
-    responseNote: "Our team will contact you within 24 hours.", // [PLACEHOLDER] confirm before launch
+    // Public support address. Leads and sign-offs are emailed here (see lib/env.ts).
+    email: CONTACT_TO_DEFAULT,
+    hours: "",
+    responseNote: "Our team will reply by email as soon as possible.",
   },
-  socials: [
-    { label: "Follow on LinkedIn", href: "https://www.linkedin.com/in/mohamed-riyaz-s-8458891b1" },
-  ],
-  legalEntity: "[PLACEHOLDER: Registered business / legal entity name]",
-  gstin: "[PLACEHOLDER: GSTIN, if registered]",
-  grievanceOfficer: "[PLACEHOLDER: Grievance Officer name, email and address]",
-  effectiveDate: "[PLACEHOLDER: Effective date]",
+  socials: [] as { label: string; href: string }[],
+  legalEntity: "STELLARONE HEALTH TECHNOLOGIES PRIVATE LIMITED",
+  legalCity: "Chennai, Tamil Nadu, India",
 };
 
-export const phoneDisplay = (() => {
-  const n = site.contact.whatsapp.replace(/\D/g, "");
-  if (n.length === 12 && n.startsWith("91")) return `+91 ${n.slice(2, 7)} ${n.slice(7)}`;
-  return n ? `+${n}` : "";
-})();
-export const phoneHref = site.contact.whatsapp ? `tel:+${site.contact.whatsapp.replace(/\D/g, "")}` : "";
-
-export const whatsappHref = (text = "Hi Agentix One Solution, I'd like a free AI growth plan.") =>
-  site.contact.whatsapp
-    ? `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`
-    : "/contact#lead-form";
+export const mailtoSupport = (subject = "Enquiry from Agentix One Solutions", body = "") =>
+  `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 export const SUCCESS_MSG = `Thanks! Your AI Growth Plan request has been received. ${site.contact.responseNote}`;
 
@@ -81,7 +74,7 @@ export type Service = {
   price: string;
 };
 
-// Timelines are typical estimates — [PLACEHOLDER] confirm with your delivery capacity.
+// Timelines are typical estimates; each project is confirmed in its written scope.
 export const services: Service[] = [
   {
     slug: "website-app-development",
@@ -203,16 +196,11 @@ export const processSteps = [
 
 export const trustRow = ["Websites", "Apps", "AI Chatbots", "Workflow Automation", "LinkedIn Outreach", "Cold-Call Agents", "Payment Follow-Ups"];
 
-export const testimonials = Array.from({ length: 3 }, () => ({
-  quote: "[PLACEHOLDER: Client quote about service experience]",
-  name: "[PLACEHOLDER: Client Name]",
-  business: "[PLACEHOLDER: Business Type]",
-}));
 
 export const formOptions = {
   businessTypes: ["Local business / Retail", "Clinic / Healthcare", "Real estate", "Education / Coaching", "E-commerce / D2C", "Agency / Consulting", "SaaS / Startup", "Manufacturing / B2B", "Other"],
   services: services.map((s) => s.title).concat("Not sure yet"),
-  callTypes: ["Phone call", "WhatsApp call", "Video call"],
+  callTypes: ["Phone call", "Video call"],
   /** Services a visitor may already have paid for elsewhere (no "Not sure yet"). */
   pastServices: services.map((s) => s.title),
 };

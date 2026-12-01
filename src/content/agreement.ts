@@ -1,4 +1,4 @@
-// Client Agreement & Legal Policy content — adapted from the owner's freelance MSA draft.
+// Client Agreement & Legal Policy content — adapted from a freelance MSA draft and updated for Stellar Agents. Must be reviewed by a qualified professional before real clients sign it.
 // General template documentation, not legal advice. Values in [brackets] are filled per client.
 import { site } from "./site";
 
@@ -8,11 +8,11 @@ export const keyCommitments = [
   { label: "40–50% advance to start", href: "#clause-4" },
   { label: "IP transfers to you on full payment", href: "#clause-5" },
   { label: "Third-party tools in your name", href: "#clause-2" },
-  { label: "2 revision rounds per milestone", href: "#clause-3" },
-  { label: "15–30 day bug-fix warranty", href: "#clause-6" },
+  { label: "Revision rounds stated in your SOW", href: "#clause-3" },
+  { label: "Bug-fix warranty stated in your SOW", href: "#clause-6" },
   { label: "DPDP-aware data handling", href: "#clause-7" },
-  { label: "2-year confidentiality", href: "#clause-8" },
-  { label: "15-day notice to terminate", href: "#clause-9" },
+  { label: "Confidentiality of your business data", href: "#clause-8" },
+  { label: "Written notice to terminate", href: "#clause-9" },
 ];
 
 export type SignOff = { id: string; title: string; short: string; when: string; who: string; confirms: string[]; required: string };
@@ -23,7 +23,7 @@ export const signOffs: SignOff[] = [
     title: "Master Service Agreement (MSA)",
     short: "Signed once. Sets the ground rules for every project we do together.",
     when: "Before the first project starts",
-    who: "Authorised signatory of the client + Agentix One Solution",
+    who: "Authorised signatory of the client + Agentix One Solutions",
     confirms: ["Payment terms, late fees and taxes", "IP ownership and confidentiality", "Third-party costs, warranty and termination"],
     required: "Required for all clients",
   },
@@ -32,7 +32,7 @@ export const signOffs: SignOff[] = [
     title: "Statement of Work (SOW)",
     short: "Signed per project. Defines exactly what is delivered, when, and for how much.",
     when: "Before each project or milestone begins",
-    who: "Client's approving decision-maker + Agentix One Solution",
+    who: "Client's approving decision-maker + Agentix One Solutions",
     confirms: ["Scope, deliverables and exclusions", "Milestones, timeline and price", "Revision rounds and support period"],
     required: "Required for every project",
   },
@@ -48,7 +48,7 @@ export const signOffs: SignOff[] = [
 ];
 
 export const msaParties = {
-  provider: `${site.legalEntity}, trading as ${site.name}, having its principal place of business at [PLACEHOLDER: Full address], Bengaluru, Karnataka, India ("Service Provider").`,
+  provider: `${site.legalEntity}, trading as ${site.name}, having its place of business in Chennai, Tamil Nadu, India ("Service Provider").`,
   client: `[Client Business Name], a [Proprietorship / Partnership / LLP / Pvt Ltd] having its registered office at [Client Full Address] ("Client").`,
 };
 
@@ -71,10 +71,10 @@ export const msaClauses: Clause[] = [
   {
     id: "clause-3",
     title: "Revisions & approvals",
-    summary: "Up to 2 rounds of minor revisions per milestone; feedback within 3–5 business days.",
+    summary: "Revision rounds and feedback times are set in the SOW.",
     list: [
-      "Each milestone includes up to 2 rounds of minor revisions unless the SOW states otherwise. Further revisions or structural changes are billed at the rate stated in the SOW.",
-      "Client feedback is due within 3–5 business days of each submission. Delays in feedback or in handing over content and assets extend the timeline accordingly.",
+      "Each milestone includes the rounds of minor revisions stated in the SOW. Further revisions or structural changes are billed at the rate stated in the SOW.",
+      "Client feedback is due within the time stated in the SOW after each submission. Delays in feedback or in handing over content and assets extend the timeline accordingly.",
     ],
   },
   {
@@ -85,7 +85,7 @@ export const msaClauses: Clause[] = [
       "Fees are as set out in the approved SOW or invoice.",
       "Development projects: a 40–50% advance on signing, which is non-refundable once work is scheduled; the balance is due on staging approval, before live deployment and source-code handover.",
       "Monthly retainers: 100% payable in advance on or before the 1st of each billing month.",
-      "Invoices are due within 7 days. Overdue amounts may attract interest at 1.5% per month, or the rate applicable under the MSMED Act, 2006 where it applies. Work or active automations may be paused if payment is delayed beyond 7 days.",
+      "Invoices are due by the date stated on the invoice. Overdue amounts may attract interest as stated in the SOW or invoice, or as the law allows. Work or active automations may be paused if payment is late.",
       "Fees exclude GST, which is added where applicable. If the Client deducts TDS under applicable income-tax law, the Client will deposit it on time and share the TDS certificate.",
     ],
   },
@@ -101,8 +101,8 @@ export const msaClauses: Clause[] = [
   {
     id: "clause-6",
     title: "Post-launch warranty & maintenance",
-    summary: "15–30 days of bug fixes on the original scope; ongoing work via AMC or retainer.",
-    p: ["The Service Provider provides a 15–30 day post-launch warranty (as specified in the SOW) to fix bugs within the original scope. Ongoing maintenance, OS/browser updates, third-party API breakages and new features require a separate Annual Maintenance Contract (AMC) or monthly retainer."],
+    summary: "Bug fixes on the original scope for the period in the SOW; ongoing work via AMC or retainer.",
+    p: ["The Service Provider provides a post-launch warranty (length as specified in the SOW) to fix bugs within the original scope. Ongoing maintenance, OS/browser updates, third-party API breakages and new features require a separate Annual Maintenance Contract (AMC) or monthly retainer."],
   },
   {
     id: "clause-7",
@@ -110,26 +110,26 @@ export const msaClauses: Clause[] = [
     summary: "You own your customer data and consent; we process it only to deliver the work.",
     list: [
       "Where the Service Provider configures lead capture, e-commerce checkout or CRM automations, it acts only as a data processor on the Client's behalf under the Digital Personal Data Protection Act, 2023. The Client confirms it has lawful consent to collect and message its customers.",
-      "The Client indemnifies the Service Provider against account suspensions, restrictions or penalties imposed by Meta, Google, LinkedIn or WhatsApp that result from the Client's business practices, ad content or messaging volume.",
+      "The Client indemnifies the Service Provider against account suspensions, restrictions or penalties imposed by Meta, Google, LinkedIn or messaging platforms that result from the Client's business practices, ad content or messaging volume.",
     ],
   },
   {
     id: "clause-8",
     title: "Confidentiality",
-    summary: "Business data, credentials and API keys stay private — during and 2 years after.",
-    p: ["Both parties keep all non-public business data, API keys, credentials and trade secrets strictly confidential during this Agreement and for 2 years after it ends."],
+    summary: "Business data, credentials and API keys stay private — during and after the engagement.",
+    p: ["Both parties keep all non-public business data, API keys, credentials and trade secrets strictly confidential during this Agreement and for the period stated in the SOW after it ends."],
   },
   {
     id: "clause-9",
-    title: "Termination & kill fee",
-    summary: "15 days' written notice; completed work plus a 25% kill fee on fixed-price projects.",
-    p: ["Either party may terminate this Agreement with 15 days' written notice. If the Client terminates a fixed-price project midway, the Client pays for all work completed up to the termination date plus a 25% kill fee on the remaining unbilled contract value."],
+    title: "Termination",
+    summary: "Written notice; completed work is paid; any early-exit fee is stated in the SOW.",
+    p: ["Either party may terminate this Agreement with the written notice period stated in the SOW. If the Client terminates a fixed-price project midway, the Client pays for all work completed up to the termination date plus any early-termination fee stated in the SOW."],
   },
   {
     id: "clause-10",
     title: "Governing law & jurisdiction",
-    summary: "Indian law; courts in Bengaluru, Karnataka.",
-    p: ["This Agreement is governed by the laws of India. Disputes are subject to the exclusive jurisdiction of the courts in Bengaluru, Karnataka."],
+    summary: "Indian law; courts as stated in the SOW.",
+    p: ["This Agreement is governed by the laws of India. Disputes are subject to the jurisdiction of the courts determined under Indian law and stated in the SOW."],
   },
 ];
 
@@ -141,7 +141,7 @@ export const onboarding: { title: string; items: [string, string][] }[] = [
       ["Advance payment", "40–50% advance received."],
       ["Business legal name & address", "Exact registered name, billing address and PIN code for invoicing."],
       ["Tax & registration details", "PAN, GSTIN (if registered) and Udyam certificate (optional)."],
-      ["One decision-maker", "Name, WhatsApp number and email of the single person who approves work."],
+      ["One decision-maker", "Name, phone number and email of the single person who approves work."],
     ],
   },
   {

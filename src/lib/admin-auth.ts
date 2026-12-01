@@ -1,10 +1,11 @@
 // Admin session handling. The admin signs in with their Supabase Auth email + password; the
 // tokens live only in httpOnly cookies. Database row-level security enforces owner-only access too.
 import { cookies } from "next/headers";
-import type { NextRequest, NextResponse } from "next/server";
+import type { NextResponse } from "next/server";
 import { sb } from "./supabase-rest";
+import { adminEmail } from "./env";
 
-export const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || process.env.CONTACT_TO_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "").split(",")[0].trim().toLowerCase();
+export const ADMIN_EMAIL = adminEmail();
 export const AT = "agx_at";
 export const RT = "agx_rt";
 
@@ -61,13 +62,4 @@ export async function hasRefreshCookie(): Promise<boolean> {
   return !!(await cookies()).get(RT)?.value;
 }
 
-/** Same-origin guard for state-changing requests (cookies are also SameSite=Strict). */
-export function sameOrigin(req: NextRequest) {
-  const origin = req.headers.get("origin");
-  if (!origin) return req.headers.get("sec-fetch-site") !== "cross-site";
-  try {
-    return new URL(origin).host === req.headers.get("host");
-  } catch {
-    return false;
-  }
-}
+export { sameOrigin } from "./same-origin";
