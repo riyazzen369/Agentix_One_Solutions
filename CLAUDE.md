@@ -1,7 +1,7 @@
 # Project notes
 - Next.js 15 App Router + TS 5 + Tailwind 3. Brand tokens in `tailwind.config.ts` (lemon, ink, lavender, alabaster, slate, mint, neon).
 - Content is centralized in `src/content/*`; pages in `src/app/*`; reusable UI in `src/components/*`. Full docs in `README.md` and `docs/`.
-- Work directly on `main`; every push auto-deploys to Vercel (https://agentixonesolutions.vercel.app). No PR step.
+- Work directly on `main`; every push auto-deploys to Vercel (live: https://agentix.stellaragents.in). No PR step.
 - Never invent client names, testimonials, metrics or contact details — use `[PLACEHOLDER]`.
 - Scroll reveal = `data-reveal` attribute + `RevealObserver`. The observer hides (`.reveal-hidden`) only elements that start below the fold, so first-paint content / the LCP element is never hidden; content stays visible without JS / with reduced motion. Don't put `data-reveal` on the page `h1`. Keep Lighthouse (mobile) at 100/100/100/100: logo link label must contain its visible text, no skipped heading levels.
 - SEO: every page needs one `h1`, a canonical + 120–155 char description via `pageMeta()`, and an entry in `sitemap.ts` (unless intentionally `noindex`). Breadcrumb bar + BreadcrumbList schema come from `lib/breadcrumbs.ts` — add new pages to its name map. FAQPage schema only where a visible FAQ exists. Images: WebP (or SVG), always with alt text; OG images stay PNG for social crawlers.

@@ -3,7 +3,7 @@
 Marketing and lead-generation website for **Agentix One Solution**, an AI agency / freelancing studio in Bengaluru, Karnataka, India.
 
 > Tagline: *AI Systems That Work While You Grow*
-> Live site: **https://agentixonesolutions.vercel.app**
+> Live site: **https://agentix.stellaragents.in**
 > Repository: https://github.com/riyazzen369/Agentix_One_Solutions
 
 Everything needed to rebuild the site from scratch is in this repo: code, content, design system, brand files, reference documents and deployment notes.

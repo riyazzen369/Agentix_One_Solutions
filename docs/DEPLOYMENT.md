@@ -10,7 +10,7 @@
 | Production branch | `main` — every push deploys to production automatically |
 | Framework preset | Next.js (pinned in `vercel.json`) |
 | Build / install / output | defaults (`next build`, `npm install`, `.next`) — **leave the Output Directory override off** |
-| Live URL | https://agentixonesolutions.vercel.app (aliases: `agentixonesolutions-the-obscene-agents.vercel.app`, `agentixonesolutions-git-main-the-obscene-agents.vercel.app`) |
+| Live URL | https://agentix.stellaragents.in (custom domain; the old `agentixonesolutions.vercel.app` still works, aliases: `agentixonesolutions-the-obscene-agents.vercel.app`, `agentixonesolutions-git-main-the-obscene-agents.vercel.app`) |
 | Deployment protection | Vercel Authentication **disabled** (site is public) |
 | Region | iad1 (default) |
 
@@ -20,7 +20,7 @@ Set in Vercel → Project → **Settings → Environment Variables** (Production
 
 | Variable | Type | Current value / note |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | public | `https://agentixonesolutions.vercel.app` — change to the custom domain when connected |
+| `NEXT_PUBLIC_SITE_URL` | public | `https://agentix.stellaragents.in` — the live custom domain. Canonicals, sitemap, robots and share images all read this; **redeploy after changing it** |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | public | `md.riyazzen369@gmail.com` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | `919942721263` (digits, country code first) |
 | `CONTACT_TO_EMAIL` | secret | `md.riyazzen369@gmail.com` — inbox that receives leads |
@@ -113,6 +113,6 @@ Vercel builds each push (typically 1–3 minutes; builds may wait in a queue on 
 
 ## Search Console
 
-1. Add the property at https://search.google.com/search-console (URL-prefix: `https://agentixonesolutions.vercel.app`).
+1. Add the property at https://search.google.com/search-console (URL-prefix: `https://agentix.stellaragents.in`).
 2. Verify with the **HTML tag** method: copy only the `content` value into Vercel as `GOOGLE_SITE_VERIFICATION`, redeploy, then click Verify.
 3. Sitemaps → submit `sitemap.xml`. Check Pages → Indexing for any excluded URLs.
