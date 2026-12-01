@@ -25,6 +25,11 @@ export const site = {
   socials: [] as { label: string; href: string }[],
   legalEntity: "STELLARONE HEALTH TECHNOLOGIES PRIVATE LIMITED",
   legalCity: "Chennai, Tamil Nadu, India",
+  // Sources: STELLARONE GST registration and the office / invoice address on the Stellar Agents website footer.
+  gstin: "33ABQCS1066G1Z9",
+  officeAddress: "WeWork Olympia Cyberspace, No 21/22, Alandur Road, Arulayiammanpet, Guindy, Chennai, Tamil Nadu 600032, India",
+  // Policy pages were published on this date.
+  policiesUpdated: "2 December 2026",
 };
 
 export const mailtoSupport = (subject = "Enquiry from Agentix One Solutions", body = "") =>

@@ -31,7 +31,7 @@ export default function ContactPage() {
               <Button href={mailtoSupport()} variant="primary"><Mail aria-hidden className="h-4 w-4" />Email {site.contact.email}</Button>
             </div>
             <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[15px]">
-              <li className="flex gap-3"><MapPin aria-hidden className="h-5 w-5 shrink-0" />{site.legalCity}</li>
+              <li className="flex gap-3"><MapPin aria-hidden className="h-5 w-5 shrink-0" /><span>{site.legalEntity}<br />{site.officeAddress}<br />GSTIN: {site.gstin}</span></li>
               <li className="flex gap-3"><Mail aria-hidden className="h-5 w-5 shrink-0" /><a className="link-u break-all" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
             </ul>
             <p className="mt-6 text-sm text-fg/80">

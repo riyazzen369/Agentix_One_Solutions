@@ -48,7 +48,7 @@ export const signOffs: SignOff[] = [
 ];
 
 export const msaParties = {
-  provider: `${site.legalEntity}, trading as ${site.name}, having its place of business in Chennai, Tamil Nadu, India ("Service Provider").`,
+  provider: `${site.legalEntity}, trading as ${site.name}, having its office at ${site.officeAddress} (GSTIN ${site.gstin}) ("Service Provider").`,
   client: `[Client Business Name], a [Proprietorship / Partnership / LLP / Pvt Ltd] having its registered office at [Client Full Address] ("Client").`,
 };
 

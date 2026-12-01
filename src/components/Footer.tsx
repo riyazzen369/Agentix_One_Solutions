@@ -18,7 +18,7 @@ export function Footer() {
             </a>
           </p>
           <ul className="space-y-2 text-sm text-fg/80">
-            <li className="flex gap-2"><MapPin aria-hidden className="h-4 w-4 shrink-0 translate-y-1" />{site.legalCity}</li>
+            <li className="flex gap-2"><MapPin aria-hidden className="h-4 w-4 shrink-0 translate-y-1" /><span>{site.legalEntity}<br />{site.officeAddress}<br />GSTIN: {site.gstin}</span></li>
             <li className="flex gap-2"><Mail aria-hidden className="h-4 w-4 shrink-0 translate-y-1" /><a className="inline-block py-1 hover:text-teal" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
           </ul>
         </div>

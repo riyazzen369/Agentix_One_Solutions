@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LegalSection } from "@/content/legal";
-import { LEGAL_NOTICE, legalNav } from "@/content/site";
+import { LEGAL_NOTICE, legalNav, site } from "@/content/site";
 import { PageHeader } from "./PageHeader";
 
 type Props = { title: string; intro: string; sections: LegalSection[]; path: string };
@@ -12,6 +12,7 @@ export function LegalPageLayout({ title, intro, sections, path }: Props) {
       <div className="container grid gap-10 py-14 lg:grid-cols-[1fr_280px]">
         <article className="card max-w-3xl p-6 sm:p-10">
           <p className="rounded-lg border border-line bg-canvas p-4 text-sm font-semibold">{LEGAL_NOTICE}</p>
+          <p className="mt-4 text-sm text-muted">Last updated: {site.policiesUpdated}</p>
           {sections.map((s) => (
             <section key={s.h} className="mt-8">
               <h2 className="text-2xl normal-case">{s.h}</h2>

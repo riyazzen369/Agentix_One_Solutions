@@ -16,7 +16,7 @@ yellow theme, the WhatsApp contact and the Bengaluru details; where they disagre
    **Client sign-off** (`/api/signoff`) saves to Supabase and also emails support@. If neither is set up the page says so and offers email.
    **Admin** (`/admin`) signs in with a Supabase Auth user. Admin rights now come from the `app_admins` table, not one hard-coded email.
 4. **Placeholders**: testimonials removed from the home page. Legal entity, address (city only) and email come from known facts.
-   GSTIN, grievance officer, policy dates, signatory and PAN are hidden. Sample client text (the "Godfather Menswear" SOW)
+   (Update 2 Dec, later: the GSTIN, full office address and "Last updated 2 December 2026" date were added from Stellar Agents' own records; grievance contact is support@stellaragents.in.) Signatory and PAN stay hidden. Sample client text (the "Godfather Menswear" SOW)
    was replaced with generic wording. Fixed legal numbers (late-fee rate, kill fee, warranty days, notice period, confidentiality years,
    court city, refund percentage) now say "as stated in the SOW".
 5. **Footer year** is the current year (computed at render time).
@@ -61,10 +61,8 @@ Old names (`CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SUPABASE_URL`, `SUPABASE_P
 
 ## Values still needed from Stellar Agents (hidden on the site until supplied)
 
-- GSTIN (if registered); PAN of the signatory; authorised signatory's name and title.
-- Registered office address (only "Chennai, Tamil Nadu, India" is shown).
-- Grievance Officer name, email and address (the DPDP / IT rules often require one).
-- Effective dates for the Privacy, Terms, Refund, Cookie and Disclaimer pages.
+- Added from Stellar Agents' own records: GSTIN 33ABQCS1066G1Z9, office address (WeWork Olympia Cyberspace, Guindy, Chennai 600032), policy "Last updated" date, grievance contact (support@stellaragents.in). The company's CIN is deliberately never shown.
+- Still needed: authorised signatory's name and title (the sign-off block stays blank); a named Grievance Officer (only the support@ mailbox is shown); confirmation that the office address above is also the registered office on the incorporation certificate.
 - Business hours and a phone number, if you want to show them.
 - Social links (LinkedIn, X, etc.) for the footer.
 - Real client testimonials with written permission (the section is removed until then).

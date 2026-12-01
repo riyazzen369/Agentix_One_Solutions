@@ -18,6 +18,7 @@ export const legalDocs = {
       { h: "Data retention", p: ["We keep enquiry data for as long as needed to respond and follow up, and project data for as long as needed to deliver services and meet legal obligations."] },
       { h: "Security", p: ["We use reasonable technical and organisational measures to protect personal data. No method of transmission or storage is completely secure, so we cannot guarantee absolute security."] },
       { h: "Your rights", list: ["Request access to the personal data we hold about you.", "Request correction or erasure of your data.", "Withdraw consent for further processing.", `Raise a concern or grievance by emailing ${site.contact.email}.`] },
+      { h: "Grievance contact", p: [`To raise a privacy concern or grievance, write to ${site.contact.email} with the subject "Grievance". Postal address: ${site.legalEntity}, ${site.officeAddress}.`] },
       { h: "Children", p: ["This website is not directed at children under 18, and we do not knowingly collect their personal data."] },
       { h: "Changes and contact", p: ["We may update this policy from time to time; the latest version will always be on this page.", contactLine] },
     ],
