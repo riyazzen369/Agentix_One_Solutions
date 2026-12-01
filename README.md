@@ -2,7 +2,7 @@
 
 Marketing and lead-generation website for **Agentix One Solutions**, an AI agency by [Stellar Agents](https://stellaragents.in).
 
-> **Read [`HANDOFF.md`](HANDOFF.md) first.** It lists the 2 Dec 2026 changes (black and teal theme, support@stellaragents.in contact, Resend and Supabase setup) and the values still needed. Some older docs below describe the previous yellow theme and WhatsApp contact.
+> **Read [`HANDOFF.md`](HANDOFF.md) first.** It lists the 2 Dec 2026 changes (black and teal theme, riyaz@stellaragents.in contact, Resend and Supabase setup) and the values still needed. Some older docs below describe the previous yellow theme and WhatsApp contact.
 
 > Tagline: *AI Systems That Work While You Grow*
 > Live site: **https://agentixonesolutions.vercel.app**

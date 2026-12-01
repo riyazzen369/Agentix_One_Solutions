@@ -20,9 +20,9 @@ create table if not exists public.app_admins (
 alter table public.app_admins enable row level security;
 revoke all on table public.app_admins from anon, authenticated;
 
--- Seed: the public support address. Change or add rows in the SQL editor to suit.
+-- Seed: the lead address (riyaz@) and the shared support@ mailbox. Change or add rows in the SQL editor to suit.
 -- The admin must ALSO exist as a user in Supabase Auth (Authentication -> Users) with the same email.
-insert into public.app_admins (email) values ('support@stellaragents.in') on conflict do nothing;
+insert into public.app_admins (email) values ('riyaz@stellaragents.in'), ('support@stellaragents.in') on conflict do nothing;
 
 -- True when the signed-in user's email is in app_admins. SECURITY DEFINER so RLS policies can call it.
 create or replace function public.is_admin() returns boolean

@@ -21,13 +21,15 @@ Set in Vercel → Project → **Settings → Environment Variables** (Production
 | Variable | Type | Note |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | `https://agentix.stellaragents.in` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USERNAME` | public | Optional. SMTP, same names as the main stellaragents.in site. Used before Resend when `SMTP_PASSWORD` is set |
+| `SMTP_PASSWORD` | secret | Not set yet |
 | `RESEND_API_KEY` | secret | Not set yet. See `HANDOFF.md` |
-| `CONTACT_TO` | public | Defaults to `support@stellaragents.in` |
+| `CONTACT_TO` | public | Comma separated. Defaults to `riyaz@stellaragents.in,support@stellaragents.in` |
 | `CONTACT_FROM` | public | Sender on a Resend-verified domain. Not set yet |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Not set yet |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Not set yet. INSERT-only by row-level security |
 | `SUPABASE_SERVICE_ROLE_KEY` | secret | Optional, server only |
-| `ADMIN_EMAIL` | public | Defaults to `support@stellaragents.in` |
+| `ADMIN_EMAIL` | public | Defaults to `riyaz@stellaragents.in` |
 | `GOOGLE_SITE_VERIFICATION` | optional | Token from Search Console "HTML tag" verification; omitted when unset |
 
 (Older names `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` still work.)
@@ -36,7 +38,7 @@ Set in Vercel → Project → **Settings → Environment Variables** (Production
 
 ### Contact form email setup (still needed)
 
-Until `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` exist, form submissions show an error to visitors (by design, so leads are never silently lost). Visitors are shown an email link to support@stellaragents.in instead.
+Until `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` exist, form submissions show an error to visitors (by design, so leads are never silently lost). Visitors are shown an email link to riyaz@stellaragents.in instead.
 
 1. Create a free account at https://resend.com and add + verify your sending domain (needed to send from your own address).
 2. Create an API key; add it to Vercel as `RESEND_API_KEY`.

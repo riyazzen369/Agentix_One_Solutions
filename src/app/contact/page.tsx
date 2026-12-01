@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { PARENT_URL, mailtoSupport, services, site } from "@/content/site";
 import { pageMeta, contactLd } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
@@ -33,6 +33,7 @@ export default function ContactPage() {
             <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[15px]">
               <li className="flex gap-3"><MapPin aria-hidden className="h-5 w-5 shrink-0" /><span>{site.legalEntity}<br />{site.officeAddress}<br />GSTIN: {site.gstin}</span></li>
               <li className="flex gap-3"><Mail aria-hidden className="h-5 w-5 shrink-0" /><a className="link-u break-all" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+              {site.contact.phone && <li className="flex gap-3"><Phone aria-hidden className="h-5 w-5 shrink-0" /><a className="link-u" href={`tel:${site.contact.phone.tel}`}>{site.contact.phone.display}</a></li>}
             </ul>
             <p className="mt-6 text-sm text-fg/80">
               {site.name} is a service of{" "}

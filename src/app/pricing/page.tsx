@@ -10,7 +10,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { FAQ } from "@/components/FAQ";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
-import { TrustStrip } from "@/components/TrustStrip";
 import { getContent } from "@/lib/site-content";
 import { applyAppPlan, applyTables, applyWebsitePlans } from "@/lib/pricing-overrides";
 
@@ -96,7 +95,6 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <TrustStrip />
 
       <section aria-labelledby="pricing-faq" className="container grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading id="pricing-faq" eyebrow="FAQ" title="Pricing questions" />

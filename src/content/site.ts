@@ -1,7 +1,7 @@
 // Central, editable content for the whole site.
 // Facts we do not know yet are NOT shown on the site (see HANDOFF.md for the list of values still needed).
 
-import { CONTACT_TO_DEFAULT } from "@/lib/env";
+import { CONTACT_PUBLIC_EMAIL } from "@/lib/env";
 
 export const PARENT_URL = "https://stellaragents.in";
 
@@ -17,8 +17,10 @@ export const site = {
   locale: "en_IN",
   address: { locality: "Chennai", region: "Tamil Nadu", country: "India", countryCode: "IN" },
   contact: {
-    // Public support address. Leads and sign-offs are emailed here (see lib/env.ts).
-    email: CONTACT_TO_DEFAULT,
+    // Public contact details. Leads and sign-offs are emailed to CONTACT_TO (see lib/env.ts).
+    email: CONTACT_PUBLIC_EMAIL,
+    // Phone number taken from the repo's own NEXT_PUBLIC_WHATSAPP_NUMBER setting (.env.example, commit d0c4d34). Shown as a call link.
+    phone: { display: "+91 99427 21263", tel: "+919942721263" },
     hours: "",
     responseNote: "Our team will reply by email as soon as possible.",
   },
@@ -44,7 +46,6 @@ export const nav = [
   { label: "AI Automations", href: "/ai-automations" },
   { label: "Pricing", href: "/pricing" },
   { label: "Process", href: "/process" },
-  { label: "SOW & Legal", href: "/sow-legal" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -57,6 +58,9 @@ export const legalNav = [
   { label: "Disclaimer", href: "/disclaimer" },
   { label: "SOW Template", href: "/sow-template" },
 ];
+
+/** Small links in the footer only. The SOW template and client sign-off pages are reached by direct link. */
+export const footerLegal = legalNav.filter((l) => l.href !== "/sow-template");
 
 export const PRICE_NOTE = "Starting price. Final quote depends on scope, integrations, and complexity.";
 export const LEGAL_NOTICE =

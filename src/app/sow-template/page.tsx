@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMeta({
   title: "Client Agreement / SOW Template",
   description: "A general Statement of Work template covering scope, deliverables, milestones, payments, IP, confidentiality and change requests. Not legal advice.",
   path: "/sow-template",
+  noindex: true,
 });
 
 export default function SowTemplatePage() {

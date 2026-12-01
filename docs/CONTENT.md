@@ -10,7 +10,7 @@ All copy, prices and legal text are **data files**, not hard-coded in pages. Edi
 | `src/content/signoff.ts` | Text shown on `/client-sign-off` (Master Service Agreement, Statement of Work, Data & Platform Compliance Acknowledgement), provider, agreement version. Owner-supplied wording, version `2026-11-24 v1`; bump `AGREEMENT_VERSION` whenever the text changes. Note: the SOW names the Godfather Menswear project. |
 | `src/content/agreement.ts` | Client Agreement page: key commitments, 3 sign-offs, 10 MSA clauses, onboarding checklist, invoice list |
 
-The public contact email is `support@stellaragents.in` (`site.contact.email` in `site.ts`). There is no public phone or WhatsApp number. See `HANDOFF.md`.
+The public contact email is `riyaz@stellaragents.in` (`site.contact.email` in `site.ts`). There is no public phone or WhatsApp number. See `HANDOFF.md`.
 
 ## Business details currently published
 
@@ -19,7 +19,7 @@ The public contact email is `support@stellaragents.in` (`site.contact.email` in 
 | Business | Agentix One Solutions — AI agency / freelancing studio |
 | Tagline | AI Systems That Work While You Grow |
 | Location | Chennai, Tamil Nadu, India |
-| Email | support@stellaragents.in |
+| Email | riyaz@stellaragents.in |
 | Parent brand | Stellar Agents (https://stellaragents.in), legal entity STELLARONE HEALTH TECHNOLOGIES PRIVATE LIMITED |
 
 ## Services (7)

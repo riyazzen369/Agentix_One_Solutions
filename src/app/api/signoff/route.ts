@@ -1,8 +1,9 @@
 import { randomBytes } from "node:crypto";
+import { sendMail } from "@/lib/mailer";
 import { NextResponse, type NextRequest } from "next/server";
 import { normalizePhone, signoffSchema } from "@/lib/signoff-schema";
 import { sameOrigin } from "@/lib/same-origin";
-import { contactFrom, contactTo, emailConfigured, resendKey, supabaseAnonKey, supabaseConfigured, supabaseServiceKey, supabaseUrl } from "@/lib/env";
+import { emailConfigured, supabaseAnonKey, supabaseConfigured, supabaseServiceKey, supabaseUrl } from "@/lib/env";
 import { site } from "@/content/site";
 import { AGREEMENT_HASH, AGREEMENT_VERSION, PROVIDER } from "@/content/signoff";
 
@@ -64,9 +65,6 @@ async function saveToSupabase(r: SignRecord): Promise<boolean> {
 
 async function emailOwner(r: SignRecord): Promise<boolean> {
   if (!emailConfigured()) return false;
-  const key = resendKey();
-  const from = contactFrom();
-  const to = contactTo();
   const rows: [string, string][] = [
     ["Reference", r.ref],
     ["Signed at (IST)", new Date(r.signedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" })],
@@ -78,25 +76,12 @@ async function emailOwner(r: SignRecord): Promise<boolean> {
     ["Agreement version", AGREEMENT_VERSION],
     ["Agreement hash", AGREEMENT_HASH],
   ];
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(8000),
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: to.split(",").map((s) => s.trim()),
-        subject: `Client sign-off: ${r.fullName} (${r.ref})`,
-        html: `<h2>New client sign-off — ${esc(PROVIDER.trading)}</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${esc(v)}</td></tr>`).join("")}</table>`,
-        text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-      }),
-    });
-    if (!res.ok) console.error("[signoff] Resend error", res.status, await res.text().catch(() => ""));
-    return res.ok;
-  } catch (e) {
-    console.error("[signoff] Resend request failed", e);
-    return false;
-  }
+  const result = await sendMail({
+    subject: `Client sign-off: ${r.fullName} (${r.ref})`,
+    html: `<h2>New client sign-off — ${esc(PROVIDER.trading)}</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${esc(v)}</td></tr>`).join("")}</table>`,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+  });
+  return result === "sent";
 }
 
 export async function POST(req: NextRequest) {

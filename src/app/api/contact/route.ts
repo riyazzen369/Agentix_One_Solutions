@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { sameOrigin } from "@/lib/same-origin";
 import { leadSchemaChecked, type Lead } from "@/lib/lead-schema";
 import { formOptions, site } from "@/content/site";
-import { contactFrom, contactTo, emailConfigured, resendKey } from "@/lib/env";
+import { emailConfigured } from "@/lib/env";
+import { sendMail } from "@/lib/mailer";
 
 const hits = new Map<string, number[]>();
 const WINDOW = 10 * 60 * 1000;
@@ -49,30 +50,18 @@ async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"
       console.info("[contact] Email not configured. Lead received (development only):\n" + rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"));
       return "sent";
     }
-    console.error("[contact] RESEND_API_KEY or CONTACT_FROM is missing, so the lead was NOT delivered");
+    console.error("[contact] email settings (SMTP or Resend) are missing, so the lead was NOT delivered");
     return "not-configured";
   }
-  const key = resendKey();
-  const from = contactFrom();
-  const to = contactTo();
   const html = `<h2>New call request — ${esc(site.name)}</h2><table cellpadding="6">${rows(lead)
     .map(([l, v]) => `<tr><td valign="top"><strong>${l}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table>`;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    signal: AbortSignal.timeout(8000),
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: to.split(",").map((s) => s.trim()),
-      reply_to: lead.email,
-      subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "),
-      html,
-      text: rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"),
-    }),
+  return sendMail({
+    replyTo: lead.email,
+    subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "),
+    html,
+    text: rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"),
   });
-  if (!res.ok) console.error("[contact] Resend error", res.status, await res.text().catch(() => ""));
-  return res.ok ? "sent" : "failed";
 }
 
 export async function POST(req: NextRequest) {
