@@ -13,7 +13,7 @@ import { applyServices } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "Services — Websites, Apps, AI Chatbots & Automation",
-  description: "Website development in Bengaluru, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up automation.",
+  description: "Website and app development, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up automation.",
   path: "/services",
 });
 
@@ -23,10 +23,10 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHeader eyebrow="Services" title="Seven ways to put AI to work in your business" text="Pick one system or combine them. Every engagement starts with a free call and a written scope, so you know exactly what you get and what it costs." />
-      <nav aria-label="Jump to service" className="border-b-2 border-ink bg-alabaster">
+      <nav aria-label="Jump to service" className="border-b border-line bg-surface">
         <ul className="container flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto py-3 text-sm font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {services.map((s) => (
-            <li key={s.slug} className="shrink-0 snap-start"><a href={`#${s.slug}`} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-ink px-4 transition-colors hover:bg-mint">{s.title}</a></li>
+            <li key={s.slug} className="shrink-0 snap-start"><a href={`#${s.slug}`} className="inline-flex min-h-[44px] items-center rounded-full border border-line px-4 transition-colors hover:bg-teal/15">{s.title}</a></li>
           ))}
         </ul>
       </nav>
@@ -35,8 +35,8 @@ export default async function ServicesPage() {
           <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-title`} data-reveal className="cv-auto card grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-xl border-2 border-ink bg-lemon"><Icon name={s.icon} className="h-6 w-6" /></span>
-                <span className="font-display font-bold text-slate">{String(i + 1).padStart(2, "0")}</span>
+                <span className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-canvas"><Icon name={s.icon} className="h-6 w-6" /></span>
+                <span className="font-display font-bold text-muted">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h2 id={`${s.slug}-title`} className="mt-5 text-3xl sm:text-4xl">{s.title}</h2>
               <dl className="mt-6 space-y-5">
@@ -45,18 +45,18 @@ export default async function ServicesPage() {
                 <Item term="Business outcome">{s.outcome}</Item>
               </dl>
             </div>
-            <div className="flex flex-col rounded-xl border-2 border-ink bg-white p-6">
+            <div className="flex flex-col rounded-xl border border-line bg-surface-2 p-6">
               <h3 className="eyebrow">What’s included</h3>
               <ul className="mt-4 space-y-2.5">
                 {s.included.map((x, i) => (
-                  <li key={`${i}-${x}`} className="flex gap-2.5"><Check aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded border-2 border-ink bg-mint p-0.5" strokeWidth={3} />{x}</li>
+                  <li key={`${i}-${x}`} className="flex gap-2.5"><Check aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded border border-line bg-teal/15 p-0.5" strokeWidth={3} />{x}</li>
                 ))}
               </ul>
-              <dl className="mt-6 grid gap-4 border-t-2 border-ink pt-5 sm:grid-cols-2">
-                <div><dt className="text-sm text-slate">Typical timeline</dt><dd className="font-display font-bold">{s.timeline}</dd></div>
-                <div><dt className="text-sm text-slate">Starting price</dt><dd className="font-display font-bold">{s.price}</dd></div>
+              <dl className="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+                <div><dt className="text-sm text-muted">Typical timeline</dt><dd className="font-display font-bold">{s.timeline}</dd></div>
+                <div><dt className="text-sm text-muted">Starting price</dt><dd className="font-display font-bold">{s.price}</dd></div>
               </dl>
-              <p className="mt-3 text-xs text-slate">{PRICE_NOTE}</p>
+              <p className="mt-3 text-xs text-muted">{PRICE_NOTE}</p>
               <LeadButton service={s.title} className={buttonClass("primary", "mt-6 w-full")}>Get a custom quote</LeadButton>
             </div>
           </section>
@@ -71,8 +71,8 @@ export default async function ServicesPage() {
 function Item({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="eyebrow text-slate">{term}</dt>
-      <dd className="mt-1.5 text-ink/85">{children}</dd>
+      <dt className="eyebrow text-muted">{term}</dt>
+      <dd className="mt-1.5 text-fg/85">{children}</dd>
     </div>
   );
 }

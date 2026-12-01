@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { sameOrigin } from "@/lib/same-origin";
 import { leadSchemaChecked, type Lead } from "@/lib/lead-schema";
-import { formOptions } from "@/content/site";
+import { formOptions, site } from "@/content/site";
+import { emailConfigured } from "@/lib/env";
+import { sendMail } from "@/lib/mailer";
 
 const hits = new Map<string, number[]>();
 const WINDOW = 10 * 60 * 1000;
@@ -25,7 +28,7 @@ function rows(lead: Lead): [string, string][] {
     ? "First time — has not paid for these services before"
     : lead.previousSpend.map((p) => `${p.service}: ${inr(p.amount)}`).join("\n") + `\nTotal: ${inr(lead.previousSpend.reduce((t, p) => t + p.amount, 0))}`;
   return [
-    ["Name", lead.name], ["Business", lead.businessName], ["WhatsApp", lead.whatsapp], ["Email", lead.email],
+    ["Name", lead.name], ["Business", lead.businessName], ["Phone", lead.phone], ["Email", lead.email],
     ["Business type", lead.businessType], ["Service needed", lead.service], ["Preferred call type", lead.callType],
     ["Previous spend", spend], ["Message", lead.message],
   ];
@@ -40,34 +43,25 @@ function fromFormData(fd: FormData) {
   return flat;
 }
 
-async function deliver(lead: Lead) {
-  const { RESEND_API_KEY: key, CONTACT_TO_EMAIL: to, CONTACT_FROM_EMAIL: from } = process.env;
-  if (!key || !to || !from) {
+/** Returns "sent", "not-configured" (no Resend settings) or "failed". */
+async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"> {
+  if (!emailConfigured()) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] Email not configured — lead received:\n" + rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"));
-      return true;
+      console.info("[contact] Email not configured. Lead received (development only):\n" + rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"));
+      return "sent";
     }
-    console.error("[contact] RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL missing");
-    return false;
+    console.error("[contact] email settings (SMTP or Resend) are missing, so the lead was NOT delivered");
+    return "not-configured";
   }
-  const html = `<h2>New call request</h2><table cellpadding="6">${rows(lead)
+  const html = `<h2>New call request — ${esc(site.name)}</h2><table cellpadding="6">${rows(lead)
     .map(([l, v]) => `<tr><td valign="top"><strong>${l}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table>`;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    signal: AbortSignal.timeout(8000),
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: to.split(",").map((s) => s.trim()),
-      reply_to: lead.email,
-      subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`,
-      html,
-      text: rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"),
-    }),
+  return sendMail({
+    replyTo: lead.email,
+    subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "),
+    html,
+    text: rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"),
   });
-  if (!res.ok) console.error("[contact] Resend error", res.status, await res.text().catch(() => ""));
-  return res.ok;
 }
 
 export async function POST(req: NextRequest) {
@@ -76,6 +70,9 @@ export async function POST(req: NextRequest) {
     isForm
       ? NextResponse.redirect(new URL(`/contact/thank-you${ok ? "" : "?status=error"}`, req.nextUrl.origin), 303)
       : NextResponse.json(ok ? { ok: true } : { error }, { status: ok ? 200 : status });
+
+  if (!sameOrigin(req)) return reply(false, "Request not allowed.", 403);
+  if (Number(req.headers.get("content-length") ?? 0) > 50_000) return reply(false, "Request too large.", 413);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) return reply(false, "Too many requests. Please try again in a few minutes.", 429);
@@ -97,9 +94,11 @@ export async function POST(req: NextRequest) {
   const tooFast = startedAt && Date.now() - Number(startedAt) < 3000;
   if (website || tooFast) return reply(true); // silently drop bots
 
-  const ok = await deliver(lead).catch((e) => {
+  const result = await deliver(lead).catch((e) => {
     console.error("[contact]", e);
-    return false;
+    return "failed" as const;
   });
-  return ok ? reply(true) : reply(false, "We couldn’t send your request right now. Please try WhatsApp or email instead.", 502);
+  if (result === "sent") return reply(true);
+  const msg = `We couldn’t send your request automatically right now. Please email ${site.contact.email} and we’ll reply there.`;
+  return reply(false, msg, result === "not-configured" ? 503 : 502);
 }

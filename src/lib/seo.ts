@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { PARENT_URL, site } from "@/content/site";
 
 export function pageMeta({ title, description, path, noindex }: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   return {
@@ -17,15 +17,17 @@ export const organizationLd = () => ({
   "@type": "ProfessionalService",
   "@id": `${site.url}/#organization`,
   name: site.name,
+  legalName: site.legalEntity,
+  taxID: site.gstin,
   slogan: site.tagline,
+  parentOrganization: { "@type": "Organization", name: site.parent, url: PARENT_URL },
   description: site.description,
   url: site.url,
   logo: `${site.url}/icon.svg`,
   areaServed: "IN",
-  address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressRegion: site.address.region, addressCountry: site.address.countryCode },
+  address: { "@type": "PostalAddress", streetAddress: site.officeAddress, postalCode: "600032", addressLocality: site.address.locality, addressRegion: site.address.region, addressCountry: site.address.countryCode },
   ...(site.contact.email ? { email: site.contact.email } : {}),
-  ...(site.contact.whatsapp ? { telephone: `+${site.contact.whatsapp.replace(/\D/g, "")}` } : {}),
-  sameAs: site.socials.map((s) => s.href).filter(Boolean),
+  sameAs: [PARENT_URL, ...site.socials.map((s) => s.href).filter(Boolean)],
 });
 
 export const websiteLd = () => ({

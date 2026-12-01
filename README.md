@@ -1,6 +1,8 @@
-# Agentix One Solution — Website
+# Agentix One Solutions — Website
 
-Marketing and lead-generation website for **Agentix One Solution**, an AI agency / freelancing studio in Bengaluru, Karnataka, India.
+Marketing and lead-generation website for **Agentix One Solutions**, an AI agency by [Stellar Agents](https://stellaragents.in).
+
+> **Read [`HANDOFF.md`](HANDOFF.md) first.** It lists the 2 Dec 2026 changes (black and teal theme, riyaz@stellaragents.in contact, Resend and Supabase setup) and the values still needed. Some older docs below describe the previous yellow theme and WhatsApp contact.
 
 > Tagline: *AI Systems That Work While You Grow*
 > Live site: **https://agentix.stellaragents.in**
@@ -52,7 +54,7 @@ src/components/     Reusable UI (navbar, footer, hero, cards, forms, logo, ...)
 src/content/        All editable copy: site.ts, pricing.ts, legal.ts, agreement.ts
 supabase/migrations/ Database SQL (client sign-off table)
 src/lib/            Helpers: SEO/JSON-LD, form schema, logo geometry, class names
-public/brand/       Logo files (SVG mark + PNG lockups on dark and yellow)
+public/brand/       Logo files (SVG mark + WebP lockups)
 docs/               Architecture, design, content, deployment, reference material
 tailwind.config.ts  Design tokens (colours, fonts, shadows)
 next.config.mjs     Security headers

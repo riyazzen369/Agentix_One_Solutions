@@ -1,5 +1,5 @@
 # Project notes
-- Next.js 15 App Router + TS 5 + Tailwind 3. Brand tokens in `tailwind.config.ts` (lemon, ink, lavender, alabaster, slate, mint, neon).
+- Next.js 15 App Router + TS 5 + Tailwind 3. Brand tokens in `tailwind.config.ts`: black/teal theme (canvas, surface, surface-2, fg, muted, line, teal). See `HANDOFF.md`.
 - Content is centralized in `src/content/*`; pages in `src/app/*`; reusable UI in `src/components/*`. Full docs in `README.md` and `docs/`.
 - Work directly on `main`; every push auto-deploys to Vercel (live: https://agentix.stellaragents.in). No PR step.
 - Never invent client names, testimonials, metrics or contact details — use `[PLACEHOLDER]`.
@@ -7,7 +7,7 @@
 - SEO: every page needs one `h1`, a canonical + 120–155 char description via `pageMeta()`, and an entry in `sitemap.ts` (unless intentionally `noindex`). Breadcrumb bar + BreadcrumbList schema come from `lib/breadcrumbs.ts` — add new pages to its name map. FAQPage schema only where a visible FAQ exists. Images: WebP (or SVG), always with alt text; OG images stay PNG for social crawlers.
 - Lead CTAs use `LeadButton` (opens modal, falls back to `/contact#lead-form`).
 - Logo geometry lives in `src/lib/logo-paths.ts` (used by `LogoMark`, favicon, share image).
-- Hero robot (`HeroCenterpiece.tsx` + `RobotCompanion.tsx`): 3-scene tap story (1: 3 pulses + "How can I help you moron→sir!"; 2: no vibration, shy message, heart balloon bursts, WhatsApp pop-up; 3: 3 s vibration, "don't poke me", joke report pop-up). Vibration is Android-only. No animation library (Framer Motion removed); keep the lead form lazy-loaded.
+- Hero robot (`HeroCenterpiece.tsx` + `RobotCompanion.tsx`): tap greeting (tap → short greeting with "Book free call" and "Email us"). No animation library (Framer Motion removed); keep the lead form lazy-loaded.
 - Fonts: `next/font/local` latin files + tiny ₹ subsets in `src/app/fonts/`.
 - Motion: page fade via `app/template.tsx`, CSS scroll-progress bar, staggered reveals; all disabled under prefers-reduced-motion.
 - Keep prices/policy wording identical across `site.ts`, `pricing.ts`, `legal.ts`, `agreement.ts`.

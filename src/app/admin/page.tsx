@@ -33,12 +33,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <section className="dots border-b-2 border-ink">
+      <section className="dots border-b border-line">
         <div className="container flex flex-col gap-4 py-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow text-slate">Private</p>
+            <p className="eyebrow text-muted">Private</p>
             <h1 className="mt-2 text-4xl uppercase sm:text-5xl">Admin</h1>
-            <p className="mt-2 text-[15px] text-ink/80">Change prices and offers, and download signed agreements.</p>
+            <p className="mt-2 text-[15px] text-fg/80">Change prices and offers, and download signed agreements.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/" target="_blank" className={buttonClass("secondary", "min-h-[44px] px-4 py-2")}><ExternalLink aria-hidden className="h-4 w-4" />View website</Link>
@@ -50,7 +50,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="container py-8 sm:py-10">
         <nav aria-label="Admin sections" className="mb-8 flex flex-wrap gap-2">
           {tabs.map((t) => (
-            <Link key={t.id} href={`/admin?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined} className={cn("inline-flex min-h-[44px] items-center rounded-full border-2 border-ink px-4 font-display text-sm font-bold uppercase tracking-wide hover:bg-mint", tab === t.id ? "bg-ink text-lemon hover:text-ink" : "bg-alabaster")}>
+            <Link key={t.id} href={`/admin?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined} className={cn("inline-flex min-h-[44px] items-center rounded-full border border-line px-4 font-display text-sm font-bold uppercase tracking-wide hover:bg-teal/15", tab === t.id ? "bg-surface text-fg hover:text-fg" : "bg-surface")}>
               {t.label}
             </Link>
           ))}
@@ -66,19 +66,19 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </div>
             {rows && rows.length === 0 && <p className="card p-6">No sign-offs yet. They appear here as soon as a client signs.</p>}
             {rows && rows.length > 0 && (
-              <div className="overflow-x-auto rounded-brut border-2 border-ink bg-white shadow-brut-sm">
+              <div className="overflow-x-auto rounded-brut border border-line bg-surface-2 shadow-brut-sm">
                 <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
                   <caption className="sr-only">Signed agreements, newest first</caption>
-                  <thead className="bg-ink text-lemon">
-                    <tr>{["Reference", "Signed (IST)", "Name", "WhatsApp", "Business address or place", "Accepted", "Version"].map((h, i) => <th key={`${i}-${h}`} scope="col" className="px-3 py-3 font-display text-xs uppercase tracking-wide">{h}</th>)}</tr>
+                  <thead className="bg-surface text-fg">
+                    <tr>{["Reference", "Signed (IST)", "Name", "Phone", "Business address or place", "Accepted", "Version"].map((h, i) => <th key={`${i}-${h}`} scope="col" className="px-3 py-3 font-display text-xs uppercase tracking-wide">{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {rows.map((r, i) => (
-                      <tr key={`${r.ref}-${i}`} className="border-t-2 border-ink align-top">
+                      <tr key={`${r.ref}-${i}`} className="border-t border-line align-top">
                         <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs">{r.ref ?? "—"}</td>
                         <td className="whitespace-nowrap px-3 py-2.5">{istTime(r.created_at)}</td>
                         <td className="px-3 py-2.5 font-semibold">{r.full_name}</td>
-                        <td className="whitespace-nowrap px-3 py-2.5">{r.whatsapp}</td>
+                        <td className="whitespace-nowrap px-3 py-2.5">{r.phone}</td>
                         <td className="px-3 py-2.5">{r.address_or_place}</td>
                         <td className="px-3 py-2.5">{[r.accepted_msa, r.accepted_sow, r.accepted_dpa, r.accepted_terms].every(Boolean) ? "All 4 ✓" : "Incomplete"}</td>
                         <td className="whitespace-nowrap px-3 py-2.5">{r.agreement_version}</td>
@@ -88,7 +88,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 </table>
               </div>
             )}
-            <p className="mt-4 text-xs text-slate">Showing the latest 1,000. The CSV download includes every record.</p>
+            <p className="mt-4 text-xs text-muted">Showing the latest 1,000. The CSV download includes every record.</p>
           </div>
         )}
       </div>

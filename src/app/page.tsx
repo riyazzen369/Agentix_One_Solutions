@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { faqs, flows, services, testimonials } from "@/content/site";
+import { faqs, flows, services } from "@/content/site";
 import { pageMeta, faqLd } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
 import { FlowCard } from "@/components/FlowCard";
-import { TestimonialCard } from "@/components/TestimonialCard";
 import { CTASection } from "@/components/CTASection";
 import { FAQ } from "@/components/FAQ";
 import { Button } from "@/components/Button";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { JsonLd } from "@/components/JsonLd";
-import { TrustStrip } from "@/components/TrustStrip";
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "AI Agency in Bengaluru — Websites, AI Chatbots & Automation",
-    description: "Agentix One Solution is a Bengaluru AI agency building websites, apps, AI chatbots, workflow automation, LinkedIn outreach and cold-call AI agents.",
+    title: "AI Agency — Websites, AI Chatbots & Automation",
+    description: "Agentix One Solutions is an AI agency by Stellar Agents building websites, apps, AI chatbots, workflow automation, LinkedIn outreach and cold-call AI agents.",
     path: "/",
   }),
-  title: { absolute: "Agentix One Solution — AI Agency in Bengaluru | AI Systems That Work While You Grow" },
+  title: { absolute: "Agentix One Solutions by Stellar Agents — AI Systems That Work While You Grow" },
 };
 
 export default function Home() {
@@ -37,7 +35,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="flows-title" className="border-y-2 border-ink bg-alabaster">
+      <section aria-labelledby="flows-title" className="border-y border-line bg-surface">
         <div className="container py-20 sm:py-28">
           <SectionHeading eyebrow="AI automation" id="flows-title" title="Automate the work your team hates" text="Every flow below replaces hours of manual follow-up with a system that runs in the background — and hands over to your team when a human is needed." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -51,17 +49,6 @@ export default function Home() {
         <SectionHeading eyebrow="Process" id="process-title" title="How we work" text="A clear five-step path from first call to a system your team actually uses." />
         <ProcessSteps className="mt-12" />
       </section>
-
-      <section aria-labelledby="testimonials-title" className="border-y-2 border-ink bg-lavender">
-        <div className="container py-20 sm:py-28">
-          <SectionHeading eyebrow="Client stories" id="testimonials-title" title="Built for businesses that want to move faster" />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {testimonials.map((t, i) => <TestimonialCard key={i} {...t} />)}
-          </div>
-        </div>
-      </section>
-
-      <div className="pt-14 sm:pt-20"><TrustStrip /></div>
 
       <section aria-labelledby="faq-title" className="container grid gap-10 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading eyebrow="FAQ" id="faq-title" title="Straight answers" text="Pricing, payments, ownership and what we can (and can’t) promise." />

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const signoffSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name").max(120),
-  whatsapp: z
+  phone: z
     .string()
     .trim()
     .regex(/^\+?[\d\s-]+$/, "Use digits only, e.g. 98765 43210")

@@ -4,7 +4,7 @@ export type SignoffRow = {
   ref: string | null;
   created_at: string;
   full_name: string;
-  whatsapp: string;
+  phone: string;
   address_or_place: string;
   accepted_msa: boolean;
   accepted_sow: boolean;
@@ -15,7 +15,7 @@ export type SignoffRow = {
   agreement_hash: string;
 };
 
-const COLS = "ref,created_at,full_name,whatsapp,address_or_place,accepted_msa,accepted_sow,accepted_dpa,accepted_terms,method,agreement_version,agreement_hash";
+const COLS = "ref,created_at,full_name,phone,address_or_place,accepted_msa,accepted_sow,accepted_dpa,accepted_terms,method,agreement_version,agreement_hash";
 
 /** Newest first, paged 1000 at a time (Supabase's default row cap). Returns null on error. */
 export async function fetchSignoffs(token: string, max = 1000): Promise<SignoffRow[] | null> {
@@ -40,8 +40,8 @@ const cell = (v: unknown) => {
 };
 
 export function signoffsToCsv(rows: SignoffRow[]) {
-  const head = ["Reference", "Signed at (IST)", "Name", "WhatsApp", "Business address or place", "MSA accepted", "SOW accepted", "Data & Platform Compliance accepted", "Terms accepted", "Signature method", "Agreement version", "Agreement hash"];
+  const head = ["Reference", "Signed at (IST)", "Name", "Phone", "Business address or place", "MSA accepted", "SOW accepted", "Data & Platform Compliance accepted", "Terms accepted", "Signature method", "Agreement version", "Agreement hash"];
   const yn = (b: boolean) => (b ? "Yes" : "No");
-  const lines = rows.map((r) => [r.ref, istTime(r.created_at), r.full_name, r.whatsapp, r.address_or_place, yn(r.accepted_msa), yn(r.accepted_sow), yn(r.accepted_dpa), yn(r.accepted_terms), r.method, r.agreement_version, r.agreement_hash].map(cell).join(","));
+  const lines = rows.map((r) => [r.ref, istTime(r.created_at), r.full_name, r.phone, r.address_or_place, yn(r.accepted_msa), yn(r.accepted_sow), yn(r.accepted_dpa), yn(r.accepted_terms), r.method, r.agreement_version, r.agreement_hash].map(cell).join(","));
   return `﻿${[head.map(cell).join(","), ...lines].join("\r\n")}\r\n`;
 }

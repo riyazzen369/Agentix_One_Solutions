@@ -29,7 +29,7 @@ const grotesk = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — AI Agency in Bengaluru | ${site.tagline}`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} by Stellar Agents | ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
-export const viewport: Viewport = { themeColor: "#FFF21A", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#050505", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (

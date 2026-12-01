@@ -10,19 +10,17 @@ All copy, prices and legal text are **data files**, not hard-coded in pages. Edi
 | `src/content/signoff.ts` | Text shown on `/client-sign-off` (Master Service Agreement, Statement of Work, Data & Platform Compliance Acknowledgement), provider, agreement version. Owner-supplied wording, version `2026-11-24 v1`; bump `AGREEMENT_VERSION` whenever the text changes. Note: the SOW names the Godfather Menswear project. |
 | `src/content/agreement.ts` | Client Agreement page: key commitments, 3 sign-offs, 10 MSA clauses, onboarding checklist, invoice list |
 
-Contact values are read from environment variables (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`) so they can change without touching code. Phone display (`+91 99427 21263`) is derived from the WhatsApp number.
+The public contact email is `riyaz@stellaragents.in` (`site.contact.email` in `site.ts`). There is no public phone or WhatsApp number. See `HANDOFF.md`.
 
 ## Business details currently published
 
 | Item | Value |
 |---|---|
-| Business | Agentix One Solution — AI agency / freelancing studio |
+| Business | Agentix One Solutions — AI agency / freelancing studio |
 | Tagline | AI Systems That Work While You Grow |
-| Location | Bengaluru, Karnataka, India |
-| Email | md.riyazzen369@gmail.com |
-| Phone / WhatsApp | +91 99427 21263 |
-| Business hours | 9:00 AM – 9:00 PM IST (days not specified) |
-| LinkedIn | https://www.linkedin.com/in/mohamed-riyaz-s-8458891b1 (the only social link) |
+| Location | Chennai, Tamil Nadu, India |
+| Email | riyaz@stellaragents.in |
+| Parent brand | Stellar Agents (https://stellaragents.in), legal entity STELLARONE HEALTH TECHNOLOGIES PRIVATE LIMITED |
 
 ## Services (7)
 
@@ -77,7 +75,7 @@ Key commercial terms (kept consistent across Terms, Refund policy, SOW template,
 - Data processor role under the DPDP Act, 2023; client confirms lawful consent; platform-penalty indemnity
 - Confidentiality for 2 years after termination
 - 15 days' written notice; 25% kill fee on remaining value for fixed-price projects terminated midway
-- Governing law: India; courts in Bengaluru, Karnataka
+- Governing law: India; courts as stated in the SOW
 - Third-party tools and accounts are paid for and owned by the client
 
 Deliberately **not** published: bank details, UPI ID, PAN, Udyam number, SAC codes (these belong in the private invoice template). The TDS section reference was replaced by "applicable income-tax law" because thresholds have changed; confirm with a CA.
@@ -93,20 +91,4 @@ Every legal page carries: *"This website provides general information and templa
 
 ## Open placeholders
 
-Search the code for `PLACEHOLDER` to find them all. Currently open:
-
-| Placeholder | Where |
-|---|---|
-| Registered business / legal entity name | `site.ts` (`legalEntity`), agreement parties |
-| GSTIN (if registered) | `site.ts` (`gstin`) |
-| Grievance Officer name, email, address | `site.ts` (`grievanceOfficer`), Privacy Policy |
-| Effective date of policies | `site.ts` (`effectiveDate`) |
-| Business full address (agreement) | `agreement.ts` (`msaParties.provider`) |
-| Authorised signatory name and PAN | `client-agreement/page.tsx` signature block |
-| Standalone SOW price | `site.ts` (service 8 price) |
-| Data retention period | `legal.ts` (Privacy Policy) |
-| Refund percentage and processing time | `legal.ts` (Refund policy) |
-| Three client testimonials | `site.ts` (`testimonials`) — add only real, permitted quotes |
-| Business days (hours currently show times only) | `site.ts` (`hours`) |
-| "Within 24 hours" reply promise | `site.ts` (`responseNote`) — confirm you can honour it |
-| Analytics note in Cookie Policy | `legal.ts` — update if analytics are added |
+Unknown company facts are hidden rather than shown as placeholders. The list of values still needed is in `HANDOFF.md`.

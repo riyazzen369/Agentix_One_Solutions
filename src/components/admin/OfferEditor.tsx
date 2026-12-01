@@ -31,11 +31,11 @@ export function OfferEditor({ initial }: { initial: Offer }) {
   return (
     <form onSubmit={save} noValidate className="space-y-5">
       <label className="flex min-h-[44px] cursor-pointer items-center gap-3 font-semibold">
-        <input type="checkbox" className="h-5 w-5 accent-ink" checked={o.enabled} onChange={(e) => set("enabled", e.target.checked)} />
+        <input type="checkbox" className="h-5 w-5 accent-teal" checked={o.enabled} onChange={(e) => set("enabled", e.target.checked)} />
         Show the offer banner at the top of every page
       </label>
       <div>
-        <label htmlFor="offer-text" className="mb-1.5 block text-sm font-semibold">Offer message <span className="font-normal text-slate">({o.text.length}/160)</span></label>
+        <label htmlFor="offer-text" className="mb-1.5 block text-sm font-semibold">Offer message <span className="font-normal text-muted">({o.text.length}/160)</span></label>
         <input id="offer-text" className="field" maxLength={160} value={o.text} onChange={(e) => set("text", e.target.value)} placeholder="e.g. Festival offer: 10% off Plan B until 31 December" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -51,14 +51,14 @@ export function OfferEditor({ initial }: { initial: Offer }) {
       <div>
         <label htmlFor="offer-ends" className="mb-1.5 block text-sm font-semibold">Ends on (optional)</label>
         <input id="offer-ends" type="date" className="field max-w-xs" value={o.endsOn} onChange={(e) => set("endsOn", e.target.value)} />
-        <p className="mt-1 text-xs text-slate">The banner hides itself after this date (India time).</p>
-        {expired && o.enabled && <p role="alert" className="mt-2 rounded-lg border-2 border-ink bg-lemon p-2 text-sm font-semibold">This date has already passed, so the banner will stay hidden. Choose a later date or clear it.</p>}
+        <p className="mt-1 text-xs text-muted">The banner hides itself after this date (India time).</p>
+        {expired && o.enabled && <p role="alert" className="mt-2 rounded-lg border border-line bg-canvas p-2 text-sm font-semibold">This date has already passed, so the banner will stay hidden. Choose a later date or clear it.</p>}
       </div>
       {o.text && (
         <div>
           <p className="mb-1.5 text-sm font-semibold">Preview</p>
-          <div className="rounded-lg bg-ink px-3 py-2 text-center text-sm font-semibold text-lemon">
-            {o.text} {o.ctaLabel && o.ctaHref ? <span className="ml-2 rounded-lg border-2 border-lemon px-2 py-0.5 text-xs font-bold uppercase">{o.ctaLabel}</span> : null}
+          <div className="rounded-lg bg-surface px-3 py-2 text-center text-sm font-semibold text-fg">
+            {o.text} {o.ctaLabel && o.ctaHref ? <span className="ml-2 rounded-lg border border-line px-2 py-0.5 text-xs font-bold uppercase">{o.ctaLabel}</span> : null}
           </div>
         </div>
       )}

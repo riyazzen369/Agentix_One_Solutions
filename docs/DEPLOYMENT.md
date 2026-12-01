@@ -6,7 +6,7 @@
 |---|---|
 | Host | Vercel (Hobby plan) |
 | Team / project | `the-obscene-agents` / `agentix_one_solutions` |
-| Git repository | `riyazzen369/Agentix_One_Solutions` (GitHub), connected to the Vercel project |
+| Git repository | `riyazzen369/Agentix_One_Solutions` (GitHub). Stellar Agents deploys from the `stellar-fixes` branch as a Vercel preview; see `HANDOFF.md` |
 | Production branch | `main` — every push deploys to production automatically |
 | Framework preset | Next.js (pinned in `vercel.json`) |
 | Build / install / output | defaults (`next build`, `npm install`, `.next`) — **leave the Output Directory override off** |
@@ -18,24 +18,27 @@
 
 Set in Vercel → Project → **Settings → Environment Variables** (Production, Preview, Development). Never commit real secrets; `.env.local` is git-ignored.
 
-| Variable | Type | Current value / note |
+| Variable | Type | Note |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | public | `https://agentix.stellaragents.in` — the live custom domain. Canonicals, sitemap, robots and share images all read this; **redeploy after changing it** |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | public | `md.riyazzen369@gmail.com` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | `919942721263` (digits, country code first) |
-| `CONTACT_TO_EMAIL` | secret | `md.riyazzen369@gmail.com` — inbox that receives leads |
-| `RESEND_API_KEY` | secret | **Not set yet.** Create at resend.com |
-| `ADMIN_EMAIL` | secret | `md.riyazzen369@gmail.com` — the only email allowed into `/admin` |
-| `SUPABASE_URL` | secret | `https://kgujijfpoucohmtlrbzn.supabase.co` (client sign-off database) |
-| `SUPABASE_PUBLISHABLE_KEY` | secret | Set in Vercel. Publishable key of the Agentix Supabase project; INSERT-only by row-level security. Get it from Supabase → Project Settings → API Keys |
-| `CONTACT_FROM_EMAIL` | secret | **Not set yet.** e.g. `Agentix Leads <leads@yourdomain.com>` on a domain verified in Resend |
-| `GOOGLE_SITE_VERIFICATION` | optional | Token from Search Console → "HTML tag" verification. Rendered as `<meta name="google-site-verification">`; omitted when unset |
+| `NEXT_PUBLIC_SITE_URL` | public | `https://agentix.stellaragents.in` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USERNAME` | public | Optional. SMTP, same names as the main stellaragents.in site. Used before Resend when `SMTP_PASSWORD` is set |
+| `SMTP_PASSWORD` | secret | Not set yet |
+| `RESEND_API_KEY` | secret | Not set yet. See `HANDOFF.md` |
+| `CONTACT_TO` | public | Comma separated. Defaults to `riyaz@stellaragents.in,support@stellaragents.in` |
+| `CONTACT_FROM` | public | Sender on a Resend-verified domain. Not set yet |
+| `NEXT_PUBLIC_SUPABASE_URL` | public | Not set yet |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Not set yet. INSERT-only by row-level security |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret | Optional, server only |
+| `ADMIN_EMAIL` | public | Defaults to `riyaz@stellaragents.in` |
+| `GOOGLE_SITE_VERIFICATION` | optional | Token from Search Console "HTML tag" verification; omitted when unset |
+
+(Older names `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` still work.)
 
 `NEXT_PUBLIC_*` values are embedded in the built pages, so **redeploy after changing them**.
 
 ### Contact form email setup (still needed)
 
-Until `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` exist, form submissions show an error to visitors (by design, so leads are never silently lost). Visitors can still use WhatsApp, email and phone.
+Until `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` exist, form submissions show an error to visitors (by design, so leads are never silently lost). Visitors are shown an email link to riyaz@stellaragents.in instead.
 
 1. Create a free account at https://resend.com and add + verify your sending domain (needed to send from your own address).
 2. Create an API key; add it to Vercel as `RESEND_API_KEY`.
@@ -99,7 +102,7 @@ Vercel builds each push (typically 1–3 minutes; builds may wait in a queue on 
 | Build error: *No Output Directory named "public" found* | Project preset is "Other". Settings → Build and Deployment → Framework Preset → **Next.js**, Output Directory override **off**, then redeploy. (`vercel.json` now pins this.) |
 | Visitors are asked to log in to Vercel | Deployment Protection is on. Turn **Vercel Authentication** off. |
 | Pages show `example.com` URLs | `NEXT_PUBLIC_SITE_URL` not set; set it and redeploy. |
-| Contact / WhatsApp details show `[PLACEHOLDER]` | `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_WHATSAPP_NUMBER` not set; set and redeploy. |
+| Contact form says it cannot send | `RESEND_API_KEY` or `CONTACT_FROM` is not set; set both and redeploy. |
 | Form shows "couldn't send your request" | Resend variables missing or the sender domain is not verified. |
 | Admin page or sign-off form stops saving | Free Supabase projects pause when inactive. Open the Supabase dashboard and restore the project. |
 | `npm run build` fails locally on TypeScript | Keep TypeScript on major 5 (TS 6 breaks the Next 15 build). |

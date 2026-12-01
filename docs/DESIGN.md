@@ -1,3 +1,5 @@
+> **Updated 2 Dec 2026:** the site now uses a black and teal theme (tokens `canvas #050505`, `surface #0e0e0e`, `surface-2 #171717`, `fg #f5f5f5`, `muted #a3a3a3`, `line #2a2a2a`, `teal #2dd4bf`). The yellow/lemon tables below are historical.
+
 # Design System
 
 Style: bold, minimalist **neo-brutalist** with Swiss layout discipline and premium-SaaS clarity — thick black borders, crisp offset shadows, generous spacing, one dominant brand colour. No gradients, glassmorphism or stock imagery.
