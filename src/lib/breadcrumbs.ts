@@ -6,6 +6,7 @@ const names: Record<string, string> = {
   ...Object.fromEntries([...nav, ...legalNav].map((n) => [n.href, n.label])),
   "/contact/thank-you": "Request received",
   "/client-sign-off": "Client sign-off",
+  "/sow-legal": "SOW & Legal",
 };
 
 // Legal documents sit under the "SOW & Legal" hub; the thank-you page sits under Contact.
