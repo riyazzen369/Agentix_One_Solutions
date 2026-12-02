@@ -2,8 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { sameOrigin } from "@/lib/same-origin";
 import { leadSchemaChecked, type Lead } from "@/lib/lead-schema";
 import { formOptions, site } from "@/content/site";
-import { emailConfigured } from "@/lib/env";
+import { emailConfigured, zohoConfigured } from "@/lib/env";
 import { sendMail } from "@/lib/mailer";
+import { createLead } from "@/lib/zoho";
 
 const hits = new Map<string, number[]>();
 const WINDOW = 10 * 60 * 1000;
@@ -43,25 +44,41 @@ function fromFormData(fd: FormData) {
   return flat;
 }
 
-/** Returns "sent", "not-configured" (no Resend settings) or "failed". */
+const lines = (lead: Lead) => rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n");
+
+/** Emails the team and stores the lead in Zoho CRM. Succeeds when at least one of the two worked. */
 async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"> {
-  if (!emailConfigured()) {
+  const mailOn = emailConfigured();
+  const crmOn = zohoConfigured();
+  if (!mailOn && !crmOn) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] Email not configured. Lead received (development only):\n" + rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"));
+      console.info("[contact] Nothing configured. Lead received (development only):\n" + lines(lead));
       return "sent";
     }
-    console.error("[contact] email settings (SMTP or Resend) are missing, so the lead was NOT delivered");
+    console.error("[contact] no email or Zoho CRM settings, so the lead was NOT delivered");
     return "not-configured";
   }
   const html = `<h2>New call request — ${esc(site.name)}</h2><table cellpadding="6">${rows(lead)
     .map(([l, v]) => `<tr><td valign="top"><strong>${l}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table>`;
-  return sendMail({
-    replyTo: lead.email,
-    subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "),
-    html,
-    text: rows(lead).map(([l, v]) => `${l}: ${v}`).join("\n"),
-  });
+  const [mail, leadId] = await Promise.all([
+    mailOn
+      ? sendMail({ replyTo: lead.email, subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "), html, text: lines(lead) })
+      : Promise.resolve("not-configured" as const),
+    crmOn ? createLead({ name: lead.name, email: lead.email, phone: lead.phone, company: lead.businessName, description: `Source: Agentix One Solutions website\n${lines(lead)}` }) : Promise.resolve(null),
+  ]);
+  if (mail !== "sent" && !leadId) return "failed";
+  if (mailOn && mail === "sent") {
+    // Courtesy confirmation to the visitor. Best effort: never blocks or fails the request.
+    void sendMail({
+      to: [lead.email],
+      replyTo: site.contact.email,
+      subject: `We received your request — ${site.name}`,
+      html: `<p>Hi ${esc(lead.name)},</p><p>Thanks for contacting ${esc(site.name)}. We have your request about <strong>${esc(lead.service)}</strong> and will reply by email soon.</p><p>If anything is urgent, write to <a href="mailto:${site.contact.email}">${site.contact.email}</a>.</p><p>— ${esc(site.name)}, by ${esc(site.parent)}</p>`,
+      text: `Hi ${lead.name},\n\nThanks for contacting ${site.name}. We have your request about ${lead.service} and will reply by email soon.\nIf anything is urgent, write to ${site.contact.email}.\n\n— ${site.name}, by ${site.parent}`,
+    }).catch(() => undefined);
+  }
+  return "sent";
 }
 
 export async function POST(req: NextRequest) {

@@ -11,10 +11,12 @@ yellow theme, the WhatsApp contact and the Bengaluru details; where they disagre
 2. **Contact**: all personal Gmail, WhatsApp and phone details were removed. The public address is `riyaz@stellaragents.in`.
    The WhatsApp buttons became "Email us" links. The form asks for a phone number instead of a WhatsApp number.
 3. **Contact form** (`/api/contact`): checks the input on the server, has a honeypot, a 3-second timing check,
-   a same-origin check and a basic per-IP rate limit. It sends mail with Resend. If Resend is not set up it shows a clear
-   message and an email link to riyaz@stellaragents.in. Nothing is dropped silently.
-   **Client sign-off** (`/api/signoff`) saves to Supabase and also emails support@. If neither is set up the page says so and offers email.
-   **Admin** (`/admin`) signs in with a Supabase Auth user. Admin rights now come from the `app_admins` table, not one hard-coded email.
+   a same-origin check and a basic per-IP rate limit. On submit it (a) emails the team through Zoho ZeptoMail (SMTP and Resend remain
+   as fallbacks), (b) creates a Lead in Zoho CRM, and (c) sends the visitor a short confirmation email. It succeeds if at least one of
+   (a) or (b) worked. If neither is set up it shows a clear message and an email link to riyaz@stellaragents.in. Nothing is dropped silently.
+   **Client sign-off** (`/api/signoff`): the visitor types name, email, phone and address and ticks four boxes. The server notes it on the
+   matching Zoho CRM Lead (or creates one), emails the team, and, if `ZOHO_SIGN_TEMPLATE_ID` is set, sends a formal Zoho Sign request to the client.
+   **Supabase and the `/admin` pages were removed.** Leads and sign-offs are viewed in Zoho CRM; prices are edited in `src/content/`.
 4. **Placeholders**: testimonials removed from the home page. Legal entity, address (city only) and email come from known facts.
    (Update 2 Dec, later: the GSTIN, full office address and "Last updated 2 December 2026" date were added from Stellar Agents' own records; grievance contact is riyaz@stellaragents.in.) Signatory and PAN stay hidden. Sample client text (the "Godfather Menswear" SOW)
    was replaced with generic wording. Fixed legal numbers (late-fee rate, kill fee, warranty days, notice period, confidentiality years,
@@ -31,34 +33,34 @@ yellow theme, the WhatsApp contact and the Bengaluru details; where they disagre
 | Name | Secret? | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | no | `https://agentix.stellaragents.in` |
-| `RESEND_API_KEY` | **yes** | Resend API key (server only) |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USERNAME` / `SMTP_PASSWORD` | no | Optional alternative to Resend, same names as the main stellaragents.in site (its PHP handler uses SMTP). Password is secret |
 | `CONTACT_TO` | no | Comma separated. Defaults to `riyaz@stellaragents.in,support@stellaragents.in` |
-| `CONTACT_FROM` | no | e.g. `Agentix One Solutions <leads@stellaragents.in>` on a Resend-verified domain |
-| `NEXT_PUBLIC_SUPABASE_URL` | no | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | no | Public anon key (RLS limits it to INSERT on sign-offs) |
-| `SUPABASE_SERVICE_ROLE_KEY` | **yes** | Optional. Server-only; used for sign-off inserts when set |
-| `ADMIN_EMAIL` | no | Defaults to `riyaz@stellaragents.in` |
+| `CONTACT_FROM` | no | `Agentix One Solutions <noreply@stellaragents.in>` (or riyaz@). Must be on a ZeptoMail-verified domain |
+| `ZEPTOMAIL_TOKEN` | **yes** | ZeptoMail "Send Mail token" (looks like `Zoho-enczapikey ...`) |
+| `ZEPTOMAIL_API_URL` | no | Only to override. Default `https://api.zeptomail.in/v1.1/email` (India) |
+| `ZOHO_DC` | no | `in` (India). Others: `com`, `eu`, `au`, `jp` |
+| `ZOHO_CLIENT_ID` | no | Self Client id from api-console.zoho.in |
+| `ZOHO_CLIENT_SECRET` | **yes** | Self Client secret |
+| `ZOHO_REFRESH_TOKEN` | **yes** | Refresh token from the one-time grant code (scopes below) |
+| `ZOHO_SIGN_TEMPLATE_ID` | no | Zoho Sign template id for the client sign-off agreement |
+| `ZOHO_SIGN_PROVIDER_EMAIL` | no | Optional. Counter-signer if the template has a second role. Default: first `CONTACT_TO` address |
+| `ZOHO_LEAD_SOURCE` | no | Optional. Lead Source picklist value. Default `Online Store` (the CRM has no "Web Site" value) |
+| `SMTP_*`, `RESEND_API_KEY` | secret | Optional fallbacks, used only if ZeptoMail is not set. Order: ZeptoMail, SMTP, Resend |
 
-Old names (`CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`) still work.
-`NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_WHATSAPP_NUMBER` are no longer read and can be deleted.
+Scopes for the Self Client: `ZohoCRM.modules.leads.CREATE,ZohoCRM.modules.leads.READ,ZohoCRM.modules.notes.CREATE,ZohoSign.documents.ALL,ZohoSign.templates.READ`.
+`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_WHATSAPP_NUMBER` and any Supabase variables are not read and can be deleted.
 
 ## Accounts, keys and DNS still needed
 
-**Resend**
-1. A Resend account for Stellar Agents (an owner login only Stellar Agents holds).
-2. Add and verify the sending domain `stellaragents.in` (or a subdomain such as `mail.stellaragents.in`). This needs DNS records at the
-   DNS host: the SPF (TXT) and DKIM (CNAME/TXT) records Resend shows, plus an optional DMARC TXT record. **Do not add them without Pavithra's yes.**
-3. Create an API key with "Sending access" only → `RESEND_API_KEY`. Choose `CONTACT_FROM` on the verified domain.
-4. Make sure the mailbox `riyaz@stellaragents.in` exists and can receive mail.
+**Zoho CRM / Sign OAuth**: api-console.zoho.in → Self Client → paste the scopes above → generate code (10 minutes) → exchange for a refresh token
+(`POST https://accounts.zoho.in/oauth/v2/token` with `grant_type=authorization_code`, client id, secret and the code). Paste the three values
+into Vercel yourself.
 
-**Supabase**
-1. A Supabase project for Stellar Agents (region: Mumbai / ap-south-1 if data should stay in India).
-2. Run the SQL files in `supabase/migrations/` in order. The last one, `20261202_stellar_agents_admin_and_phone.sql`, renames the
-   WhatsApp column to `phone` and moves admin rights to `app_admins`.
-3. Authentication → Users → add `riyaz@stellaragents.in` (or another admin) with a strong password, and turn off public sign-ups.
-   Add the same email to `app_admins` if it is not `riyaz@stellaragents.in`.
-4. Copy Project URL, anon key (and optionally the service-role key) into the Vercel settings above.
+**ZeptoMail (India)**: create a Mail Agent, add the domain `stellaragents.in`, then publish the DKIM and (optional) bounce records ZeptoMail shows,
+and add `include:zeptomail.in` to the existing SPF record at the DNS host (the current SPF only allows Microsoft 365). DNS for stellaragents.in is
+hosted at Hostinger (`orbit.dns-parking.com` / `horizon.dns-parking.com`). **Do not add records without Pavithra's yes.**
+
+**Zoho Sign template**: create a template with a text field for each of `Client name`, `Client email`, `Client phone`, `Client address`,
+`Reference`, `Date` (the labels must match exactly), one signer role for the client (and an optional second role for Stellar), then copy the template id.
 
 ## Values still needed from Stellar Agents (hidden on the site until supplied)
 

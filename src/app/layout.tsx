@@ -9,7 +9,6 @@ import { LeadModalProvider } from "@/components/LeadModal";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { OfferBanner } from "@/components/OfferBanner";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
 // Latin text fonts are preloaded by Next. The rupee sign (₹) is not in the latin subset, so it comes from
@@ -50,7 +49,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="pb-[76px] sm:pb-0">
         <LeadModalProvider>
-          <OfferBanner />
           <Navbar />
           <main id="main">
             <Breadcrumbs />

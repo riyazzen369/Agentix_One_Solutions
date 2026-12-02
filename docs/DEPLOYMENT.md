@@ -1,3 +1,5 @@
+> **Superseded (2 Dec 2026):** Supabase, Resend and the admin pages were replaced by Zoho ZeptoMail, Zoho CRM and Zoho Sign. See `HANDOFF.md` for the current variables and steps.
+
 # Deployment Guide
 
 ## Current production setup
