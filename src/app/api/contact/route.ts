@@ -1,25 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { sameOrigin } from "@/lib/same-origin";
+import { hitAll, type Limit } from "@/lib/rate-limit";
+import { clientIp, noStore, readBodyCapped } from "@/lib/request";
+import { esc, oneLine } from "@/lib/sanitize";
 import { leadSchemaChecked, type Lead } from "@/lib/lead-schema";
-import { formOptions, site } from "@/content/site";
+import { site } from "@/content/site";
 import { emailConfigured, zohoConfigured } from "@/lib/env";
 import { sendMail } from "@/lib/mailer";
 import { createLead } from "@/lib/zoho";
-
-const hits = new Map<string, number[]>();
-const WINDOW = 10 * 60 * 1000;
-const MAX = 5;
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > MAX;
-}
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -36,7 +24,7 @@ function rows(lead: Lead): [string, string][] {
 }
 
 /** Plain HTML form posts (no JavaScript) cannot send nested data, so rebuild it from flat fields. */
-function fromFormData(fd: FormData) {
+function fromFormData(fd: URLSearchParams) {
   const flat: Record<string, unknown> = Object.fromEntries(fd);
   const used = fd.getAll("used").map(String);
   flat.previousSpend = used.map((service) => ({ service, amount: Number(String(fd.get(`amount:${service}`) ?? "0").replace(/\D/g, "")) || 0 }));
@@ -63,7 +51,7 @@ async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"
     .join("")}</table>`;
   const [mail, leadId] = await Promise.all([
     mailOn
-      ? sendMail({ replyTo: lead.email, subject: `New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`.replace(/[\r\n]+/g, " "), html, text: lines(lead) })
+      ? sendMail({ replyTo: lead.email, subject: oneLine(`New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`), html, text: lines(lead) })
       : Promise.resolve("not-configured" as const),
     crmOn ? createLead({ name: lead.name, email: lead.email, phone: lead.phone, company: lead.businessName, description: `Source: Agentix One Solutions website\n${lines(lead)}` }) : Promise.resolve(null),
   ]);
@@ -81,35 +69,48 @@ async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"
   return "sent";
 }
 
+const IP_LIMIT: Limit = { name: "contact-ip", max: 5, windowMs: 10 * 60_000 };
+const EMAIL_LIMIT: Limit = { name: "contact-email", max: 3, windowMs: 60 * 60_000 }; // caps confirmation mails to one inbox
+const GLOBAL_LIMIT: Limit = { name: "contact-all", max: 60, windowMs: 60 * 60_000 }; // per instance
+
 export async function POST(req: NextRequest) {
   const isForm = !req.headers.get("content-type")?.includes("application/json");
-  const reply = (ok: boolean, error?: string, status = 400) =>
-    isForm
-      ? NextResponse.redirect(new URL(`/contact/thank-you${ok ? "" : "?status=error"}`, req.nextUrl.origin), 303)
-      : NextResponse.json(ok ? { ok: true } : { error }, { status: ok ? 200 : status });
+  const reply = (ok: boolean, error?: string, status = 400, retryAfter = 0) => {
+    const headers: Record<string, string> = { ...noStore, ...(retryAfter ? { "Retry-After": String(retryAfter) } : {}) };
+    if (isForm && status !== 429) {
+      const res = NextResponse.redirect(new URL(`/contact/thank-you${ok ? "" : "?status=error"}`, req.nextUrl.origin), 303);
+      Object.entries(headers).forEach(([k, v]) => res.headers.set(k, v));
+      return res;
+    }
+    return NextResponse.json(ok ? { ok: true } : { error }, { status: ok ? 200 : status, headers });
+  };
 
   if (!sameOrigin(req)) return reply(false, "Request not allowed.", 403);
-  if (Number(req.headers.get("content-length") ?? 0) > 50_000) return reply(false, "Request too large.", 413);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
-  if (rateLimited(ip)) return reply(false, "Too many requests. Please try again in a few minutes.", 429);
+  const ip = clientIp(req);
+  const wait = hitAll([[IP_LIMIT, ip], [GLOBAL_LIMIT, "all"]]);
+  if (wait) return reply(false, "Too many requests. Please try again in a few minutes.", 429, wait);
 
+  const raw = await readBodyCapped(req, 50_000).catch(() => null);
+  if (raw === null) return reply(false, "Request too large.", 413);
   let body: unknown;
   try {
-    body = isForm ? fromFormData(await req.formData()) : await req.json();
+    body = isForm ? fromFormData(new URLSearchParams(raw)) : JSON.parse(raw);
   } catch {
     return reply(false, "Invalid request.");
   }
 
   const parsed = leadSchemaChecked.safeParse(body);
   if (!parsed.success) return reply(false, "Please check the form fields and try again.");
-  const known = new Set(formOptions.pastServices);
-  if (!formOptions.callTypes.includes(parsed.data.callType) || parsed.data.previousSpend.some((p) => !known.has(p.service)) || new Set(parsed.data.previousSpend.map((p) => p.service)).size !== parsed.data.previousSpend.length)
+  if (new Set(parsed.data.previousSpend.map((p) => p.service)).size !== parsed.data.previousSpend.length)
     return reply(false, "Please check the form fields and try again.");
 
   const { website, startedAt, ...lead } = parsed.data;
   const tooFast = startedAt && Date.now() - Number(startedAt) < 3000;
   if (website || tooFast) return reply(true); // silently drop bots
+
+  const emailWait = hitAll([[EMAIL_LIMIT, lead.email.toLowerCase()]]);
+  if (emailWait) return reply(false, "Too many requests. Please try again later.", 429, emailWait);
 
   const result = await deliver(lead).catch((e) => {
     console.error("[contact]", e);
