@@ -35,6 +35,12 @@ jobs:
             echo "::notice::Vercel secrets are not set yet, so the live deploy was skipped."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            # Pasted secrets often carry a trailing newline/space; strip it so Vercel accepts the values.
+            for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+              val=$(printf '%s' "${!v}" | tr -d '[:space:]')
+              echo "::add-mask::$val"
+              echo "$v=$val" >> "$GITHUB_ENV"
+            done
           fi
 
       - uses: actions/setup-node@v4
