@@ -10,8 +10,8 @@ import { buttonClass } from "@/components/Button";
 import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = pageMeta({
-  title: "AI Automations — Workflow, WhatsApp, LinkedIn & Payment Follow-Up",
-  description: "Workflow automation agency in India: lead qualification, WhatsApp follow-ups, CRM and Sheets automation, booking, payment follow-ups and outreach.",
+  title: "Small Business Workflow Automation",
+  description: "Workflow automation for small businesses in India: lead qualification, WhatsApp follow-ups, CRM and Sheets updates, booking and payment reminders.",
   path: "/ai-automations",
 });
 

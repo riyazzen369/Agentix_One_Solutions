@@ -12,9 +12,9 @@ export function Footer() {
           <Logo dark />
           <p className="max-w-xs text-fg/80">{site.tagline}. {site.name} builds websites, apps and automation systems for growing businesses.</p>
           <p className="text-sm text-fg/80">
-            {site.name} is a service of{" "}
+            {site.name},{" "}
             <a href={PARENT_URL} className="inline-flex items-center gap-1 font-semibold text-teal underline decoration-teal/50 underline-offset-4 hover:decoration-teal">
-              {site.parent}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+              a Stellar Agents company<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
             </a>
           </p>
           <ul className="space-y-2 text-sm text-fg/80">
@@ -24,7 +24,7 @@ export function Footer() {
           </ul>
         </div>
         <FooterCol title="Company" links={[{ label: "Home", href: "/" }, ...nav]} />
-        <FooterCol title="Services" links={services.map((s) => ({ label: s.title, href: `/services#${s.slug}` }))} />
+        <FooterCol title="Services" links={services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))} />
         <div>
           {site.socials.length > 0 && (
             <>

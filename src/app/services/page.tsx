@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { services, PRICE_NOTE } from "@/content/site";
 import { pageMeta, servicesLd } from "@/lib/seo";
@@ -10,8 +11,8 @@ import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Services — Websites, Apps, AI Chatbots & Automation",
-  description: "Website and app development, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up automation.",
+  title: "AI Chatbots, Automation & Websites",
+  description: "Seven AI services from Agentix One Solutions: chatbots, workflow automation, websites, apps, LinkedIn outreach, cold-call agents and payment follow-ups.",
   path: "/services",
 });
 
@@ -55,6 +56,9 @@ export default async function ServicesPage() {
               </dl>
               <p className="mt-3 text-xs text-muted">{PRICE_NOTE}</p>
               <LeadButton service={s.title} className={buttonClass("primary", "mt-6 w-full")}>Get a custom quote</LeadButton>
+              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-[44px] items-center justify-center font-display text-sm font-bold uppercase tracking-wide underline decoration-2 underline-offset-4 decoration-teal/70 hover:decoration-teal">
+                Full details and FAQ<span className="sr-only">: {s.title}</span>
+              </Link>
             </div>
           </section>
         ))}

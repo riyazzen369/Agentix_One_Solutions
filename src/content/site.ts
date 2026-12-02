@@ -5,6 +5,21 @@ import { CONTACT_PUBLIC_EMAIL } from "@/lib/env";
 
 export const PARENT_URL = "https://stellaragents.in";
 
+/** The one public address of this site. Every canonical, sitemap and JSON-LD URL is built from it. */
+export const CANONICAL_SITE_URL = "https://agentix.stellaragents.in";
+
+/** NEXT_PUBLIC_SITE_URL wins, but a *.vercel.app value is ignored so the old address never leaks into canonicals or JSON-LD. */
+function resolveSiteUrl() {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
+  if (!raw) return CANONICAL_SITE_URL;
+  try {
+    const host = new URL(raw).hostname.toLowerCase();
+    return host.endsWith(".vercel.app") ? CANONICAL_SITE_URL : raw;
+  } catch {
+    return CANONICAL_SITE_URL;
+  }
+}
+
 export const site = {
   name: "Agentix One Solutions",
   shortName: "Agentix",
@@ -13,7 +28,7 @@ export const site = {
   tagline: "AI Systems That Work While You Grow",
   description:
     "Agentix One Solutions, by Stellar Agents, builds websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up systems for growing businesses.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://agentix.stellaragents.in").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   locale: "en_IN",
   address: { locality: "Chennai", region: "Tamil Nadu", country: "India", countryCode: "IN" },
   contact: {
