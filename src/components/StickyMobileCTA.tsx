@@ -22,7 +22,7 @@ export function StickyMobileCTA() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  if (pathname === "/contact" || pathname.startsWith("/admin")) return null;
+  if (pathname === "/contact") return null;
 
   return (
     <div

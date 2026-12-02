@@ -8,8 +8,6 @@ import { LeadButton } from "@/components/LeadModal";
 import { buttonClass } from "@/components/Button";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
-import { getContent } from "@/lib/site-content";
-import { applyServices } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "Services — Websites, Apps, AI Chatbots & Automation",
@@ -18,8 +16,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function ServicesPage() {
-  const { pricing } = await getContent();
-  const list = applyServices(services, pricing);
+  const list = services;
   return (
     <>
       <PageHeader eyebrow="Services" title="Seven ways to put AI to work in your business" text="Pick one system or combine them. Every engagement starts with a free call and a written scope, so you know exactly what you get and what it costs." />

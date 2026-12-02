@@ -1,3 +1,5 @@
+> **Superseded (2 Dec 2026):** the Supabase, Resend and `/admin` sections below describe the earlier design. Email, lead storage and sign-off now use Zoho ZeptoMail, Zoho CRM and Zoho Sign (see `HANDOFF.md`).
+
 # Architecture — Frontend and Backend
 
 ## Overview

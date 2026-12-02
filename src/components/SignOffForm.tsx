@@ -7,7 +7,7 @@ import { signoffSchema, type Signoff } from "@/lib/signoff-schema";
 import { buttonClass } from "./Button";
 import { mailtoSupport } from "@/content/site";
 
-type Receipt = { ref: string; signedAt: string; version: string; fullName: string };
+type Receipt = { ref: string; signedAt: string; version: string; fullName: string; esign: boolean };
 type CheckName = "acceptMsa" | "acceptSow" | "acceptDpa" | "acceptTerms";
 
 export function SignOffForm({ checks }: { checks: { name: CheckName; label: string }[] }) {
@@ -33,9 +33,9 @@ export function SignOffForm({ checks }: { checks: { name: CheckName; label: stri
     setServerError("");
     try {
       const res = await fetch("/api/signoff", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const json = (await res.json().catch(() => ({}))) as { ref?: string; signedAt?: string; version?: string; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { ref?: string; signedAt?: string; version?: string; esign?: boolean; error?: string };
       if (!res.ok || !json.ref) throw new Error(json.error || "Something went wrong. Please try again.");
-      setReceipt({ ref: json.ref, signedAt: json.signedAt ?? new Date().toISOString(), version: json.version ?? "", fullName: data.fullName });
+      setReceipt({ ref: json.ref, signedAt: json.signedAt ?? new Date().toISOString(), version: json.version ?? "", fullName: data.fullName, esign: !!json.esign });
     } catch (e) {
       setServerError(e instanceof Error ? e.message : "Something went wrong.");
     }
@@ -57,7 +57,7 @@ export function SignOffForm({ checks }: { checks: { name: CheckName; label: stri
       <div role="status" className="rounded-brut border border-line bg-teal/15 p-6 sm:p-8">
         <CheckCircle2 aria-hidden className="h-10 w-10" />
         <h3 className="mt-3 text-3xl uppercase">Sign-off recorded</h3>
-        <p className="mt-2">Thank you, {receipt.fullName}. Your acceptance has been recorded. Keep this receipt — copy the reference, take a screenshot or print it.</p>
+        <p className="mt-2">Thank you, {receipt.fullName}. Your acceptance has been recorded. Keep this receipt — copy the reference, take a screenshot or print it.{receipt.esign && " A formal e-signature request from Zoho Sign has also been emailed to you."}</p>
         <dl className="mt-5 grid gap-3 rounded-lg border border-line bg-surface-2 p-4 text-[15px] sm:grid-cols-2">
           <div className="sm:col-span-2"><dt className="text-sm text-muted">Reference</dt><dd className="break-all font-mono text-lg font-semibold">{receipt.ref}</dd></div>
           <div><dt className="text-sm text-muted">Name (signature)</dt><dd className="font-semibold">{receipt.fullName}</dd></div>
@@ -87,6 +87,11 @@ export function SignOffForm({ checks }: { checks: { name: CheckName; label: stri
           <label htmlFor={id("fullName")} className="mb-1.5 block text-sm font-semibold">Full name — your typed name is your signature <span aria-hidden className="text-muted">*</span></label>
           <input id={id("fullName")} autoComplete="name" className="field" {...aria("fullName")} {...register("fullName")} />
           {err("fullName")}
+        </div>
+        <div>
+          <label htmlFor={id("email")} className="mb-1.5 block text-sm font-semibold">Email address <span aria-hidden className="text-muted">*</span></label>
+          <input id={id("email")} type="email" inputMode="email" autoComplete="email" className="field" {...aria("email")} {...register("email")} />
+          {err("email")}
         </div>
         <div>
           <label htmlFor={id("phone")} className="mb-1.5 block text-sm font-semibold">Phone number <span aria-hidden className="text-muted">*</span></label>

@@ -10,8 +10,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { FAQ } from "@/components/FAQ";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
-import { getContent } from "@/lib/site-content";
-import { applyAppPlan, applyTables, applyWebsitePlans } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing — Websites, AI Chatbots & Automation Plans",
@@ -20,10 +18,9 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function PricingPage() {
-  const { pricing } = await getContent();
-  const plans = applyWebsitePlans(websitePlans, pricing);
-  const app = applyAppPlan(appPlan, pricing);
-  const tables = applyTables(priceTables, pricing);
+  const plans = websitePlans;
+  const app = appPlan;
+  const tables = priceTables;
   return (
     <>
       <PageHeader eyebrow="Pricing" title="Simple pricing. No hidden costs." text={`${PRICE_NOTE} GST and third-party costs are extra — see the notes below.`} />

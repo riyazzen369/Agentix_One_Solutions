@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const signoffSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name").max(120),
+  email: z.string().trim().email("Enter a valid email address").max(120),
   phone: z
     .string()
     .trim()

@@ -8,8 +8,6 @@ import { Badge } from "@/components/Badge";
 import { LeadButton } from "@/components/LeadModal";
 import { buttonClass } from "@/components/Button";
 import { CTASection } from "@/components/CTASection";
-import { getContent } from "@/lib/site-content";
-import { applyAutomations } from "@/lib/pricing-overrides";
 
 export const metadata: Metadata = pageMeta({
   title: "AI Automations — Workflow, WhatsApp, LinkedIn & Payment Follow-Up",
@@ -18,8 +16,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function AutomationsPage() {
-  const { pricing } = await getContent();
-  const list = applyAutomations(automations, pricing);
+  const list = automations;
   return (
     <>
       <PageHeader eyebrow="AI Automations" title="Stop doing work a system can do" text="Ten automation use cases we build for growing businesses. Each one is mapped to your tools, tested before launch, and handed over with documentation.">
