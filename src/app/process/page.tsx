@@ -8,8 +8,8 @@ import { LeadButton } from "@/components/LeadModal";
 import { buttonClass } from "@/components/Button";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Process — From Free AI Growth Call to Launch",
-  description: "How Agentix One Solutions works: free AI growth call, AI opportunity audit, written scope and SOW, build and integration, then launch, training and optimization.",
+  title: "Process: Free Call to Launch",
+  description: "How Agentix One Solutions works: free AI growth call, opportunity audit, written scope, build and integration, then launch and training.",
   path: "/process",
 });
 

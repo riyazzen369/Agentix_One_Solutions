@@ -9,7 +9,7 @@ import { LeadModalProvider } from "@/components/LeadModal";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { organizationLd, websiteLd } from "@/lib/seo";
+import { siteGraphLd } from "@/lib/seo";
 
 // Latin text fonts are preloaded by Next. The rupee sign (₹) is not in the latin subset, so it comes from
 // tiny ₹-only files that the browser fetches only on pages that show a price.
@@ -28,11 +28,10 @@ const grotesk = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} by Stellar Agents | ${site.tagline}`, template: `%s | ${site.name}` },
+  title: { default: "Agentix One Solutions | AI Agents & Automation, Chennai", template: `${site.name} | %s` },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: { siteName: site.name, locale: site.locale, type: "website", url: "/", title: site.name, description: site.description },
+  openGraph: { siteName: site.name, locale: site.locale, type: "website", title: site.name, description: site.description },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
   formatDetection: { telephone: false },
   // Search Console "HTML tag" verification: set GOOGLE_SITE_VERIFICATION in Vercel (omitted when unset).
@@ -58,8 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <StickyMobileCTA />
         </LeadModalProvider>
         <RevealObserver />
-        <JsonLd data={organizationLd()} />
-        <JsonLd data={websiteLd()} />
+        <JsonLd data={siteGraphLd()} />
       </body>
     </html>
   );

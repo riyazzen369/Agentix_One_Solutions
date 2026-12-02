@@ -1,4 +1,4 @@
-import { legalNav, nav, site } from "@/content/site";
+import { legalNav, nav, services, site } from "@/content/site";
 
 export type Crumb = { name: string; href: string };
 
@@ -7,11 +7,13 @@ const names: Record<string, string> = {
   "/contact/thank-you": "Request received",
   "/client-sign-off": "Client sign-off",
   "/sow-legal": "SOW & Legal",
+  ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, s.title])),
 };
 
 // Legal documents sit under the "SOW & Legal" hub; the thank-you page sits under Contact.
 const parents: Record<string, string> = {
   "/contact/thank-you": "/contact",
+  ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, "/services"])),
   ...Object.fromEntries(legalNav.map((l) => [l.href, "/sow-legal"])),
 };
 
