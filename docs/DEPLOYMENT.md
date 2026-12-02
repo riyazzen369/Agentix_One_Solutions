@@ -141,3 +141,4 @@ To deploy by hand: GitHub -> Actions -> "Deploy to live site (Vercel)" -> Run wo
 - Domain and DNS: Hostinger. Record `CNAME agentix -> 8cb41439f2529ca1.vercel-dns-017.com`. Do not change it.
 - Hosting: Vercel project `agentix-preview` in the Fungi Techs team (Sarath). Its GitHub link cannot reuse Riyaz's Vercel connection, so GitHub `main` reaches it through the Action above.
 - Zoho settings (ZEPTOMAIL_TOKEN, ZOHO_*) are set in that Vercel project, not in GitHub.
+- Deploy secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are saved in GitHub; the token expires 2 Dec 2027 — create a new one then and update the secret.
