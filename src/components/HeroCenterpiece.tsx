@@ -146,12 +146,29 @@ function RobotStage({ shake }: { shake: boolean }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // poster only
+    // The 3D scene (three.js, ~0.5 MB of script plus WebGL setup) is a desktop extra. Phones, touch screens, low-power
+    // devices, Data Saver and reduced motion keep the static poster, which looks the same and keeps the page responsive.
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    const lowPower =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches ||
+      (nav.hardwareConcurrency ?? 8) < 4 ||
+      (nav.deviceMemory ?? 8) < 4 ||
+      nav.connection?.saveData === true;
+    if (lowPower) return;
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    const start = () => setLoad(true);
-    const ric = w.requestIdleCallback;
-    const id = ric ? ric(start, { timeout: 1500 }) : window.setTimeout(start, 400);
-    return () => { if (ric) w.cancelIdleCallback?.(id); else window.clearTimeout(id); };
+    let id = 0;
+    const start = () => {
+      const ric = w.requestIdleCallback;
+      id = ric ? ric(() => setLoad(true), { timeout: 2500 }) : window.setTimeout(() => setLoad(true), 1500);
+    };
+    // Wait until the page has finished loading so the 3D work never competes with first paint or hydration.
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (w.requestIdleCallback) w.cancelIdleCallback?.(id); else window.clearTimeout(id);
+    };
   }, []);
 
   const showScene = load && !failed;
@@ -160,6 +177,8 @@ function RobotStage({ shake }: { shake: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/robot-poster.webp"
+        srcSet="/brand/robot-poster-512.webp 512w, /brand/robot-poster-768.webp 768w, /brand/robot-poster.webp 1024w"
+        sizes="(min-width: 640px) 560px, calc(100vw - 32px)"
         alt=""
         width={1024}
         height={1024}
