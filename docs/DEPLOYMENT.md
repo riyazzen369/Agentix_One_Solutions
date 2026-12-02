@@ -119,3 +119,17 @@ Vercel builds each push (typically 1–3 minutes; builds may wait in a queue on 
 1. Add the property at https://search.google.com/search-console (URL-prefix: `https://agentix.stellaragents.in`).
 2. Verify with the **HTML tag** method: copy only the `content` value into Vercel as `GOOGLE_SITE_VERIFICATION`, redeploy, then click Verify.
 3. Sitemaps → submit `sitemap.xml`. Check Pages → Indexing for any excluded URLs.
+
+## Live deploy from GitHub (agentix.stellaragents.in)
+
+`.github/workflows/deploy-live.yml` deploys `main` to the live Vercel project (Stellar Agents account) on every push.
+It stays inactive until these three repository secrets exist (GitHub -> Settings -> Secrets and variables -> Actions):
+
+| Secret | Where to get it (in the Stellar Agents Vercel account) |
+|---|---|
+| `VERCEL_TOKEN` | vercel.com/account/tokens -> Create token |
+| `VERCEL_ORG_ID` | Team (or account) Settings -> General -> Team ID / Your ID |
+| `VERCEL_PROJECT_ID` | Project -> Settings -> General -> Project ID |
+
+The project's own environment variables (email, Supabase, `NEXT_PUBLIC_SITE_URL`) stay in Vercel and are pulled at deploy time.
+To deploy by hand: GitHub -> Actions -> "Deploy to live site (Vercel)" -> Run workflow.

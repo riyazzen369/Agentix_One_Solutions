@@ -1,0 +1,50 @@
+name: Deploy to live site (Vercel)
+
+# Deploys GitHub `main` to https://agentix.stellaragents.in whenever main changes.
+# Needs three repository secrets (Settings -> Secrets and variables -> Actions):
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID  (from the Stellar Agents Vercel account).
+# Until all three exist this workflow does nothing. Run it by hand from the Actions tab if needed.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the Vercel secrets exist
+        id: gate
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Vercel secrets are not set yet, so the live deploy was skipped."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          node-version: 20
+
+      - name: Deploy to production
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          npx --yes vercel@39 pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@39 build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@39 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
