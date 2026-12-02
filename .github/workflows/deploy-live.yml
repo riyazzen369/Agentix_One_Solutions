@@ -46,11 +46,11 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.ready == 'true'
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Deploy to production
         if: steps.gate.outputs.ready == 'true'
         run: |
-          npx --yes vercel@39 pull --yes --environment=production --token="$VERCEL_TOKEN"
-          npx --yes vercel@39 build --prod --token="$VERCEL_TOKEN"
-          npx --yes vercel@39 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
