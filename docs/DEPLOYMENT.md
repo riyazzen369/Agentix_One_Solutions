@@ -135,3 +135,9 @@ It stays inactive until these three repository secrets exist (GitHub -> Settings
 
 The project's own environment variables (email, Supabase, `NEXT_PUBLIC_SITE_URL`) stay in Vercel and are pulled at deploy time.
 To deploy by hand: GitHub -> Actions -> "Deploy to live site (Vercel)" -> Run workflow.
+
+### Where the live site actually runs (confirmed 2 Dec 2026)
+
+- Domain and DNS: Hostinger. Record `CNAME agentix -> 8cb41439f2529ca1.vercel-dns-017.com`. Do not change it.
+- Hosting: Vercel project `agentix-preview` in the Fungi Techs team (Sarath). Its GitHub link cannot reuse Riyaz's Vercel connection, so GitHub `main` reaches it through the Action above.
+- Zoho settings (ZEPTOMAIL_TOKEN, ZOHO_*) are set in that Vercel project, not in GitHub.
