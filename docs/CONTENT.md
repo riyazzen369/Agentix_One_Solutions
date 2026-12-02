@@ -32,7 +32,7 @@ Each service has: what it is, who it is for, what is included, business outcome,
 
 ## Pricing (all prices are **starting prices**, GST extra)
 
-> Prices can be changed without code in the **/admin → Pricing** tab (see `docs/ARCHITECTURE.md`). Saved prices override the defaults listed below; the reset arrow restores them. An **Offers** tab controls the site-wide offer banner.
+> Prices are now changed in code only (`src/content/pricing.ts`, mirrored in `site.ts`) — the `/admin` page was removed in the Zoho version (2 Dec 2026). Ask Claude to make the change, then publish `main`.
 
 Standard line shown with prices: *"Starting price. Final quote depends on scope, integrations, and complexity."*
 
