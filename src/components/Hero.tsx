@@ -11,6 +11,7 @@ export function Hero() {
         <div>
           <h1 className="text-[clamp(2.9rem,6.4vw+0.6rem,5.75rem)] uppercase leading-[0.92]">
             <span className="eyebrow block w-fit rounded-full border border-line bg-surface px-3 py-1.5 text-xs leading-normal">Agentix One Solutions • AI Agents • Workflow Automation</span>
+            <span className="sr-only"> — </span>
             <span className="mt-6 block">Your business, running <span className="relative inline-block whitespace-nowrap"><span className="relative text-teal">on AI.</span></span></span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-fg/85 sm:text-xl [text-wrap:pretty]">

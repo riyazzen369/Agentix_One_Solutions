@@ -13,12 +13,12 @@ export type ServiceSeo = {
 export const serviceSeo: Record<string, ServiceSeo> = {
   "website-app-development": {
     title: "Website & App Development, Chennai",
-    description: "Custom websites, landing pages, e-commerce, web and mobile apps from Agentix One Solutions, Chennai. Mobile-first builds with lead forms and WhatsApp click-to-chat.",
+    description: "Custom websites, landing pages, e-commerce, web and mobile apps from Agentix One Solutions, Chennai. Mobile-first builds with lead forms and WhatsApp chat.",
     h1: "Website and app development for growing businesses",
   },
   "workflow-agent-automation": {
     title: "Workflow Automation Company, India",
-    description: "Workflow automation across CRM, Google Sheets, WhatsApp, email and invoices from Agentix One Solutions. Fewer manual steps, with error alerts and documentation.",
+    description: "Workflow automation across CRM, Google Sheets, WhatsApp, email and invoices from Agentix One Solutions. Fewer manual steps, error alerts and documentation.",
     h1: "Workflow automation across your CRM, Sheets and WhatsApp",
   },
   "social-media-content-automation": {
@@ -33,7 +33,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "ai-chatbots": {
     title: "AI & WhatsApp Chatbots for Business",
-    description: "AI chatbots for your website, WhatsApp, Instagram and Messenger: FAQs, lead qualification, appointment booking and human handover, built by Agentix One Solutions.",
+    description: "AI chatbots for your website, WhatsApp, Instagram and Messenger: FAQs, lead qualification, booking and human handover, built by Agentix One Solutions.",
     h1: "AI chatbots for your website and WhatsApp",
   },
   "cold-call-ai-agent": {
