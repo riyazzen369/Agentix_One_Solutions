@@ -1,7 +1,7 @@
 // Central, editable content for the whole site.
 // Facts we do not know yet are NOT shown on the site (see HANDOFF.md for the list of values still needed).
 
-import { CONTACT_PUBLIC_EMAIL } from "@/lib/env";
+import { CONTACT_PUBLIC_EMAIL } from "@/lib/public-config";
 
 export const PARENT_URL = "https://stellaragents.in";
 

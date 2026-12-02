@@ -1,8 +1,8 @@
 // Single place that reads deployment settings. Server-side only for anything secret.
 // Providers: Zoho ZeptoMail (preferred), SMTP, Resend (email); Zoho CRM (lead storage); Zoho Sign (client e-signature).
 
-/** Public contact address shown on the site. */
-export const CONTACT_PUBLIC_EMAIL = "riyaz@stellaragents.in";
+import "server-only";
+import { CONTACT_PUBLIC_EMAIL } from "./public-config";
 /** Where leads and sign-off notices are emailed (comma separated): Riyaz and the shared support inbox. */
 export const CONTACT_TO_DEFAULT = `${CONTACT_PUBLIC_EMAIL},support@stellaragents.in`;
 
