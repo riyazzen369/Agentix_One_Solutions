@@ -148,7 +148,7 @@ export async function sendSignRequest(c: { name: string; email: string; phone: s
         actions: actions.map((a, i) => ({
           action_id: a.action_id,
           action_type: a.action_type ?? "SIGN",
-          recipient_name: i === 0 ? c.name : "Agentix One Solutions",
+          recipient_name: i === 0 ? c.name : "Agentix One Solution",
           recipient_email: i === 0 ? c.email : providerEmail,
           role: a.role,
           verify_recipient: false,

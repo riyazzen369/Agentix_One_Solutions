@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "AI Chatbots, Automation & Websites",
-  description: "Seven AI services from Agentix One Solutions: chatbots, workflow automation, websites, apps, LinkedIn outreach, cold-call agents and payment follow-ups.",
+  description: "Seven AI services from Agentix One Solution: chatbots, workflow automation, websites, apps, LinkedIn outreach, cold-call agents and payment follow-ups.",
   path: "/services",
 });
 

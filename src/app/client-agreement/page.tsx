@@ -14,7 +14,7 @@ import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = pageMeta({
   title: "Client Agreement & Legal Policy",
-  description: "How Agentix One Solutions works under a signed Master Service Agreement and SOW: payments, IP ownership, data protection, warranty and termination.",
+  description: "How Agentix One Solution works under a signed Master Service Agreement and SOW: payments, IP ownership, data protection, warranty and termination.",
   path: "/client-agreement",
 });
 

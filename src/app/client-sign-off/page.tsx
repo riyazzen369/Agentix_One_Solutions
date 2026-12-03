@@ -11,7 +11,7 @@ import { Button } from "@/components/Button";
 
 export const metadata: Metadata = pageMeta({
   title: "Client Sign-Off: Accept Agreements",
-  description: "Read and accept the Agentix One Solutions Master Service Agreement, SOW terms and Data & Platform Compliance Acknowledgement online. No login needed.",
+  description: "Read and accept the Agentix One Solution Master Service Agreement, SOW terms and Data & Platform Compliance Acknowledgement online. No login needed.",
   path: "/client-sign-off",
   noindex: true,
 });

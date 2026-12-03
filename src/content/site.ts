@@ -21,13 +21,13 @@ function resolveSiteUrl() {
 }
 
 export const site = {
-  name: "Agentix One Solutions",
+  name: "Agentix One Solution",
   shortName: "Agentix",
   parent: "Stellar Agents",
   byline: "by Stellar Agents",
   tagline: "AI Systems That Work While You Grow",
   description:
-    "Agentix One Solutions, by Stellar Agents, builds websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up systems for growing businesses.",
+    "Agentix One Solution, by Stellar Agents, builds websites, apps, AI chatbots, workflow automation, LinkedIn outreach, cold-call AI agents and payment follow-up systems for growing businesses.",
   url: resolveSiteUrl(),
   locale: "en_IN",
   address: { locality: "Chennai", region: "Tamil Nadu", country: "India", countryCode: "IN" },
@@ -49,7 +49,7 @@ export const site = {
   policiesUpdated: "2 December 2026",
 };
 
-export const mailtoSupport = (subject = "Enquiry from Agentix One Solutions", body = "") =>
+export const mailtoSupport = (subject = "Enquiry from Agentix One Solution", body = "") =>
   `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 export const SUCCESS_MSG = `Thanks! Your AI Growth Plan request has been received. ${site.contact.responseNote}`;

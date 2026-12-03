@@ -1,6 +1,6 @@
-# Agentix One Solutions — Website
+# Agentix One Solution — Website
 
-Marketing and lead-generation website for **Agentix One Solutions**, an AI agency by [Stellar Agents](https://stellaragents.in).
+Marketing and lead-generation website for **Agentix One Solution**, an AI agency by [Stellar Agents](https://stellaragents.in).
 
 > **Read [`HANDOFF.md`](HANDOFF.md) first.** It lists the 2 Dec 2026 changes (black and teal theme, riyaz@stellaragents.in contact, Zoho setup) and the values still needed. Some older docs below describe the previous yellow theme and WhatsApp contact.
 

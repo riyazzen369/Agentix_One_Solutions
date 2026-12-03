@@ -1,4 +1,4 @@
-# Agentix One Solutions — Stellar Agents update (2 Dec 2026)
+# Agentix One Solution — Stellar Agents update (2 Dec 2026)
 
 This file lists what changed in the `stellar-fixes` branch, what is switched off until real values exist,
 and what accounts, keys and DNS steps are still needed. Older docs in `docs/` describe the previous
@@ -6,7 +6,7 @@ yellow theme, the WhatsApp contact and the Bengaluru details; where they disagre
 
 ## What changed
 
-1. **Name**: "Agentix One Solutions" everywhere (pages, metadata, Open Graph image, manifest, logo labels, package name).
+1. **Name**: "Agentix One Solution" everywhere (pages, metadata, Open Graph image, manifest, logo labels, package name).
    "by Stellar Agents" shows in the header, footer, contact page, metadata and structured data.
 2. **Contact**: all personal Gmail, WhatsApp and phone details were removed. The public address is `riyaz@stellaragents.in`.
    The WhatsApp buttons became "Email us" links. The form asks for a phone number instead of a WhatsApp number.
@@ -34,7 +34,7 @@ yellow theme, the WhatsApp contact and the Bengaluru details; where they disagre
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | no | `https://agentix.stellaragents.in` |
 | `CONTACT_TO` | no | Comma separated. Defaults to `riyaz@stellaragents.in,support@stellaragents.in` |
-| `CONTACT_FROM` | no | `Agentix One Solutions <noreply@stellaragents.in>` (or riyaz@). Must be on a ZeptoMail-verified domain |
+| `CONTACT_FROM` | no | `Agentix One Solution <noreply@stellaragents.in>` (or riyaz@). Must be on a ZeptoMail-verified domain |
 | `ZEPTOMAIL_TOKEN` | **yes** | ZeptoMail "Send Mail token" (looks like `Zoho-enczapikey ...`) |
 | `ZEPTOMAIL_API_URL` | no | Only to override. Default `https://api.zeptomail.in/v1.1/email` (India) |
 | `ZOHO_DC` | no | `in` (India). Others: `com`, `eu`, `au`, `jp` |

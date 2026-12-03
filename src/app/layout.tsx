@@ -28,7 +28,7 @@ const grotesk = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Agentix One Solutions | AI Agents & Automation, Chennai", template: `${site.name} | %s` },
+  title: { default: "Agentix One Solution | AI Agents & Automation, Chennai", template: `${site.name} | %s` },
   description: site.description,
   applicationName: site.name,
   openGraph: { siteName: site.name, locale: site.locale, type: "website", title: site.name, description: site.description },

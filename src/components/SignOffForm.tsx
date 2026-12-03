@@ -70,7 +70,7 @@ export function SignOffForm({ checks }: { checks: { name: CheckName; label: stri
             {copied ? "Copied" : "Copy reference"}
           </button>
           <button type="button" onClick={() => window.print()} className={buttonClass("secondary")}><Printer aria-hidden className="h-4 w-4" />Print receipt</button>
-          <a href={mailtoSupport(`Agreement sign-off ${receipt.ref}`, `Hi, I signed the Agentix One Solutions agreements. Reference: ${receipt.ref}`)} className={buttonClass("secondary")}>Email receipt to support</a>
+          <a href={mailtoSupport(`Agreement sign-off ${receipt.ref}`, `Hi, I signed the Agentix One Solution agreements. Reference: ${receipt.ref}`)} className={buttonClass("secondary")}>Email receipt to support</a>
         </div>
       </div>
     );

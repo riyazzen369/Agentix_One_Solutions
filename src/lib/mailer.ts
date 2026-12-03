@@ -31,7 +31,7 @@ export async function sendMail(m: Mail): Promise<MailResult> {
         signal: AbortSignal.timeout(10000),
         headers: { Authorization: zepto, "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          from: { address: f.address, name: f.name ?? "Agentix One Solutions" },
+          from: { address: f.address, name: f.name ?? "Agentix One Solution" },
           to: to.map((address) => ({ email_address: { address } })),
           ...(m.replyTo ? { reply_to: [{ address: m.replyTo }] } : {}),
           subject: m.subject,

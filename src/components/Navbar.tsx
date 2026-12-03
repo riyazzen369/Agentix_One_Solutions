@@ -59,7 +59,7 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <a href={PARENT_URL} className="hidden whitespace-nowrap text-xs font-semibold text-muted hover:text-teal xl:inline-flex xl:items-center xl:gap-1" aria-label="Agentix One Solutions is by Stellar Agents. Visit stellaragents.in">
+          <a href={PARENT_URL} className="hidden whitespace-nowrap text-xs font-semibold text-muted hover:text-teal xl:inline-flex xl:items-center xl:gap-1" aria-label="Agentix One Solution is by Stellar Agents. Visit stellaragents.in">
             {site.byline}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
           </a>
           <LeadButton className={buttonClass("primary", "hidden min-h-[44px] px-4 py-2 sm:inline-flex")}>Book free call</LeadButton>

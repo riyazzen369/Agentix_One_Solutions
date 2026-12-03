@@ -4,7 +4,7 @@
 import { PRICE_NOTE, services, type Faq, type Service } from "@/content/site";
 
 export type ServiceSeo = {
-  /** Page part of the <title>. The layout puts the brand first: "Agentix One Solutions | <title>". */
+  /** Page part of the <title>. The layout puts the brand first: "Agentix One Solution | <title>". */
   title: string;
   description: string;
   h1: string;
@@ -13,17 +13,17 @@ export type ServiceSeo = {
 export const serviceSeo: Record<string, ServiceSeo> = {
   "website-app-development": {
     title: "Website & App Development, Chennai",
-    description: "Custom websites, landing pages, e-commerce, web and mobile apps from Agentix One Solutions, Chennai. Mobile-first builds with lead forms and WhatsApp chat.",
+    description: "Custom websites, landing pages, e-commerce, web and mobile apps from Agentix One Solution, Chennai. Mobile-first builds with lead forms and WhatsApp chat.",
     h1: "Website and app development for growing businesses",
   },
   "workflow-agent-automation": {
     title: "Workflow Automation Company, India",
-    description: "Workflow automation across CRM, Google Sheets, WhatsApp, email and invoices from Agentix One Solutions. Fewer manual steps, error alerts and documentation.",
+    description: "Workflow automation across CRM, Google Sheets, WhatsApp, email and invoices from Agentix One Solution. Fewer manual steps, error alerts and documentation.",
     h1: "Workflow automation across your CRM, Sheets and WhatsApp",
   },
   "social-media-content-automation": {
     title: "Social Media Content Automation",
-    description: "AI-assisted content calendars, post drafts, hashtag research and scheduling from Agentix One Solutions. You approve every post before it goes live.",
+    description: "AI-assisted content calendars, post drafts, hashtag research and scheduling from Agentix One Solution. You approve every post before it goes live.",
     h1: "Social media content automation, with you approving every post",
   },
   "linkedin-automation-outreach": {
@@ -33,12 +33,12 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "ai-chatbots": {
     title: "AI & WhatsApp Chatbots for Business",
-    description: "AI chatbots for your website, WhatsApp, Instagram and Messenger: FAQs, lead qualification, booking and human handover, built by Agentix One Solutions.",
+    description: "AI chatbots for your website, WhatsApp, Instagram and Messenger: FAQs, lead qualification, booking and human handover, built by Agentix One Solution.",
     h1: "AI chatbots for your website and WhatsApp",
   },
   "cold-call-ai-agent": {
     title: "AI Cold Calling Agent",
-    description: "AI voice agents that call your lead list, qualify interest, flag interested leads and log every outcome to your CRM. Built by Agentix One Solutions.",
+    description: "AI voice agents that call your lead list, qualify interest, flag interested leads and log every outcome to your CRM. Built by Agentix One Solution.",
     h1: "AI cold calling agent for outbound lead qualification",
   },
   "payment-follow-up-agent": {

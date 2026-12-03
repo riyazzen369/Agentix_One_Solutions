@@ -9,7 +9,7 @@ import { buttonClass } from "@/components/Button";
 
 export const metadata: Metadata = pageMeta({
   title: "Process: Free Call to Launch",
-  description: "How Agentix One Solutions works: free AI growth call, opportunity audit, written scope, build and integration, then launch and training.",
+  description: "How Agentix One Solution works: free AI growth call, opportunity audit, written scope, build and integration, then launch and training.",
   path: "/process",
 });
 

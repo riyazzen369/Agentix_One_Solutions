@@ -211,7 +211,7 @@ export function ContactForm({ defaultService, compact }: { defaultService?: stri
       {status === "error" && (
         <p role="alert" className="rounded-lg border border-line bg-surface p-3 text-sm font-medium">
           {serverError}{" "}
-          <a className="link-u" href={mailtoSupport("Enquiry from Agentix One Solutions", fallbackBody)}>
+          <a className="link-u" href={mailtoSupport("Enquiry from Agentix One Solution", fallbackBody)}>
             Email {site.contact.email} instead.
           </a>
         </p>

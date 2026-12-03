@@ -15,7 +15,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <p className="mt-6 max-w-xl text-lg text-fg/80">An unexpected error stopped this page from loading. Please try again, or email us and we’ll help.</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <button type="button" onClick={reset} className={buttonClass("primary")}>Try again</button>
-          <a href={mailtoSupport("Problem on the Agentix One Solutions website")} className={buttonClass("secondary")}>Email support</a>
+          <a href={mailtoSupport("Problem on the Agentix One Solution website")} className={buttonClass("secondary")}>Email support</a>
         </div>
       </div>
     </section>

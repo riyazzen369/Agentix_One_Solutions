@@ -1,4 +1,4 @@
-// Agentix One Solutions mark — hexagon built from a purple "A" and a white "1".
+// Agentix One Solution mark — hexagon built from a purple "A" and a white "1".
 // Shared by the React logo, favicon and share image. ViewBox: 0 0 200 200.
 export const LOGO_VIEWBOX = "0 0 200 200";
 

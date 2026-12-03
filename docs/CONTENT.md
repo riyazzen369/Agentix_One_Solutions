@@ -16,7 +16,7 @@ The public contact email is `riyaz@stellaragents.in` (`site.contact.email` in `s
 
 | Item | Value |
 |---|---|
-| Business | Agentix One Solutions — AI agency / freelancing studio |
+| Business | Agentix One Solution — AI agency / freelancing studio |
 | Tagline | AI Systems That Work While You Grow |
 | Location | Chennai, Tamil Nadu, India |
 | Email | riyaz@stellaragents.in |

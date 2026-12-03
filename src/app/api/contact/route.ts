@@ -53,7 +53,7 @@ async function deliver(lead: Lead): Promise<"sent" | "not-configured" | "failed"
     mailOn
       ? sendMail({ replyTo: lead.email, subject: oneLine(`New lead: ${lead.businessName} — ${lead.service} (${lead.callType})`), html, text: lines(lead) })
       : Promise.resolve("not-configured" as const),
-    crmOn ? createLead({ name: lead.name, email: lead.email, phone: lead.phone, company: lead.businessName, description: `Source: Agentix One Solutions website\n${lines(lead)}` }) : Promise.resolve(null),
+    crmOn ? createLead({ name: lead.name, email: lead.email, phone: lead.phone, company: lead.businessName, description: `Source: Agentix One Solution website\n${lines(lead)}` }) : Promise.resolve(null),
   ]);
   if (mail !== "sent" && !leadId) return "failed";
   if (mailOn && mail === "sent") {
