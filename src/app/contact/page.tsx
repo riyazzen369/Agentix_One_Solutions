@@ -9,8 +9,8 @@ import { Button } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact — Book a Free AI Strategy Call",
-  description: "Contact Agentix One Solutions, by Stellar Agents. Get a free AI growth plan for your website, chatbot, workflow automation or outreach system.",
+  title: "Book a Free AI Growth Call",
+  description: "Contact Agentix One Solutions in Chennai. Tell us what to automate and get a practical AI growth plan.",
   path: "/contact",
 });
 

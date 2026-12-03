@@ -13,11 +13,11 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "AI Agency — Websites, AI Chatbots & Automation",
-    description: "Agentix One Solutions is an AI agency by Stellar Agents building websites, apps, AI chatbots, workflow automation, LinkedIn outreach and cold-call AI agents.",
+    title: "AI Agents & Automation, Chennai",
+    description: "Agentix One Solutions, by Stellar Agents, builds AI chatbots, workflow automation, websites and apps for growing Indian businesses. Book a free call.",
     path: "/",
   }),
-  title: { absolute: "Agentix One Solutions by Stellar Agents — AI Systems That Work While You Grow" },
+  title: { absolute: "Agentix One Solutions | AI Agents & Automation, Chennai" },
 };
 
 export default function Home() {

@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMeta({
   title: "SOW & Legal Documentation",
   description: "Every Agentix One Solutions project starts with a clear Statement of Work: scope, deliverables, timelines, payments, IP, confidentiality and cancellation.",
   path: "/sow-legal",
+  noindex: true,
 });
 
 export default function SowLegalPage() {

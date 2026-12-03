@@ -12,8 +12,8 @@ import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing — Websites, AI Chatbots & Automation Plans",
-  description: "Transparent starting prices for website plans, apps, AI chatbots, workflow automation and monthly AI retainers. GST extra.",
+  title: "AI Automation & Website Pricing",
+  description: "Starting prices in INR for websites, apps, AI chatbots, workflow automation and monthly AI retainers. GST extra; final quote in a written SOW.",
   path: "/pricing",
 });
 
