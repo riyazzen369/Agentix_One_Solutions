@@ -5,10 +5,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 /*
-  Original robot design ("Monolith"): four tall brushed-metal slabs with a fine panel grid stand side by side like hinged legs,
-  with dark feet and teal light seams between them. A head block floats above the two middle slabs. Its face is a small LED-dot
-  screen that shows a smiley: it blinks now and then and breaks into a big grin when the robot is tapped. Idle: the slabs step
-  and pivot in turn, the robot patrols left and right, and the head turns toward the pointer. Plain three.js, no animation library.
+  Original robot design ("Monolith"): three brushed-metal slabs with a fine panel grid stand side by side, split by narrow teal
+  seams: two long outer slabs like legs and one wide, taller middle block. The face is built into the top of the middle block:
+  a small LED-dot screen that shows a smiley, blinks now and then and breaks into a big grin when the robot is tapped. Idle: the
+  outer slabs step and pivot, the robot patrols left and right and the body turns slightly toward the pointer. Plain three.js.
 */
 
 const TEAL = new THREE.Color("#2dd4bf");
@@ -16,22 +16,20 @@ const TEAL_HOT = new THREE.Color("#2dd4bf").multiplyScalar(2.2);
 
 type PlateSpec = { w: number; h: number; d: number; z: number; r: number; tone: string };
 const PLATES: PlateSpec[] = [
-  { w: 0.8, h: 3.0, d: 0.5, z: 0.0, r: 0.06, tone: "#4a5156" },
-  { w: 0.8, h: 3.2, d: 0.54, z: 0.06, r: 0.06, tone: "#5f676c" },
-  { w: 0.8, h: 3.2, d: 0.54, z: 0.06, r: 0.06, tone: "#6d767c" },
-  { w: 0.8, h: 3.0, d: 0.5, z: 0.0, r: 0.06, tone: "#4a5156" },
+  { w: 0.82, h: 3.4, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
+  { w: 1.55, h: 3.95, d: 0.62, z: 0.08, r: 0.07, tone: "#6a7379" },
+  { w: 0.82, h: 3.4, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
 ];
-const GAP = 0.07;
+const GAP = 0.08;
 /** Resting outward lean of each slab (radians): the outer ones stand like splayed legs. */
-const SPLAY = [0.05, 0.012, -0.012, -0.05];
+const SPLAY = [0.05, 0, -0.05];
 const FOOT = 0.2;
-const HEAD = { w: 1.74, h: 0.96, d: 0.7 };
-const HEAD_GAP = 0.09;
+const MIDDLE = 1;
 
 type Face = "smile" | "blink" | "happy";
 
 /** Brushed metal with a fine tile grid (used as bump + roughness on the slabs). */
-function panelTexture() {
+function panelTexture(cols: number) {
   const c = document.createElement("canvas");
   c.width = 256; c.height = 512;
   const g = c.getContext("2d")!;
@@ -42,7 +40,7 @@ function panelTexture() {
     g.fillStyle = `rgba(${v},${v},${v},${0.06 + Math.random() * 0.14})`;
     g.fillRect(Math.random() * c.width, Math.random() * c.height * 0.3, 1 + Math.random(), c.height * (0.3 + Math.random() * 0.7));
   }
-  const cols = 4, rows = 14;
+  const rows = 14;
   g.fillStyle = "#2b2b2b";
   for (let i = 0; i <= cols; i++) g.fillRect(Math.round((i * c.width) / cols) - 1, 0, 2, c.height);
   for (let j = 0; j <= rows; j++) g.fillRect(0, Math.round((j * c.height) / rows) - 1, c.width, 2);
@@ -82,23 +80,6 @@ function drawFace(g: CanvasRenderingContext2D, face: Face) {
   g.fillStyle = "rgba(2,11,10,0.62)";
   for (let x = 0; x < W; x += 6) g.fillRect(x, 0, 1.4, H);
   for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 1.4);
-}
-
-function brushedTexture() {
-  const c = document.createElement("canvas");
-  c.width = 256; c.height = 512;
-  const g = c.getContext("2d")!;
-  g.fillStyle = "#808080";
-  g.fillRect(0, 0, c.width, c.height);
-  for (let i = 0; i < 1400; i++) {
-    const v = 128 + Math.round((Math.random() - 0.5) * 90);
-    g.fillStyle = `rgba(${v},${v},${v},${0.08 + Math.random() * 0.2})`;
-    g.fillRect(Math.random() * c.width, Math.random() * c.height * 0.3, 1 + Math.random() * 1.5, c.height * (0.4 + Math.random() * 0.6));
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.anisotropy = 4;
-  return t;
 }
 
 function glowTexture(color = "45,212,191") {
@@ -179,7 +160,6 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     const disposables: { dispose(): void }[] = [envRT, pmrem];
     const track = <T extends { dispose(): void }>(o: T) => { disposables.push(o); return o; };
 
-    const bump = track(brushedTexture());
     const glow = track(glowTexture());
     const seg = small ? 2 : 4;
 
@@ -198,7 +178,8 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     const root = new THREE.Group();
     scene.add(root);
 
-    const panel = track(panelTexture());
+    const panelSide = track(panelTexture(4));
+    const panelMid = track(panelTexture(8));
     const totalW = PLATES.reduce((s, p) => s + p.w, 0) + GAP * (PLATES.length - 1);
     let cursor = -totalW / 2;
     const footMat = track(new THREE.MeshStandardMaterial({ color: "#151719", metalness: 0.8, roughness: 0.45 }));
@@ -214,7 +195,17 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
 
     const plates: { g: THREE.Group; baseX: number; baseZ: number; spec: PlateSpec }[] = [];
     const seams: THREE.Mesh[] = [];
-    const slabTop = FOOT + Math.max(...PLATES.map((p) => p.h));
+
+    // Face texture (drawn on a canvas, redrawn only when the expression changes).
+    const faceCanvas = document.createElement("canvas");
+    faceCanvas.width = 384; faceCanvas.height = 192;
+    const fctx = faceCanvas.getContext("2d")!;
+    let face: Face = "smile";
+    drawFace(fctx, face);
+    const faceTex = track(new THREE.CanvasTexture(faceCanvas));
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    let screenGlow: THREE.Sprite | undefined;
+    let haloY = 0;
 
     PLATES.forEach((p, i) => {
       const cx = cursor + p.w / 2;
@@ -223,7 +214,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       g.position.set(cx, 0, p.z);
       root.add(g);
 
-      const body = new THREE.Mesh(track(new RoundedBoxGeometry(p.w, p.h, p.d, seg, p.r)), metal(p.tone, panel));
+      const body = new THREE.Mesh(track(new RoundedBoxGeometry(p.w, p.h, p.d, seg, p.r)), metal(p.tone, i === MIDDLE ? panelMid : panelSide));
       body.position.y = FOOT + p.h / 2;
       body.castShadow = body.receiveShadow = !small;
       g.add(body);
@@ -234,51 +225,39 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       g.add(foot);
 
       // Short teal indicator line low on the front of each slab.
-      const line = new THREE.Mesh(track(new THREE.BoxGeometry(p.w * 0.46, 0.026, 0.02)), seamMat);
-      line.position.set(0, FOOT + p.h * (0.16 + 0.07 * i), p.d / 2 + 0.004);
+      const line = new THREE.Mesh(track(new THREE.BoxGeometry(p.w * 0.4, 0.026, 0.02)), seamMat);
+      line.position.set(0, FOOT + p.h * (i === MIDDLE ? 0.2 : 0.15 + 0.06 * i), p.d / 2 + 0.004);
       g.add(line);
 
-      // Vertical teal seam in the gap before every slab except the first.
+      // Vertical teal seam in the split before every slab except the first.
       if (i > 0) {
         const prev = PLATES[i - 1];
         const h = Math.min(prev.h, p.h) - 0.5;
-        const s = new THREE.Mesh(track(new THREE.BoxGeometry(0.028, h, 0.1)), seamMat);
-        s.position.set(-p.w / 2 - GAP / 2, FOOT + 0.3 + h / 2, 0.02);
-        g.add(s);
-        seams.push(s);
+        const sm = new THREE.Mesh(track(new THREE.BoxGeometry(0.028, h, 0.1)), seamMat);
+        sm.position.set(-p.w / 2 - GAP / 2, FOOT + 0.3 + h / 2, 0.02);
+        g.add(sm);
+        seams.push(sm);
+      }
+
+      // The face is built into the top of the middle block: dark glass bezel, LED screen and a soft glow.
+      if (i === MIDDLE) {
+        const fy = FOOT + p.h - 0.78;
+        const bezel = new THREE.Mesh(track(new RoundedBoxGeometry(1.3, 0.7, 0.07, 2, 0.05)), glassMat);
+        bezel.position.set(0, fy, p.d / 2 + 0.004);
+        g.add(bezel);
+        const screen = new THREE.Mesh(track(new THREE.PlaneGeometry(1.18, 0.59)), track(new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false })));
+        screen.position.set(0, fy, p.d / 2 + 0.045);
+        g.add(screen);
+        screenGlow = new THREE.Sprite(track(new THREE.SpriteMaterial({ map: glow, color: TEAL, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })));
+        screenGlow.scale.set(2.2, 1.2, 1);
+        screenGlow.position.set(0, fy, p.d / 2 + 0.16);
+        g.add(screenGlow);
+        haloY = FOOT + p.h + 0.46;
       }
       plates.push({ g, baseX: cx, baseZ: p.z, spec: p });
     });
 
-    // Head: a metal block floating over the two middle slabs, with the LED face on the front.
-    const head = new THREE.Group();
-    const headY = slabTop + HEAD_GAP + HEAD.h / 2;
-    head.position.set(0, headY, 0.06);
-    root.add(head);
-    const headBody = new THREE.Mesh(track(new RoundedBoxGeometry(HEAD.w, HEAD.h, HEAD.d, seg, 0.08)), metal("#7a838a", bump));
-    headBody.castShadow = headBody.receiveShadow = !small;
-    head.add(headBody);
-    const bezel = new THREE.Mesh(track(new RoundedBoxGeometry(1.5, 0.76, 0.06, 2, 0.05)), glassMat);
-    bezel.position.set(0, 0.02, HEAD.d / 2 + 0.004);
-    head.add(bezel);
-
-    const faceCanvas = document.createElement("canvas");
-    faceCanvas.width = 384; faceCanvas.height = 192;
-    const fctx = faceCanvas.getContext("2d")!;
-    let face: Face = "smile";
-    drawFace(fctx, face);
-    const faceTex = track(new THREE.CanvasTexture(faceCanvas));
-    faceTex.colorSpace = THREE.SRGBColorSpace;
-    const screen = new THREE.Mesh(track(new THREE.PlaneGeometry(1.38, 0.69)), track(new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false })));
-    screen.position.set(0, 0.02, HEAD.d / 2 + 0.04);
-    head.add(screen);
-    const screenGlow = new THREE.Sprite(track(new THREE.SpriteMaterial({ map: glow, color: TEAL, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })));
-    screenGlow.scale.set(2.3, 1.3, 1);
-    screenGlow.position.set(0, 0.02, HEAD.d / 2 + 0.16);
-    head.add(screenGlow);
-
-    // Floating halo above the head.
-    const haloY = headY + HEAD.h / 2 + 0.46;
+    // Floating halo above the middle block.
     const halo = new THREE.Group();
     const ring = new THREE.Mesh(track(new THREE.TorusGeometry(0.4, 0.018, 10, small ? 40 : 72)), seamMat);
     ring.rotation.x = Math.PI / 2;
@@ -286,7 +265,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(0.25, 0.012, 8, small ? 32 : 56)), track(new THREE.MeshBasicMaterial({ color: TEAL, toneMapped: false })));
     ring2.rotation.x = Math.PI / 2;
     halo.add(ring2);
-    halo.position.set(0, haloY, 0.06);
+    halo.position.set(0, haloY, PLATES[MIDDLE].z);
     root.add(halo);
 
     // Interaction state
@@ -340,31 +319,28 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       root.rotation.z = Math.sin(gait) * 0.02 * walk;
 
       plates.forEach(({ g, baseX, baseZ }, i) => {
-        const phase = i % 2 === 0 ? gait : gait + Math.PI;
+        const mid = i === MIDDLE;
+        const phase = mid ? gait + Math.PI : gait;
         const swing = Math.sin(phase) * walk;
-        const outer = i === 0 || i === plates.length - 1 ? 1 : 0.45;
-        g.position.y = Math.max(0, swing) * 0.1 + Math.sin(t * 1.3 + i * 0.9) * 0.02;
-        g.position.z = baseZ + swing * 0.16 * outer + Math.sin(t * 0.9 + i * 1.7) * 0.03;
+        const amt = mid ? 0.35 : 1;
+        g.position.y = Math.max(0, swing) * 0.1 * amt + Math.sin(t * 1.3 + i * 0.9) * 0.02;
+        g.position.z = baseZ + swing * 0.16 * amt + Math.sin(t * 0.9 + i * 1.7) * 0.03;
         g.position.x = baseX;
-        g.rotation.x = swing * 0.12 * outer;
+        g.rotation.x = swing * 0.12 * amt + (mid ? ptr.y * 0.05 : 0);
         g.rotation.z = SPLAY[i] + Math.sin(t * 40 + i) * imp * 0.04;
-        g.rotation.y = ptr.x * 0.05 + Math.sin(t * 22 + i) * imp * 0.05;
+        g.rotation.y = ptr.x * (mid ? 0.16 : 0.05) + Math.sin(t * 22 + i) * imp * 0.05;
       });
-
-      head.position.y = headY + Math.sin(t * 1.5) * 0.035 + Math.max(0, Math.sin(gait * 2)) * 0.03 * walk;
-      head.rotation.y = v * 0.18 * walk + ptr.x * 0.42;
-      head.rotation.x = ptr.y * 0.16;
-      head.rotation.z = Math.sin(gait) * 0.02 * walk + Math.sin(t * 30) * imp * 0.05;
 
       const want: Face = happy.current > 0 ? "happy" : t % 4.4 > 4.26 ? "blink" : "smile";
       if (want !== face) { face = want; drawFace(fctx, face); faceTex.needsUpdate = true; }
-      screenGlow.material.opacity = 0.4 + Math.sin(t * 2.4) * 0.05 + imp * 0.25;
+      if (screenGlow) screenGlow.material.opacity = 0.4 + Math.sin(t * 2.4) * 0.05 + imp * 0.25;
 
+      const mid = plates[MIDDLE].g;
       halo.rotation.y = t * (0.9 + imp * 8);
       halo.rotation.x = ptr.y * 0.35 + Math.sin(t * 0.9) * 0.08;
       halo.rotation.z = -ptr.x * 0.35;
-      halo.position.x = head.position.x;
-      halo.position.y = haloY + (head.position.y - headY) + Math.sin(t * 1.6) * 0.05;
+      halo.position.x = mid.position.x;
+      halo.position.y = haloY + mid.position.y + Math.sin(t * 1.6) * 0.05;
       seams.forEach((s, i) => { s.scale.y = 1 + Math.sin(t * 2 + i) * 0.015; });
       floorGlow.scale.setScalar(1 + Math.sin(t * 1.4) * 0.03);
       rim.intensity = 22 + Math.sin(t * 2.2) * 3 + imp * 20;

@@ -83,7 +83,7 @@ export function HeroCenterpiece() {
     <div ref={box} className="relative mx-auto aspect-square w-full max-w-[min(560px,100%)] [perspective:1100px]">
       <div
         role="img"
-        aria-label="3D brushed-metal robot made of tall panelled slabs, with a head that has a digital screen showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
+        aria-label="3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
         className="absolute inset-0"
       >
         <div ref={tilt} className="absolute inset-0 [transform-style:preserve-3d]">
