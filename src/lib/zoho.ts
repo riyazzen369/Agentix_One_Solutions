@@ -48,7 +48,7 @@ export function splitName(full: string): { first: string; last: string } {
   return { first: parts.slice(0, -1).join(" "), last: parts[parts.length - 1] };
 }
 
-export type CrmLead = { name: string; email: string; phone?: string; company?: string; description: string };
+export type CrmLead = { name: string; email?: string; phone?: string; company?: string; description: string };
 
 /** Creates a Lead. Returns its id, or null on any failure (callers fall back to email). */
 export async function createLead(l: CrmLead): Promise<string | null> {
@@ -64,7 +64,7 @@ export async function createLead(l: CrmLead): Promise<string | null> {
         data: [{
           ...(first ? { First_Name: first } : {}),
           Last_Name: last,
-          Email: l.email,
+          ...(l.email ? { Email: l.email } : {}),
           ...(l.phone ? { Phone: l.phone } : {}),
           Company: l.company || "Not provided",
           Lead_Source: zohoLeadSource(),

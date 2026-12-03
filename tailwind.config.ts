@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // Hover styles apply only on devices with a real pointer, so they do not stick after a tap on phones.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     container: { center: true, padding: "clamp(1rem, 4vw, 2.5rem)", screens: { "2xl": "1360px" } },

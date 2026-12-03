@@ -239,3 +239,10 @@ export const faqs: Faq[] = [
   { q: "Who owns the work after the project?", a: "Ownership of deliverables is defined in your SOW. Typically, ownership of custom deliverables transfers to you once full payment is received; third-party tools remain under their own licences." },
   { q: "Can you guarantee more leads or revenue?", a: "No one can honestly guarantee that. We build systems designed to save time and improve follow-up, and we agree on measurable deliverables in the SOW — but business outcomes depend on many factors outside our control." },
 ];
+
+/** Click-to-chat link to the public WhatsApp number. */
+export const whatsappUrl = (text = "") =>
+  `https://wa.me/${site.contact.phone.tel.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/** Instagram profile link. Shown only when NEXT_PUBLIC_INSTAGRAM_URL is set to an instagram.com address. */
+export const instagramUrl = /^https:\/\/(www\.)?instagram\.com\//.test(process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "") ? (process.env.NEXT_PUBLIC_INSTAGRAM_URL as string) : "";
