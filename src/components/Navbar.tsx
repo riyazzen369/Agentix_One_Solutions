@@ -17,7 +17,7 @@ export function Logo({ className, dark }: { className?: string; dark?: boolean }
       </span>
       <span className="flex flex-col gap-1">
         <span className="text-[17px] tracking-[0.14em] sm:text-lg">Agentix</span>{" "}
-        <span className={cn("text-[9px] font-semibold tracking-[0.34em] sm:text-[10px]", dark && "text-teal")}>One Solutions</span>
+        <span className={cn("text-[9px] font-semibold tracking-[0.34em] sm:text-[10px]", dark && "text-teal")}>One Solution</span>
       </span>
     </Link>
   );
@@ -37,6 +37,12 @@ export function Navbar() {
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
+    <>
+    <div className="border-b border-line bg-surface text-center xl:hidden">
+      <a href={PARENT_URL} className="inline-flex min-h-[32px] items-center gap-1 px-3 text-xs font-semibold tracking-wide text-muted hover:text-teal" aria-label={`${site.name} is ${site.byline}. Visit stellaragents.in`}>
+        {site.byline}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+      </a>
+    </div>
     <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-teal focus:px-4 focus:py-2 focus:text-black">
         Skip to content
@@ -117,5 +123,6 @@ export function Navbar() {
         </div>
       </dialog>
     </header>
+    </>
   );
 }
