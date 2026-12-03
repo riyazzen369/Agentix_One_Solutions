@@ -39,7 +39,7 @@ export function Navbar() {
   return (
     <>
     <div className="border-b border-line bg-surface text-center xl:hidden">
-      <a href={PARENT_URL} className="inline-flex min-h-[32px] items-center gap-1 px-3 text-xs font-semibold tracking-wide text-muted hover:text-teal" aria-label={`${site.name} is ${site.byline}. Visit stellaragents.in`}>
+      <a href={PARENT_URL} className="inline-flex min-h-[32px] items-center gap-1 px-3 text-xs font-semibold tracking-wide text-teal hover:text-teal-soft" aria-label={`${site.name} is ${site.byline}. Visit stellaragents.in`}>
         {site.byline}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
       </a>
     </div>
@@ -65,7 +65,7 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <a href={PARENT_URL} className="hidden whitespace-nowrap text-xs font-semibold text-muted hover:text-teal xl:inline-flex xl:items-center xl:gap-1" aria-label="Agentix One Solution is by Stellar Agents. Visit stellaragents.in">
+          <a href={PARENT_URL} className="hidden whitespace-nowrap text-xs font-semibold text-teal hover:text-teal-soft xl:inline-flex xl:items-center xl:gap-1" aria-label="Agentix One Solution is by Stellar Agents. Visit stellaragents.in">
             {site.byline}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
           </a>
           <LeadButton className={buttonClass("primary", "hidden min-h-[44px] px-4 py-2 sm:inline-flex")}>Book free call</LeadButton>
