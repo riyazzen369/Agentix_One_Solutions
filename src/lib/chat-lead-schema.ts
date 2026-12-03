@@ -18,6 +18,7 @@ export function classifyContact(raw: string): { email?: string; phone?: string }
 /** What DARS collects in the chat. Contact is optional: visitors may skip it. */
 export const chatLeadSchema = z.object({
   name: short(80).pipe(z.string().min(1)),
+  location: short(80).default(""),
   business: short(120).default(""),
   noBusiness: z.boolean().default(false),
   interest: short(200).pipe(z.string().min(1)),

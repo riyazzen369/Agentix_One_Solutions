@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
 
   const rows: [string, string][] = [
     ["Name", chat.name],
+    ["From", chat.location || "Not given"],
     ["Business", chat.noBusiness ? "Does not run a business yet" : chat.business || "Not given"],
     [chat.noBusiness ? "Wants to learn about" : "Curious about", chat.interest],
     ["Email", contact.email ?? "Not given"],

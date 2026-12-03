@@ -14,7 +14,7 @@ import { LeadButton } from "./LeadModal";
 */
 
 type Msg = { from: "bot" | "me"; text: string };
-type Step = "name" | "business" | "interest" | "contact" | "sending" | "sent" | "skipped" | "failed";
+type Step = "name" | "location" | "business" | "interest" | "contact" | "sending" | "sent" | "skipped" | "failed";
 
 const NO_BUSINESS = "I don't run one yet";
 const SKIP = "Skip";
@@ -24,11 +24,12 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 const PLACEHOLDER: Record<string, string> = {
   name: "Your name",
+  location: "City or town",
   business: "Your business",
   interest: "Or type your own",
   contact: "Email or WhatsApp number",
 };
-const AUTOCOMPLETE: Record<string, string> = { name: "name", business: "organization", interest: "off", contact: "off" };
+const AUTOCOMPLETE: Record<string, string> = { name: "name", location: "address-level2", business: "organization", interest: "off", contact: "off" };
 
 export default function RobotChat() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -36,7 +37,7 @@ export default function RobotChat() {
   const [val, setVal] = useState("");
   const [typing, setTyping] = useState(false);
   const [err, setErr] = useState("");
-  const data = useRef({ name: "", business: "", noBusiness: false, interest: "", contact: "" });
+  const data = useRef({ name: "", location: "", business: "", noBusiness: false, interest: "", contact: "" });
   const started = useRef(false);
   const alive = useRef(true);
   const reduce = useRef(false);
@@ -95,8 +96,12 @@ export default function RobotChat() {
     const d = data.current;
     if (step === "name") {
       d.name = v.slice(0, 80);
+      me(v); setVal(""); setStep("location");
+      await say(`Nice to meet you, ${d.name}! Where are you from?`);
+    } else if (step === "location") {
+      d.location = v === SKIP ? "" : v.slice(0, 80);
       me(v); setVal(""); setStep("business");
-      await say(`Nice to meet you, ${d.name}! What business do you run?`);
+      await say(d.location ? `${d.location}, lovely! What business do you run?` : "No problem! What business do you run?");
     } else if (step === "business") {
       me(v); setVal(""); setStep("interest");
       if (v === NO_BUSINESS) { d.noBusiness = true; await say("No problem, everyone starts somewhere! What would you like to learn about AI?"); }
@@ -114,8 +119,8 @@ export default function RobotChat() {
   }
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void answer(val); };
-  const chips = typing ? [] : step === "business" ? [NO_BUSINESS] : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? [SKIP] : [];
-  const asking = step === "name" || step === "business" || step === "interest" || step === "contact";
+  const chips = typing ? [] : step === "location" ? [SKIP] : step === "business" ? [NO_BUSINESS] : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? [SKIP] : [];
+  const asking = step === "name" || step === "location" || step === "business" || step === "interest" || step === "contact";
   const done = step === "sent" || step === "skipped" || step === "failed";
 
   return (
