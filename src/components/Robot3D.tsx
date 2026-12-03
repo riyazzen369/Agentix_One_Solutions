@@ -28,8 +28,20 @@ const SPLAY_X = [-0.17, 0, 0.17];
 const FOOT = 0.2;
 const MIDDLE = 1;
 
-type Face = "smile" | "blink" | "happy" | "wink" | "love" | "wow" | "think";
-const SPECIALS: Face[] = ["wink", "love", "wow", "think", "wink"];
+type Face = "smile" | "blink" | "happy" | "wink" | "love" | "wow" | "think" | "code";
+
+/** The screen never rests: a looping show of expressions with running code in between. [face, seconds] */
+const SCENES: [Face, number][] = [
+  ["smile", 1.7], ["code", 1.9], ["wink", 1.3], ["code", 1.6], ["love", 1.4], ["wow", 1.2],
+  ["code", 1.8], ["think", 1.5], ["smile", 1.3], ["code", 1.5],
+];
+const SHOW_LENGTH = SCENES.reduce((a, [, d]) => a + d, 0);
+const CODE_FPS = 12;
+const CODE_LINES = [
+  "const dars = new AI();", "await leads.capture();", "if (visitor.ready) {", "  bot.say('hello');", "}", "workflow.run(sheet);",
+  "crm.sync(lead);", "let score = model(x);", "for (const c of chats)", "  reply(c.id);", "// follow-up sent", "await pay.remind();",
+  "agent.on('call', log);", "return growth++;", "01101 00110 1110", "fetch('/api/ai')", "export default DARS;", "status: 'online'",
+];
 
 /** Brushed metal with a fine tile grid (used as bump + roughness on the slabs). */
 function panelTexture(cols: number) {
@@ -57,7 +69,7 @@ function panelTexture(cols: number) {
 }
 
 /** Draws the LED-dot face: teal dot-matrix eyes and mouth on a dark panel. `look` (-2..2) shifts the eyes toward the pointer. */
-function drawFace(g: CanvasRenderingContext2D, face: Face, look: number) {
+function drawFace(g: CanvasRenderingContext2D, face: Face, look: number, tick = 0) {
   const W = 384, H = 192;
   g.shadowBlur = 0;
   g.fillStyle = "#020b0a";
@@ -79,7 +91,21 @@ function drawFace(g: CanvasRenderingContext2D, face: Face, look: number) {
     g.fill();
   };
   const smile = (y = 70, r = 70) => { g.beginPath(); g.arc(192, y, r, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); };
-  if (face === "happy") {
+  if (face === "code") {
+    // Running code: lines scroll up the LED screen, with a blinking cursor on the newest line.
+    const LH = 24, rows = Math.ceil(H / LH) + 1, step = tick / 2.4;
+    const first = Math.floor(step), off = (step - first) * LH;
+    g.shadowBlur = 8;
+    g.font = '600 17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    g.textBaseline = "middle";
+    for (let r = 0; r < rows; r++) {
+      const line = CODE_LINES[(first + r) % CODE_LINES.length];
+      const y = r * LH + LH / 2 - off;
+      g.fillStyle = r === rows - 2 ? "#e6fffb" : /^\s*(const|let|if|for|await|return|export)/.test(line) ? "#a7fff0" : "#4fe0c8";
+      g.fillText(line, 14 + (r % 3) * 6, y);
+    }
+    if (Math.floor(tick / 6) % 2 === 0) { g.fillStyle = "#e6fffb"; g.fillRect(14, H - LH * 1.5 - off + 4, 10, 16); }
+  } else if (face === "happy") {
     for (const x of ex) { g.beginPath(); g.arc(x, 86, 26, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
     g.beginPath(); g.arc(192, 98, 62, 0, Math.PI); g.closePath(); g.fill();
   } else if (face === "blink") {
@@ -123,7 +149,7 @@ function nameTexture() {
   spaced("DARS", 92, 96, 26, "#5eead4");
   g.shadowBlur = 0;
   g.fillStyle = "rgba(94,234,212,0.55)"; g.fillRect(40, 112, c.width - 80, 2);
-  spaced("DEDICATED ARTIFICIAL ROBOTIC SYSTEM", 142, 17, 3.2, "rgba(190,250,240,0.8)");
+  spaced("DELICATED ARTIFICIAL ROBOTIC SYSTEM", 142, 17, 3.2, "rgba(190,250,240,0.8)");
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -360,7 +386,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     ro.observe(el);
 
     let visible = true, raf = 0, last = 0, t = 0, firstFrame = true;
-    let special: Face = "wink", specialUntil = 0, nextSpecial = 5.5, specialIdx = 0;
+    let codeTick = -1;
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) { last = 0; return; }
@@ -398,15 +424,17 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
         g.rotation.y = ptr.x * (mid ? 0.2 : 0.05) + Math.sin(t * 22 + i) * imp * 0.05;
       });
 
-      // Face: tap = big grin; otherwise a smile that blinks, with a different expression every few seconds. Eyes follow the pointer.
-      let want: Face;
+      // Face: tap = big grin; otherwise the screen runs a looping show of expressions and scrolling code. Eyes follow the pointer.
+      let want: Face = "smile";
       if (happy.current > 0) want = "happy";
       else {
-        if (t >= nextSpecial) { special = SPECIALS[specialIdx++ % SPECIALS.length]; specialUntil = t + 1.8; nextSpecial = t + 6.5 + (specialIdx % 3); }
-        want = t < specialUntil ? special : t % 4.4 > 4.26 ? "blink" : "smile";
+        let st = t % SHOW_LENGTH;
+        for (const [f, d] of SCENES) { if (st < d) { want = f; break; } st -= d; }
+        if (want === "smile" && t % 2.6 > 2.46) want = "blink";
       }
       const lk = Math.round(clamp(ptr.x, -1, 1) * 2);
-      if (want !== face || lk !== look) { face = want; look = lk; drawFace(fctx, face, look); faceTex.needsUpdate = true; }
+      const tk = want === "code" ? Math.floor(t * CODE_FPS) : -1;
+      if (want !== face || lk !== look || tk !== codeTick) { face = want; look = lk; codeTick = tk; drawFace(fctx, face, look, Math.max(0, tk)); faceTex.needsUpdate = true; }
       if (screenGlow) screenGlow.material.opacity = 0.4 + Math.sin(t * 2.4) * 0.05 + imp * 0.25;
 
       const mid = plates[MIDDLE].g;

@@ -2,13 +2,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { MessageCircle, Send } from "lucide-react";
-import { instagramUrl, mailtoSupport, services, whatsappUrl } from "@/content/site";
+import { formOptions, instagramUrl, mailtoSupport, whatsappUrl } from "@/content/site";
 import { classifyContact } from "@/lib/chat-lead-schema";
 import { buttonClass } from "./Button";
 import { LeadButton } from "./LeadModal";
 
 /*
-  DARS's chat: name -> business (or what they want to learn) -> service they are curious about -> email / WhatsApp.
+  DARS's chat: name and place are typed; business, interest and the contact method are picked from buttons.
+  Only the WhatsApp number (or email) is typed again at the end, and that step can be skipped.
   Answers are sent to /api/chat-lead (email + Zoho CRM, same pipeline as the contact form).
   If the visitor skips the contact step, or sending fails, they get the WhatsApp / Instagram links instead.
 */
@@ -19,7 +20,10 @@ type Step = "name" | "location" | "business" | "interest" | "contact" | "sending
 const NO_BUSINESS = "I don't run one yet";
 const SKIP = "Skip";
 const LEARN = ["What AI can do for me", "AI chatbots", "Automation", "Building a website"];
-const SERVICE_CHIPS = [...services.map((s) => s.title), "Not sure yet"];
+const BUSINESS_CHIPS = [NO_BUSINESS, ...formOptions.businessTypes];
+const SERVICE_CHIPS = formOptions.services;
+const SHARE_PHONE = "Share WhatsApp number";
+const SHARE_EMAIL = "Share my email";
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 const PLACEHOLDER: Record<string, string> = {
@@ -27,7 +31,7 @@ const PLACEHOLDER: Record<string, string> = {
   location: "City or town",
   business: "Your business",
   interest: "Or type your own",
-  contact: "Email or WhatsApp number",
+  contact: "WhatsApp number",
 };
 const AUTOCOMPLETE: Record<string, string> = { name: "name", location: "address-level2", business: "organization", interest: "off", contact: "off" };
 
@@ -37,6 +41,7 @@ export default function RobotChat() {
   const [val, setVal] = useState("");
   const [typing, setTyping] = useState(false);
   const [err, setErr] = useState("");
+  const [mode, setMode] = useState<"" | "phone" | "email">("");
   const data = useRef({ name: "", location: "", business: "", noBusiness: false, interest: "", contact: "" });
   const started = useRef(false);
   const alive = useRef(true);
@@ -103,24 +108,33 @@ export default function RobotChat() {
       me(v); setVal(""); setStep("business");
       await say(d.location ? `${d.location}, lovely! What business do you run?` : "No problem! What business do you run?");
     } else if (step === "business") {
-      me(v); setVal(""); setStep("interest");
+      me(v); setStep("interest");
       if (v === NO_BUSINESS) { d.noBusiness = true; await say("No problem, everyone starts somewhere! What would you like to learn about AI?"); }
-      else { d.business = v.slice(0, 120); await say(`${d.business}, nice! Which of our services are you curious about?`); }
+      else { d.business = v; await say("Got it! Which of our services are you curious about?"); }
     } else if (step === "interest") {
       d.interest = v.slice(0, 200);
-      me(v); setVal(""); setStep("contact");
-      await say("Great pick! Drop your email or WhatsApp number so our team can follow up (or skip it).");
+      me(v); setStep("contact");
+      await say("Great pick! How can our team reach you? You can also skip this.");
     } else if (step === "contact") {
-      if (v === SKIP) { me(v); setVal(""); await finish(""); return; }
-      if (!classifyContact(v)) { setErr("That doesn't look like an email or a 10-digit WhatsApp number. Try again, or tap Skip."); return; }
+      if (v === SKIP) { me(v); setVal(""); setMode(""); await finish(""); return; }
+      if (v === SHARE_PHONE || v === SHARE_EMAIL) {
+        me(v); setMode(v === SHARE_PHONE ? "phone" : "email");
+        await say(v === SHARE_PHONE ? "Type your WhatsApp number below." : "Type your email below.");
+        return;
+      }
+      const c = classifyContact(v);
+      if (!c || (mode === "phone" && !c.phone) || (mode === "email" && !c.email)) {
+        setErr(mode === "email" ? "That doesn't look like an email address. Try again, or tap Skip." : "That doesn't look like a 10-digit WhatsApp number. Try again, or tap Skip.");
+        return;
+      }
       me(v); setVal("");
       await finish(v);
     }
   }
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void answer(val); };
-  const chips = typing ? [] : step === "location" ? [SKIP] : step === "business" ? [NO_BUSINESS] : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? [SKIP] : [];
-  const asking = step === "name" || step === "location" || step === "business" || step === "interest" || step === "contact";
+  const chips = typing ? [] : step === "location" ? [SKIP] : step === "business" ? BUSINESS_CHIPS : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? (mode ? [SKIP] : [SHARE_PHONE, SHARE_EMAIL, SKIP]) : [];
+  const typed = step === "name" || step === "location" || (step === "contact" && mode !== "");
   const done = step === "sent" || step === "skipped" || step === "failed";
 
   return (
@@ -150,7 +164,7 @@ export default function RobotChat() {
       </div>
 
       {chips.length > 0 && (
-        <div className="mt-2 flex max-h-[72px] flex-wrap gap-1.5 overflow-y-auto">
+        <div className="mt-2 flex max-h-[132px] flex-wrap gap-1.5 overflow-y-auto">
           {chips.map((c) => (
             <button key={c} type="button" onClick={() => void answer(c)} className="min-h-[36px] rounded-full border border-teal/60 px-3 py-1 text-xs font-semibold text-teal hover:bg-teal/15">
               {c}
@@ -159,20 +173,21 @@ export default function RobotChat() {
         </div>
       )}
 
-      {asking && (
+      {typed && (
         <form onSubmit={onSubmit} className="mt-2 flex gap-2">
-          <label className="sr-only" htmlFor="dars-input">{PLACEHOLDER[step]}</label>
+          <label className="sr-only" htmlFor="dars-input">{mode === "email" ? "Your email" : PLACEHOLDER[step]}</label>
           <input
             id="dars-input"
             ref={inputRef}
             value={val}
             onChange={(e) => setVal(e.target.value)}
             disabled={typing}
-            maxLength={step === "interest" ? 200 : 120}
-            autoComplete={AUTOCOMPLETE[step]}
-            inputMode={step === "contact" ? "email" : undefined}
+            maxLength={120}
+            autoComplete={mode === "phone" ? "tel" : mode === "email" ? "email" : AUTOCOMPLETE[step]}
+            type={mode === "email" ? "email" : mode === "phone" ? "tel" : "text"}
+            inputMode={mode === "email" ? "email" : mode === "phone" ? "tel" : undefined}
             enterKeyHint="send"
-            placeholder={PLACEHOLDER[step]}
+            placeholder={mode === "email" ? "you@example.com" : PLACEHOLDER[step]}
             className="field min-h-[44px] flex-1 !py-2 text-base"
           />
           <button type="submit" disabled={typing || !val.trim()} aria-label="Send" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-teal text-black disabled:opacity-40">
