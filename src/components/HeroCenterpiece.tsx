@@ -102,7 +102,7 @@ export function HeroCenterpiece() {
     <div ref={box} className="relative mx-auto aspect-square w-full max-w-[min(560px,100%)] [perspective:1100px]">
       <div
         role="img"
-        aria-label="DARS, the Dedicated Artificial Robotic System: a 3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
+        aria-label="DARS, the Agentix One Solutions robot: a 3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
         className="absolute inset-0"
       >
         <div ref={tilt} className="absolute inset-0 [transform-style:preserve-3d]">
@@ -150,7 +150,7 @@ export function HeroCenterpiece() {
       <span aria-hidden className="pointer-events-none absolute bottom-[1%] left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-canvas px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] shadow-brut-sm">
         <span className="anim-bob inline-block">
           <span className="text-teal">DARS</span>
-          <span className="hidden sm:inline"> · Dedicated Artificial Robotic System</span>
+          <span className="hidden sm:inline"> · Agentix One Solutions</span>
           {!bot.tapped && <span className="sm:hidden"> · tap me</span>}
         </span>
       </span>
