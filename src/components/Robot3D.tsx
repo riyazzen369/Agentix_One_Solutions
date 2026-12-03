@@ -5,7 +5,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 /*
-  DARS (the Agentix One Solutions robot). Original design: three brushed-metal slabs with a fine panel grid, split by narrow
+  DARS (Delicated Artificial Robotic System). Original design: three brushed-metal slabs with a fine panel grid, split by narrow
   teal seams: two long outer slabs that stand splayed like legs and swing from a hip pivot, and one narrow, tall middle block with
   the face built into its top. The face is an LED-dot screen: a smiley that blinks, looks where the pointer (or the phone's tilt)
   points, and cycles through other expressions; a tap makes it grin. The whole body turns toward the pointer or the phone's tilt.
