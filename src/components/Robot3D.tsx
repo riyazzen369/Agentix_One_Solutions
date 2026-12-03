@@ -5,10 +5,11 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 /*
-  Original robot design ("Monolith"): three brushed-metal slabs with a fine panel grid stand side by side, split by narrow teal
-  seams: two long outer slabs like legs and one wide, taller middle block. The face is built into the top of the middle block:
-  a small LED-dot screen that shows a smiley, blinks now and then and breaks into a big grin when the robot is tapped. Idle: the
-  outer slabs step and pivot, the robot patrols left and right and the body turns slightly toward the pointer. Plain three.js.
+  DARS (Dedicated Artificial Robotic System). Original design: three brushed-metal slabs with a fine panel grid, split by narrow
+  teal seams: two long outer slabs that stand splayed like legs and swing from a hip pivot, and one narrow, tall middle block with
+  the face built into its top. The face is an LED-dot screen: a smiley that blinks, looks where the pointer (or the phone's tilt)
+  points, and cycles through other expressions; a tap makes it grin. The whole body turns toward the pointer or the phone's tilt.
+  Plain three.js, no animation library.
 */
 
 const TEAL = new THREE.Color("#2dd4bf");
@@ -16,17 +17,19 @@ const TEAL_HOT = new THREE.Color("#2dd4bf").multiplyScalar(2.2);
 
 type PlateSpec = { w: number; h: number; d: number; z: number; r: number; tone: string };
 const PLATES: PlateSpec[] = [
-  { w: 0.82, h: 3.4, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
-  { w: 1.55, h: 3.95, d: 0.62, z: 0.08, r: 0.07, tone: "#6a7379" },
-  { w: 0.82, h: 3.4, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
+  { w: 0.84, h: 3.7, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
+  { w: 1.22, h: 4.55, d: 0.6, z: 0.08, r: 0.07, tone: "#6a7379" },
+  { w: 0.84, h: 3.7, d: 0.5, z: 0.0, r: 0.06, tone: "#4f565b" },
 ];
-const GAP = 0.08;
-/** Resting outward lean of each slab (radians): the outer ones stand like splayed legs. */
-const SPLAY = [0.05, 0, -0.05];
+const GAP = 0.2;
+/** Resting outward lean of each slab about its hip (radians) and the sideways shift that keeps the feet clear of the middle block. */
+const SPLAY = [0.13, 0, -0.13];
+const SPLAY_X = [-0.17, 0, 0.17];
 const FOOT = 0.2;
 const MIDDLE = 1;
 
-type Face = "smile" | "blink" | "happy";
+type Face = "smile" | "blink" | "happy" | "wink" | "love" | "wow" | "think";
+const SPECIALS: Face[] = ["wink", "love", "wow", "think", "wink"];
 
 /** Brushed metal with a fine tile grid (used as bump + roughness on the slabs). */
 function panelTexture(cols: number) {
@@ -53,8 +56,8 @@ function panelTexture(cols: number) {
   return t;
 }
 
-/** Draws the LED-dot face: teal dot-matrix eyes and mouth on a dark panel. */
-function drawFace(g: CanvasRenderingContext2D, face: Face) {
+/** Draws the LED-dot face: teal dot-matrix eyes and mouth on a dark panel. `look` (-2..2) shifts the eyes toward the pointer. */
+function drawFace(g: CanvasRenderingContext2D, face: Face, look: number) {
   const W = 384, H = 192;
   g.shadowBlur = 0;
   g.fillStyle = "#020b0a";
@@ -64,22 +67,67 @@ function drawFace(g: CanvasRenderingContext2D, face: Face) {
   g.strokeStyle = g.fillStyle = "#6ff2de";
   g.lineCap = "round";
   g.lineWidth = 13;
+  const dx = face === "think" ? 14 : look * 8;
+  const ex = [118 + dx, 266 + dx];
+  const eye = (x: number, y = 70, r = 17) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  const bar = (x: number, y = 70) => { g.beginPath(); g.moveTo(x - 20, y); g.lineTo(x + 20, y); g.stroke(); };
+  const heart = (x: number, y: number, s: number) => {
+    g.beginPath();
+    g.moveTo(x, y + s * 0.95);
+    g.bezierCurveTo(x + s * 1.5, y - s * 0.15, x + s * 0.75, y - s * 1.35, x, y - s * 0.45);
+    g.bezierCurveTo(x - s * 0.75, y - s * 1.35, x - s * 1.5, y - s * 0.15, x, y + s * 0.95);
+    g.fill();
+  };
+  const smile = (y = 70, r = 70) => { g.beginPath(); g.arc(192, y, r, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); };
   if (face === "happy") {
-    for (const x of [118, 266]) { g.beginPath(); g.arc(x, 86, 26, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
+    for (const x of ex) { g.beginPath(); g.arc(x, 86, 26, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
     g.beginPath(); g.arc(192, 98, 62, 0, Math.PI); g.closePath(); g.fill();
+  } else if (face === "blink") {
+    ex.forEach((x) => bar(x)); smile();
+  } else if (face === "wink") {
+    eye(ex[0]); bar(ex[1]); smile();
+  } else if (face === "love") {
+    heart(ex[0], 66, 21); heart(ex[1], 66, 21); smile();
+  } else if (face === "wow") {
+    eye(ex[0], 62, 20); eye(ex[1], 62, 20);
+    g.lineWidth = 11; g.beginPath(); g.arc(192, 134, 20, 0, Math.PI * 2); g.stroke();
+  } else if (face === "think") {
+    eye(ex[0], 60, 16); eye(ex[1], 60, 16);
+    for (const x of [150, 192, 234]) eye(x, 132, 7);
   } else {
-    if (face === "blink") {
-      for (const x of [118, 266]) { g.beginPath(); g.moveTo(x - 20, 70); g.lineTo(x + 20, 70); g.stroke(); }
-    } else {
-      for (const x of [118, 266]) { g.beginPath(); g.arc(x, 70, 17, 0, Math.PI * 2); g.fill(); }
-    }
-    g.beginPath(); g.arc(192, 70, 70, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
+    ex.forEach((x) => eye(x)); smile();
   }
   // LED-matrix mask: thin dark gaps in a regular grid.
   g.shadowBlur = 0;
   g.fillStyle = "rgba(2,11,10,0.62)";
   for (let x = 0; x < W; x += 6) g.fillRect(x, 0, 1.4, H);
   for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 1.4);
+}
+
+/** Engraved name plate: DARS in large teal letters and the full name underneath. */
+function nameTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 160;
+  const g = c.getContext("2d")!;
+  g.clearRect(0, 0, c.width, c.height);
+  g.textBaseline = "alphabetic";
+  const spaced = (text: string, y: number, size: number, gap: number, color: string) => {
+    g.font = `800 ${size}px ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif`;
+    g.fillStyle = color;
+    const widths = [...text].map((ch) => g.measureText(ch).width);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (text.length - 1);
+    let x = (c.width - total) / 2;
+    [...text].forEach((ch, i) => { g.fillText(ch, x, y); x += widths[i] + gap; });
+  };
+  g.shadowColor = "#2dd4bf"; g.shadowBlur = 10;
+  spaced("DARS", 92, 96, 26, "#5eead4");
+  g.shadowBlur = 0;
+  g.fillStyle = "rgba(94,234,212,0.55)"; g.fillRect(40, 112, c.width - 80, 2);
+  spaced("DEDICATED ARTIFICIAL ROBOTIC SYSTEM", 142, 17, 3.2, "rgba(190,250,240,0.8)");
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
 }
 
 function glowTexture(color = "45,212,191") {
@@ -136,8 +184,8 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     scene.environmentIntensity = 0.55;
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-    camera.position.set(0, 3.0, 12.4);
-    const lookAt = new THREE.Vector3(0, 2.15, 0);
+    camera.position.set(0, 3.3, 14.2);
+    const lookAt = new THREE.Vector3(0, 2.55, 0);
     camera.lookAt(lookAt);
 
     const key = new THREE.DirectionalLight(0xffffff, 1.5);
@@ -179,7 +227,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     scene.add(root);
 
     const panelSide = track(panelTexture(4));
-    const panelMid = track(panelTexture(8));
+    const panelMid = track(panelTexture(6));
     const totalW = PLATES.reduce((s, p) => s + p.w, 0) + GAP * (PLATES.length - 1);
     let cursor = -totalW / 2;
     const footMat = track(new THREE.MeshStandardMaterial({ color: "#151719", metalness: 0.8, roughness: 0.45 }));
@@ -193,15 +241,16 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       return track(mat);
     };
 
-    const plates: { g: THREE.Group; baseX: number; baseZ: number; spec: PlateSpec }[] = [];
+    const plates: { g: THREE.Group; baseX: number; baseZ: number; hip: number }[] = [];
     const seams: THREE.Mesh[] = [];
 
-    // Face texture (drawn on a canvas, redrawn only when the expression changes).
+    // Face texture (drawn on a canvas, redrawn only when the expression or the eye direction changes).
     const faceCanvas = document.createElement("canvas");
     faceCanvas.width = 384; faceCanvas.height = 192;
     const fctx = faceCanvas.getContext("2d")!;
     let face: Face = "smile";
-    drawFace(fctx, face);
+    let look = 0;
+    drawFace(fctx, face, look);
     const faceTex = track(new THREE.CanvasTexture(faceCanvas));
     faceTex.colorSpace = THREE.SRGBColorSpace;
     let screenGlow: THREE.Sprite | undefined;
@@ -210,23 +259,25 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     PLATES.forEach((p, i) => {
       const cx = cursor + p.w / 2;
       cursor += p.w + GAP;
+      // Each slab hangs from a hip pivot at mid-height, so rotating it swings the foot like a leg.
+      const hip = FOOT + p.h * 0.52;
       const g = new THREE.Group();
-      g.position.set(cx, 0, p.z);
+      g.position.set(cx + SPLAY_X[i], hip, p.z);
       root.add(g);
 
       const body = new THREE.Mesh(track(new RoundedBoxGeometry(p.w, p.h, p.d, seg, p.r)), metal(p.tone, i === MIDDLE ? panelMid : panelSide));
-      body.position.y = FOOT + p.h / 2;
+      body.position.y = FOOT + p.h / 2 - hip;
       body.castShadow = body.receiveShadow = !small;
       g.add(body);
 
       const foot = new THREE.Mesh(track(new RoundedBoxGeometry(p.w * 0.9, FOOT + 0.04, p.d * 0.9, 2, 0.05)), footMat);
-      foot.position.y = (FOOT + 0.04) / 2 - 0.02;
+      foot.position.y = (FOOT + 0.04) / 2 - 0.02 - hip;
       foot.castShadow = !small;
       g.add(foot);
 
       // Short teal indicator line low on the front of each slab.
       const line = new THREE.Mesh(track(new THREE.BoxGeometry(p.w * 0.4, 0.026, 0.02)), seamMat);
-      line.position.set(0, FOOT + p.h * (i === MIDDLE ? 0.2 : 0.15 + 0.06 * i), p.d / 2 + 0.004);
+      line.position.set(0, FOOT + p.h * (i === MIDDLE ? 0.16 : 0.15 + 0.06 * i) - hip, p.d / 2 + 0.004);
       g.add(line);
 
       // Vertical teal seam in the split before every slab except the first.
@@ -234,27 +285,31 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
         const prev = PLATES[i - 1];
         const h = Math.min(prev.h, p.h) - 0.5;
         const sm = new THREE.Mesh(track(new THREE.BoxGeometry(0.028, h, 0.1)), seamMat);
-        sm.position.set(-p.w / 2 - GAP / 2, FOOT + 0.3 + h / 2, 0.02);
+        sm.position.set(-p.w / 2 - GAP / 2, FOOT + 0.3 + h / 2 - hip, 0.02);
         g.add(sm);
         seams.push(sm);
       }
 
-      // The face is built into the top of the middle block: dark glass bezel, LED screen and a soft glow.
+      // The face and the DARS name plate are built into the middle block.
       if (i === MIDDLE) {
-        const fy = FOOT + p.h - 0.78;
-        const bezel = new THREE.Mesh(track(new RoundedBoxGeometry(1.3, 0.7, 0.07, 2, 0.05)), glassMat);
+        const fy = FOOT + p.h - 0.78 - hip;
+        const bezel = new THREE.Mesh(track(new RoundedBoxGeometry(1.0, 0.6, 0.07, 2, 0.05)), glassMat);
         bezel.position.set(0, fy, p.d / 2 + 0.004);
         g.add(bezel);
-        const screen = new THREE.Mesh(track(new THREE.PlaneGeometry(1.18, 0.59)), track(new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false })));
+        const screen = new THREE.Mesh(track(new THREE.PlaneGeometry(0.9, 0.45)), track(new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false })));
         screen.position.set(0, fy, p.d / 2 + 0.045);
         g.add(screen);
         screenGlow = new THREE.Sprite(track(new THREE.SpriteMaterial({ map: glow, color: TEAL, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })));
-        screenGlow.scale.set(2.2, 1.2, 1);
+        screenGlow.scale.set(1.9, 1.1, 1);
         screenGlow.position.set(0, fy, p.d / 2 + 0.16);
         g.add(screenGlow);
-        haloY = FOOT + p.h + 0.46;
+
+        const plate = new THREE.Mesh(track(new THREE.PlaneGeometry(1.0, 0.3125)), track(new THREE.MeshBasicMaterial({ map: track(nameTexture()), transparent: true, depthWrite: false, toneMapped: false })));
+        plate.position.set(0, FOOT + p.h * 0.5 - hip, p.d / 2 + 0.008);
+        g.add(plate);
+        haloY = FOOT + p.h + 0.5;
       }
-      plates.push({ g, baseX: cx, baseZ: p.z, spec: p });
+      plates.push({ g, baseX: cx + SPLAY_X[i], baseZ: p.z, hip });
     });
 
     // Floating halo above the middle block.
@@ -276,7 +331,18 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       ptr.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.5, 1.5);
     };
     const onLeave = () => { ptr.tx = ptr.ty = 0; };
+    // Phone tilt (gyroscope): the robot turns toward where the phone leans. Relative to how the phone is first held, slowly re-centring.
+    let base: { b: number; g: number } | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      base.b += (e.beta - base.b) * 0.0015;
+      base.g += (e.gamma - base.g) * 0.0015;
+      ptr.tx = clamp((e.gamma - base.g) / 20, -1.5, 1.5);
+      ptr.ty = clamp((e.beta - base.b) / 20, -1.5, 1.5);
+    };
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("deviceorientation", onTilt, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     let scroll = 0;
     const onScroll = () => { scroll = clamp(window.scrollY / Math.max(1, window.innerHeight), 0, 1.5); };
@@ -294,6 +360,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     ro.observe(el);
 
     let visible = true, raf = 0, last = 0, t = 0, firstFrame = true;
+    let special: Face = "wink", specialUntil = 0, nextSpecial = 5.5, specialIdx = 0;
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) { last = 0; return; }
@@ -311,28 +378,35 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       const px = Math.sin(t * 0.33) * 0.55;
       const v = Math.cos(t * 0.33);
       const walk = smooth(0.22, 0.75, Math.abs(v));
-      const gait = t * 4.2;
+      const gait = t * 3.6;
       root.position.x = px;
       root.position.y = Math.sin(t * 1.25) * 0.025;
-      root.rotation.y = v * 0.38 * walk + ptr.x * 0.22 + scroll * 0.55;
-      root.rotation.x = ptr.y * 0.035;
-      root.rotation.z = Math.sin(gait) * 0.02 * walk;
+      // The whole body turns toward the pointer / phone tilt (up to ~60 degrees) on top of the patrol turn.
+      root.rotation.y = v * 0.34 * walk + clamp(ptr.x, -1.15, 1.15) * 0.72 + scroll * 0.55;
+      root.rotation.x = ptr.y * 0.05;
+      root.rotation.z = 0;
 
-      plates.forEach(({ g, baseX, baseZ }, i) => {
+      plates.forEach(({ g, baseX, baseZ, hip }, i) => {
         const mid = i === MIDDLE;
-        const phase = mid ? gait + Math.PI : gait;
-        const swing = Math.sin(phase) * walk;
-        const amt = mid ? 0.35 : 1;
-        g.position.y = Math.max(0, swing) * 0.1 * amt + Math.sin(t * 1.3 + i * 0.9) * 0.02;
-        g.position.z = baseZ + swing * 0.16 * amt + Math.sin(t * 0.9 + i * 1.7) * 0.03;
+        // Outer slabs swing from the hip in opposite phase, like TARS' legs; the middle block rocks over the planted foot.
+        const swing = mid ? 0 : Math.sin(i === 0 ? gait : gait + Math.PI) * walk;
         g.position.x = baseX;
-        g.rotation.x = swing * 0.12 * amt + (mid ? ptr.y * 0.05 : 0);
-        g.rotation.z = SPLAY[i] + Math.sin(t * 40 + i) * imp * 0.04;
-        g.rotation.y = ptr.x * (mid ? 0.16 : 0.05) + Math.sin(t * 22 + i) * imp * 0.05;
+        g.position.y = hip + (mid ? Math.abs(Math.sin(gait)) * 0.05 * walk : 0) + Math.sin(t * 1.3 + i * 0.9) * 0.015;
+        g.position.z = baseZ + swing * 0.06;
+        g.rotation.x = swing * 0.36 + (mid ? ptr.y * 0.05 : 0);
+        g.rotation.z = SPLAY[i] + (mid ? Math.sin(gait) * 0.03 * walk : 0) + Math.sin(t * 40 + i) * imp * 0.04;
+        g.rotation.y = ptr.x * (mid ? 0.2 : 0.05) + Math.sin(t * 22 + i) * imp * 0.05;
       });
 
-      const want: Face = happy.current > 0 ? "happy" : t % 4.4 > 4.26 ? "blink" : "smile";
-      if (want !== face) { face = want; drawFace(fctx, face); faceTex.needsUpdate = true; }
+      // Face: tap = big grin; otherwise a smile that blinks, with a different expression every few seconds. Eyes follow the pointer.
+      let want: Face;
+      if (happy.current > 0) want = "happy";
+      else {
+        if (t >= nextSpecial) { special = SPECIALS[specialIdx++ % SPECIALS.length]; specialUntil = t + 1.8; nextSpecial = t + 6.5 + (specialIdx % 3); }
+        want = t < specialUntil ? special : t % 4.4 > 4.26 ? "blink" : "smile";
+      }
+      const lk = Math.round(clamp(ptr.x, -1, 1) * 2);
+      if (want !== face || lk !== look) { face = want; look = lk; drawFace(fctx, face, look); faceTex.needsUpdate = true; }
       if (screenGlow) screenGlow.material.opacity = 0.4 + Math.sin(t * 2.4) * 0.05 + imp * 0.25;
 
       const mid = plates[MIDDLE].g;
@@ -340,7 +414,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       halo.rotation.x = ptr.y * 0.35 + Math.sin(t * 0.9) * 0.08;
       halo.rotation.z = -ptr.x * 0.35;
       halo.position.x = mid.position.x;
-      halo.position.y = haloY + mid.position.y + Math.sin(t * 1.6) * 0.05;
+      halo.position.y = haloY + (mid.position.y - plates[MIDDLE].hip) + Math.sin(t * 1.6) * 0.05;
       seams.forEach((s, i) => { s.scale.y = 1 + Math.sin(t * 2 + i) * 0.015; });
       floorGlow.scale.setScalar(1 + Math.sin(t * 1.4) * 0.03);
       rim.intensity = 22 + Math.sin(t * 2.2) * 3 + imp * 20;
@@ -364,6 +438,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("deviceorientation", onTilt);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);

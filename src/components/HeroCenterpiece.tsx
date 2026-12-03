@@ -16,6 +16,12 @@ const chips: { icon: IconName; label: string; status: string; pos: string; depth
   { icon: "phone", label: "Cold Call Agent", status: "Meeting booked", pos: "right-[4%] bottom-[8%]", depth: 1.5, delay: "-1.8s" },
 ];
 
+/** iPhones only deliver tilt data after the user allows it, and the prompt must come from a tap. Other browsers need nothing. */
+function askMotionAccess() {
+  const D = (typeof DeviceOrientationEvent !== "undefined" ? DeviceOrientationEvent : undefined) as unknown as { requestPermission?: () => Promise<string> } | undefined;
+  if (D && typeof D.requestPermission === "function") D.requestPermission().catch(() => {});
+}
+
 export function HeroCenterpiece() {
   const box = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
@@ -65,7 +71,19 @@ export function HeroCenterpiece() {
     });
     io.observe(el);
 
+    // Phone tilt moves the cards too (relative to how the phone is first held).
+    let base: { b: number; g: number } | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null || !visible) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      base.b += (e.beta - base.b) * 0.0015;
+      base.g += (e.gamma - base.g) * 0.0015;
+      tx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 20));
+      ty = Math.max(-1, Math.min(1, (e.beta - base.b) / 20));
+      kick();
+    };
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("deviceorientation", onTilt, { passive: true });
     window.addEventListener("touchmove", onTouch, { passive: true });
     window.addEventListener("touchend", reset, { passive: true });
     document.addEventListener("pointerleave", reset);
@@ -73,6 +91,7 @@ export function HeroCenterpiece() {
       io.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("deviceorientation", onTilt);
       window.removeEventListener("touchmove", onTouch);
       window.removeEventListener("touchend", reset);
       document.removeEventListener("pointerleave", reset);
@@ -83,7 +102,7 @@ export function HeroCenterpiece() {
     <div ref={box} className="relative mx-auto aspect-square w-full max-w-[min(560px,100%)] [perspective:1100px]">
       <div
         role="img"
-        aria-label="3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
+        aria-label="DARS, the Dedicated Artificial Robotic System: a 3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
         className="absolute inset-0"
       >
         <div ref={tilt} className="absolute inset-0 [transform-style:preserve-3d]">
@@ -123,16 +142,18 @@ export function HeroCenterpiece() {
       <button
         ref={bot.tapButton}
         type="button"
-        onClick={bot.onTap}
-        aria-label="Tap the robot to say hello"
+        onClick={() => { askMotionAccess(); bot.onTap(); }}
+        aria-label="Tap DARS to say hello"
         className="absolute inset-x-[28%] bottom-[10%] top-[8%] z-[2] cursor-pointer rounded-[40%] focus-visible:outline-4 focus-visible:outline-teal [-webkit-tap-highlight-color:transparent]"
       />
 
-      {!bot.tapped && (
-        <span aria-hidden className="pointer-events-none absolute bottom-[1%] left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-canvas px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] shadow-brut-sm">
-          <span className="anim-bob inline-block">Tap the robot</span>
+      <span aria-hidden className="pointer-events-none absolute bottom-[1%] left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-canvas px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] shadow-brut-sm">
+        <span className="anim-bob inline-block">
+          <span className="text-teal">DARS</span>
+          <span className="hidden sm:inline"> · Dedicated Artificial Robotic System</span>
+          {!bot.tapped && <span className="sm:hidden"> · tap me</span>}
         </span>
-      )}
+      </span>
 
       <RobotOverlay bot={bot} />
     </div>
@@ -146,14 +167,14 @@ function RobotStage({ shake }: { shake: boolean }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    // The 3D scene (three.js, ~0.5 MB of script plus WebGL setup) is a desktop extra. Phones, touch screens, low-power
-    // devices, Data Saver and reduced motion keep the static poster, which looks the same and keeps the page responsive.
+    // The 3D scene (three.js, ~0.5 MB of script plus WebGL setup) is skipped for reduced motion, Data Saver and low-power devices.
+    // Desktop (wide screen + mouse) loads it right after the page has finished loading. Phones, tablets and small windows keep the
+    // static poster until the first touch or scroll, so the first load stays fast and DARS comes alive as soon as someone interacts.
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
     const lowPower =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches ||
       (nav.hardwareConcurrency ?? 8) < 4 ||
-      (nav.deviceMemory ?? 8) < 4 ||
+      (nav.deviceMemory ?? 8) < 3 ||
       nav.connection?.saveData === true;
     if (lowPower) return;
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
@@ -162,11 +183,19 @@ function RobotStage({ shake }: { shake: boolean }) {
       const ric = w.requestIdleCallback;
       id = ric ? ric(() => setLoad(true), { timeout: 2500 }) : window.setTimeout(() => setLoad(true), 1500);
     };
-    // Wait until the page has finished loading so the 3D work never competes with first paint or hydration.
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    const events = ["touchstart", "pointerdown", "touchmove", "wheel", "keydown"] as const;
+    const onFirst = () => { events.forEach((e) => window.removeEventListener(e, onFirst)); start(); };
+    if (desktop) {
+      // Wait until the page has finished loading so the 3D work never competes with first paint or hydration.
+      if (document.readyState === "complete") start();
+      else window.addEventListener("load", start, { once: true });
+    } else {
+      events.forEach((e) => window.addEventListener(e, onFirst, { passive: true }));
+    }
     return () => {
       window.removeEventListener("load", start);
+      events.forEach((e) => window.removeEventListener(e, onFirst));
       if (w.requestIdleCallback) w.cancelIdleCallback?.(id); else window.clearTimeout(id);
     };
   }, []);

@@ -12,7 +12,7 @@ import { LeadButton } from "./LeadModal";
 
 type Shake = "" | "anim-shake";
 
-const GREETING = "Hi! How can I help you today?";
+const GREETING = "Hi, I'm DARS! How can I help you today?";
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function useRobotCompanion() {
