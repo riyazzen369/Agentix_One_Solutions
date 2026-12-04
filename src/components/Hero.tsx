@@ -11,7 +11,7 @@ export function Hero() {
         <div>
           <p className="mb-6 flex w-fit max-w-full items-start gap-2.5 rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] font-semibold leading-snug text-teal sm:text-base">
             <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal shadow-glow" />
-            <span>We help you scale your business: automate the work, save your time and increase your revenue.</span>
+            <span>Reclaim your hours. Grow your revenue. We handle the rest.</span>
           </p>
           <h1 className="text-[clamp(2.9rem,6.4vw+0.6rem,5.75rem)] uppercase leading-[0.92]">
             <span className="sr-only">Agentix One Solution — </span>
