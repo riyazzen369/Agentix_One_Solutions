@@ -23,9 +23,9 @@ const config: Config = {
       },
       boxShadow: {
         brut: "none",
-        "brut-lg": "0 0 0 1px #2dd4bf",
+        "brut-lg": "0 0 0 1px #bb4eff",
         "brut-sm": "none",
-        glow: "0 0 40px -12px rgba(45,212,191,0.45)",
+        glow: "0 0 40px -12px rgba(187,78,255,0.45)",
       },
       borderRadius: { brut: "10px" },
     },
