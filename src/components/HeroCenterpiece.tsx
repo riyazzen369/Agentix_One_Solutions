@@ -99,7 +99,7 @@ export function HeroCenterpiece() {
   }, []);
 
   return (
-    <div ref={box} className="relative mx-auto aspect-square w-full max-w-[min(560px,100%)] [perspective:1100px]">
+    <div ref={box} className="relative mx-auto mb-16 aspect-square w-full max-w-[min(560px,100%)] sm:mb-10 [perspective:1100px]">
       <div
         role="img"
         aria-label="DARS, the Delicated Artificial Robotic System: a 3D brushed-metal robot made of three tall panelled slabs, with a digital screen on its face showing a smiley, glowing teal seams and a floating halo, surrounded by automation cards: AI Chat, Workflow Automation, LinkedIn Outreach, Payment Follow-Up, Content Automation and Cold Call Agent"
