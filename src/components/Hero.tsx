@@ -9,10 +9,13 @@ export function Hero() {
     <section className="dots relative overflow-hidden border-b border-line">
       <div className="container grid min-h-[calc(100svh-72px)] items-center gap-[clamp(2.5rem,5vw,4rem)] py-[clamp(2.5rem,6vw,4.5rem)] lg:grid-cols-[1.05fr_1fr]">
         <div>
+          <p className="mb-6 flex w-fit max-w-full items-start gap-2.5 rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] font-semibold leading-snug text-teal sm:text-base">
+            <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal shadow-glow" />
+            <span>We help you scale your business: automate the work, save your time and increase your revenue.</span>
+          </p>
           <h1 className="text-[clamp(2.9rem,6.4vw+0.6rem,5.75rem)] uppercase leading-[0.92]">
-            <span className="eyebrow block w-fit rounded-full border border-line bg-surface px-3 py-1.5 text-xs leading-normal">Agentix One Solution • AI Agents • Workflow Automation</span>
-            <span className="sr-only"> — </span>
-            <span className="mt-6 block">Your business, running <span className="relative inline-block whitespace-nowrap"><span className="relative text-teal">on AI.</span></span></span>
+            <span className="sr-only">Agentix One Solution — </span>
+            <span className="block">Your business, running <span className="relative inline-block whitespace-nowrap"><span className="relative text-teal">on AI.</span></span></span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-fg/85 sm:text-xl [text-wrap:pretty]">
             Agentix One Solution is an AI agency in Chennai, part of Stellar Agents. We build AI chatbots, workflow automation, websites, apps, LinkedIn outreach, cold-call agents and payment follow-up systems that save time and capture leads for growing businesses across India.
