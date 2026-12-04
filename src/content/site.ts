@@ -244,5 +244,6 @@ export const faqs: Faq[] = [
 export const whatsappUrl = (text = "") =>
   `https://wa.me/${site.contact.phone.tel.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
-/** Instagram profile link. Shown only when NEXT_PUBLIC_INSTAGRAM_URL is set to an instagram.com address. */
-export const instagramUrl = /^https:\/\/(www\.)?instagram\.com\//.test(process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "") ? (process.env.NEXT_PUBLIC_INSTAGRAM_URL as string) : "";
+/** Instagram profile link. NEXT_PUBLIC_INSTAGRAM_URL (an instagram.com address) overrides the default. */
+const INSTAGRAM_DEFAULT = "https://www.instagram.com/agentix.one.solution";
+export const instagramUrl = /^https:\/\/(www\.)?instagram\.com\//.test(process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "") ? (process.env.NEXT_PUBLIC_INSTAGRAM_URL as string) : INSTAGRAM_DEFAULT;
