@@ -147,7 +147,7 @@ export function HeroCenterpiece() {
         className="absolute inset-x-[28%] bottom-[10%] top-[8%] z-[2] cursor-pointer rounded-[40%] focus-visible:outline-4 focus-visible:outline-teal [-webkit-tap-highlight-color:transparent]"
       />
 
-      <span aria-hidden className="pointer-events-none absolute bottom-[1%] left-1/2 z-[4] -translate-x-1/2 whitespace-nowrap rounded-2xl border border-line bg-canvas px-3 py-1 text-center font-display text-[11px] font-bold uppercase tracking-[0.14em] shadow-brut-sm sm:rounded-full">
+      <span aria-hidden className="pointer-events-none absolute left-1/2 top-full z-[4] mt-2 -translate-x-1/2 whitespace-nowrap rounded-2xl border border-line bg-canvas px-3 py-1 text-center font-display text-[11px] font-bold uppercase tracking-[0.14em] shadow-brut-sm sm:rounded-full">
         <span className="anim-bob inline-block">
           <span className="text-teal">DARS</span>
           <span className="hidden sm:inline"> · Delicated Artificial Robotic System</span>
