@@ -4,25 +4,15 @@ import { LeadButton } from "./LeadModal";
 import { HeroCenterpiece } from "./HeroCenterpiece";
 import { ArrowRight } from "lucide-react";
 
-const vision = [
-  "Every hour spent on busywork is an hour not growing.",
-  "Customers answered the moment they message, day or night.",
-  "More hours in your day, more revenue in your month.",
-];
-
 export function Hero() {
   return (
     <section className="dots relative overflow-hidden border-b border-line">
       <div className="container grid min-h-[calc(100svh-72px)] items-center gap-[clamp(2.5rem,5vw,4rem)] py-[clamp(2.5rem,6vw,4.5rem)] lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <ul aria-label="Our vision" className="mb-6 w-fit max-w-full space-y-2 rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] font-semibold leading-snug text-teal sm:text-base">
-            {vision.map((v) => (
-              <li key={v} className="flex items-start gap-2.5">
-                <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal shadow-glow" />
-                <span>{v}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="mb-6 flex w-fit max-w-full items-start gap-2.5 rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] font-semibold leading-snug text-teal sm:text-base">
+            <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal shadow-glow" />
+            <span>Stop losing hours. Start turning them into revenue.</span>
+          </p>
           <h1 className="text-[clamp(2.9rem,6.4vw+0.6rem,5.75rem)] uppercase leading-[0.92]">
             <span className="sr-only">Agentix One Solution — </span>
             <span className="block">Your business, running <span className="relative inline-block whitespace-nowrap"><span className="relative text-teal">on AI.</span></span></span>
