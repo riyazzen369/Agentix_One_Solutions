@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { LEAVE_EVENT } from "@/lib/leave-nudge";
 
 /*
   Tapping the robot opens DARS's chat (name, business, interest, contact) and the robot wiggles.
@@ -30,6 +31,8 @@ export function useRobotCompanion() {
     window.clearTimeout(shakeTimer.current);
     setShake("");
     setOpen(false);
+    // If the chat was not finished, the "before you go" popup offers WhatsApp / Instagram.
+    window.dispatchEvent(new Event(LEAVE_EVENT));
   }, []);
 
   useEffect(() => () => window.clearTimeout(shakeTimer.current), []);

@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/content/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { LeaveNudge } from "@/components/LeaveNudge";
 import { StickyMobileCTA } from "@/components/StickyMobileCTA";
 import { LeadModalProvider } from "@/components/LeadModal";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer />
           <StickyMobileCTA />
+          <LeaveNudge />
         </LeadModalProvider>
         <RevealObserver />
         <JsonLd data={siteGraphLd()} />

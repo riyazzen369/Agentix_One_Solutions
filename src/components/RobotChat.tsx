@@ -4,21 +4,21 @@ import Link from "next/link";
 import { MessageCircle, Send } from "lucide-react";
 import { formOptions, instagramUrl, mailtoSupport, whatsappUrl } from "@/content/site";
 import { classifyContact } from "@/lib/chat-lead-schema";
+import { markChatDone, markChatStarted } from "@/lib/leave-nudge";
 import { buttonClass } from "./Button";
 import { LeadButton } from "./LeadModal";
 
 /*
   DARS's chat: name and place are typed; business, interest and the contact method are picked from buttons.
-  Only the WhatsApp number (or email) is typed again at the end, and that step can be skipped.
+  Only the WhatsApp number (or email) is typed again at the end. Nothing can be skipped; if the visitor closes the chat early, the "before you go" popup offers WhatsApp / Instagram.
   Answers are sent to /api/chat-lead (email + Zoho CRM, same pipeline as the contact form).
   If the visitor skips the contact step, or sending fails, they get the WhatsApp / Instagram links instead.
 */
 
 type Msg = { from: "bot" | "me"; text: string };
-type Step = "name" | "location" | "business" | "interest" | "contact" | "sending" | "sent" | "skipped" | "failed";
+type Step = "name" | "location" | "business" | "interest" | "contact" | "sending" | "sent" | "failed";
 
 const NO_BUSINESS = "I don't run one yet";
-const SKIP = "Skip";
 const LEARN = ["What AI can do for me", "AI chatbots", "Automation", "Building a website"];
 const BUSINESS_CHIPS = [NO_BUSINESS, ...formOptions.businessTypes];
 const SERVICE_CHIPS = formOptions.services;
@@ -63,6 +63,7 @@ export default function RobotChat() {
     reduce.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (!started.current) {
       started.current = true;
+      markChatStarted();
       void say("Hi, I'm DARS! 👋 What's your name?");
     }
     return () => { alive.current = false; };
@@ -89,9 +90,9 @@ export default function RobotChat() {
     setTyping(false);
     const name = data.current.name;
     if (!ok) { setStep("failed"); await say("Hmm, I couldn't pass that on just now. Please message us directly and we'll reply fast:"); return; }
-    if (contact) { setStep("sent"); await say(`Thanks, ${name}! Our team will reach out soon. Want to talk right now?`); return; }
-    setStep("skipped");
-    await say(`No worries, ${name}! You can reach us directly whenever you like:`);
+    markChatDone();
+    setStep("sent");
+    await say(`Thanks, ${name}! Our team will reach out soon. Want to talk right now?`);
   }
 
   async function answer(raw: string) {
@@ -104,9 +105,9 @@ export default function RobotChat() {
       me(v); setVal(""); setStep("location");
       await say(`Nice to meet you, ${d.name}! Where are you from?`);
     } else if (step === "location") {
-      d.location = v === SKIP ? "" : v.slice(0, 80);
+      d.location = v.slice(0, 80);
       me(v); setVal(""); setStep("business");
-      await say(d.location ? `${d.location}, lovely! What business do you run?` : "No problem! What business do you run?");
+      await say(`${d.location}, lovely! What business do you run?`);
     } else if (step === "business") {
       me(v); setStep("interest");
       if (v === NO_BUSINESS) { d.noBusiness = true; await say("No problem, everyone starts somewhere! What would you like to learn about AI?"); }
@@ -114,9 +115,8 @@ export default function RobotChat() {
     } else if (step === "interest") {
       d.interest = v.slice(0, 200);
       me(v); setStep("contact");
-      await say("Great pick! How can our team reach you? You can also skip this.");
+      await say("Great pick! How can our team reach you?");
     } else if (step === "contact") {
-      if (v === SKIP) { me(v); setVal(""); setMode(""); await finish(""); return; }
       if (v === SHARE_PHONE || v === SHARE_EMAIL) {
         me(v); setMode(v === SHARE_PHONE ? "phone" : "email");
         await say(v === SHARE_PHONE ? "Type your WhatsApp number below." : "Type your email below.");
@@ -124,7 +124,7 @@ export default function RobotChat() {
       }
       const c = classifyContact(v);
       if (!c || (mode === "phone" && !c.phone) || (mode === "email" && !c.email)) {
-        setErr(mode === "email" ? "That doesn't look like an email address. Try again, or tap Skip." : "That doesn't look like a 10-digit WhatsApp number. Try again, or tap Skip.");
+        setErr(mode === "email" ? "That doesn't look like an email address. Please try again." : "That doesn't look like a 10-digit WhatsApp number. Please try again.");
         return;
       }
       me(v); setVal("");
@@ -133,9 +133,9 @@ export default function RobotChat() {
   }
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void answer(val); };
-  const chips = typing ? [] : step === "location" ? [SKIP] : step === "business" ? BUSINESS_CHIPS : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? (mode ? [SKIP] : [SHARE_PHONE, SHARE_EMAIL, SKIP]) : [];
+  const chips = typing ? [] : step === "business" ? BUSINESS_CHIPS : step === "interest" ? (data.current.noBusiness ? LEARN : SERVICE_CHIPS) : step === "contact" ? (mode ? [] : [SHARE_PHONE, SHARE_EMAIL]) : [];
   const typed = step === "name" || step === "location" || (step === "contact" && mode !== "");
-  const done = step === "sent" || step === "skipped" || step === "failed";
+  const done = step === "sent" || step === "failed";
 
   return (
     <div>
