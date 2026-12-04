@@ -8,14 +8,14 @@ const config: Config = {
     container: { center: true, padding: "clamp(1rem, 4vw, 2.5rem)", screens: { "2xl": "1360px" } },
     extend: {
       colors: {
-        // Black + teal theme (matches stellaragents.in). All pairs below meet WCAG AA on base/surface.
+        // Black + neon purple theme (from the Agentix logo). The token is still called "teal" so every class keeps working; its value is now neon purple. All pairs meet WCAG AA on base/surface.
         canvas: "#050505",
         surface: "#0e0e0e",
         "surface-2": "#171717",
         fg: "#f5f5f5",
         muted: "#a3a3a3",
         line: "#2a2a2a",
-        teal: { DEFAULT: "#2dd4bf", soft: "#99f6e4", deep: "#0f766e" },
+        teal: { DEFAULT: "#bb4eff", soft: "#e0b3ff", deep: "#7a1fd6" },
       },
       fontFamily: {
         display: ["var(--font-grotesk)", '"Grotesk Rupee"', "system-ui", "sans-serif"],

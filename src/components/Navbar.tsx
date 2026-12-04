@@ -6,18 +6,25 @@ import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
 import { nav, site, PARENT_URL } from "@/content/site";
 import { buttonClass } from "./Button";
 import { LeadButton } from "./LeadModal";
-import { LogoMark } from "./LogoMark";
 import { cn } from "@/lib/cn";
 
-export function Logo({ className, dark }: { className?: string; dark?: boolean }) {
+export function Logo({ className }: { className?: string; dark?: boolean }) {
   return (
     <Link href="/" className={cn("flex min-h-[44px] items-center gap-3 font-display font-bold uppercase leading-none", className)} aria-label={`${site.name} home`}>
-      <span aria-hidden className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-current bg-[#0B0B10]", dark ? "" : "shadow-brut-sm")}>
-        <LogoMark className="h-8 w-8" />
-      </span>
+      {/* The Agentix mark (cropped from the brand artwork, transparent WebP). The link label carries the name, so the image is decorative. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/agentix-logo-mark-88.webp"
+        srcSet="/brand/agentix-logo-mark-88.webp 1x, /brand/agentix-logo-mark-176.webp 2x"
+        width={39}
+        height={44}
+        alt=""
+        decoding="async"
+        className="h-11 w-auto shrink-0"
+      />
       <span className="flex flex-col gap-1">
         <span className="text-[17px] tracking-[0.14em] sm:text-lg">Agentix</span>{" "}
-        <span className={cn("text-[9px] font-semibold tracking-[0.34em] sm:text-[10px]", dark && "text-teal")}>One Solution</span>
+        <span className="text-[9px] font-semibold tracking-[0.34em] text-teal sm:text-[10px]">One Solution</span>
       </span>
     </Link>
   );

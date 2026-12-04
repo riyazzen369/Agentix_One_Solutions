@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "Book a Free AI Growth Call",
-  description: "Contact Agentix One Solution in Chennai. Tell us what to automate and get a practical AI growth plan.",
+  description: "Contact Agentix One Solution in Chennai. Tell us what you want to automate and get a practical AI growth plan, with a free call to talk it through.",
   path: "/contact",
 });
 

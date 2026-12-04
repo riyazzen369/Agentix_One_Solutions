@@ -8,7 +8,7 @@ const contactLine = `Contact us through the form on our Contact page or at ${sit
 export const legalDocs = {
   "privacy-policy": {
     title: "Privacy Policy",
-    description: "How Agentix One Solution collects, uses, stores and protects personal information shared through this website.",
+    description: "How Agentix One Solution collects, uses, stores and protects personal information shared through this website. Read the full privacy policy here.",
     intro: `This Privacy Policy explains how ${site.name} ("we", "us", "our") collects and uses personal information when you visit this website or contact us. We aim to handle personal data in line with applicable Indian law, including the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023, to the extent applicable.`,
     sections: [
       { h: "Information we collect", list: ["Details you submit in our forms: name, business name, phone number, email, business type, service needed, preferred call type, what you have previously spent on services and message.", "Messages you send us by email.", "Basic technical data such as browser type, device and pages visited, if analytics are enabled.", "Project information you share with us during an engagement."] },
@@ -44,7 +44,7 @@ export const legalDocs = {
   },
   "refund-cancellation-policy": {
     title: "Refund & Cancellation Policy",
-    description: "How cancellations, refunds and retainer terminations work for Agentix One Solution projects and monthly services.",
+    description: "How cancellations, refunds and retainer terminations work for Agentix One Solution projects and monthly services. Read the full policy here.",
     intro: "We want every project to start with clear expectations. This policy explains how cancellations and refunds are handled. The SOW for your project may include specific terms that take priority.",
     sections: [
       { h: "Before your project is scheduled", p: ["If you cancel after paying the advance but before your project has been scheduled, we will refund the advance less any non-refundable third-party costs already incurred."] },
@@ -57,7 +57,7 @@ export const legalDocs = {
   },
   "cookie-policy": {
     title: "Cookie Policy",
-    description: "What cookies and similar technologies the Agentix One Solution website uses and how you can control them.",
+    description: "What cookies and similar technologies the Agentix One Solution website uses and how you can control them. Read the full cookie policy here.",
     intro: "Cookies are small text files stored on your device by websites you visit. This policy explains how this website uses them.",
     sections: [
       { h: "Cookies we use", p: ["This website currently uses only technically necessary storage required for the site to function. We do not use advertising cookies. We will update this section if analytics or marketing tools are added."] },
@@ -69,7 +69,7 @@ export const legalDocs = {
   },
   disclaimer: {
     title: "Disclaimer",
-    description: "General information disclaimer for the Agentix One Solution website, pricing, AI services and template documentation.",
+    description: "General information disclaimer for the Agentix One Solution website, pricing, AI services and template documentation. Read the full disclaimer here.",
     intro: "The information on this website is provided for general information purposes only.",
     sections: [
       { h: "No guarantees", p: ["We do not guarantee specific results, including lead volume, sales, revenue, rankings, response rates or return on investment. Outcomes depend on many factors, including your market, offer, data quality and how systems are used."] },

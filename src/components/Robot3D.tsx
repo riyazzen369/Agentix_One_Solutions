@@ -12,8 +12,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
   Plain three.js, no animation library.
 */
 
-const TEAL = new THREE.Color("#2dd4bf");
-const TEAL_HOT = new THREE.Color("#2dd4bf").multiplyScalar(2.2);
+const TEAL = new THREE.Color("#bb4eff");
+const TEAL_HOT = new THREE.Color("#bb4eff").multiplyScalar(2.2);
 
 type PlateSpec = { w: number; h: number; d: number; z: number; r: number; tone: string };
 const PLATES: PlateSpec[] = [
@@ -72,11 +72,11 @@ function panelTexture(cols: number) {
 function drawFace(g: CanvasRenderingContext2D, face: Face, look: number, tick = 0) {
   const W = 384, H = 192;
   g.shadowBlur = 0;
-  g.fillStyle = "#020b0a";
+  g.fillStyle = "#0a020f";
   g.fillRect(0, 0, W, H);
-  g.shadowColor = "#2dd4bf";
+  g.shadowColor = "#bb4eff";
   g.shadowBlur = 16;
-  g.strokeStyle = g.fillStyle = "#6ff2de";
+  g.strokeStyle = g.fillStyle = "#d9a6ff";
   g.lineCap = "round";
   g.lineWidth = 13;
   const dx = face === "think" ? 14 : look * 8;
@@ -101,10 +101,10 @@ function drawFace(g: CanvasRenderingContext2D, face: Face, look: number, tick = 
     for (let r = 0; r < rows; r++) {
       const line = CODE_LINES[(first + r) % CODE_LINES.length];
       const y = r * LH + LH / 2 - off;
-      g.fillStyle = r === rows - 2 ? "#e6fffb" : /^\s*(const|let|if|for|await|return|export)/.test(line) ? "#a7fff0" : "#4fe0c8";
+      g.fillStyle = r === rows - 2 ? "#f6e9ff" : /^\s*(const|let|if|for|await|return|export)/.test(line) ? "#e3bdff" : "#b565ff";
       g.fillText(line, 14 + (r % 3) * 6, y);
     }
-    if (Math.floor(tick / 6) % 2 === 0) { g.fillStyle = "#e6fffb"; g.fillRect(14, H - LH * 1.5 - off + 4, 10, 16); }
+    if (Math.floor(tick / 6) % 2 === 0) { g.fillStyle = "#f6e9ff"; g.fillRect(14, H - LH * 1.5 - off + 4, 10, 16); }
   } else if (face === "happy") {
     for (const x of ex) { g.beginPath(); g.arc(x, 86, 26, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
     g.beginPath(); g.arc(192, 98, 62, 0, Math.PI); g.closePath(); g.fill();
@@ -125,7 +125,7 @@ function drawFace(g: CanvasRenderingContext2D, face: Face, look: number, tick = 
   }
   // LED-matrix mask: thin dark gaps in a regular grid.
   g.shadowBlur = 0;
-  g.fillStyle = "rgba(2,11,10,0.62)";
+  g.fillStyle = "rgba(10,2,15,0.62)";
   for (let x = 0; x < W; x += 6) g.fillRect(x, 0, 1.4, H);
   for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 1.4);
 }
@@ -145,18 +145,18 @@ function nameTexture() {
     let x = (c.width - total) / 2;
     [...text].forEach((ch, i) => { g.fillText(ch, x, y); x += widths[i] + gap; });
   };
-  g.shadowColor = "#2dd4bf"; g.shadowBlur = 10;
-  spaced("DARS", 92, 96, 26, "#5eead4");
+  g.shadowColor = "#bb4eff"; g.shadowBlur = 10;
+  spaced("DARS", 92, 96, 26, "#d9a6ff");
   g.shadowBlur = 0;
-  g.fillStyle = "rgba(94,234,212,0.55)"; g.fillRect(40, 112, c.width - 80, 2);
-  spaced("DELICATED ARTIFICIAL ROBOTIC SYSTEM", 142, 17, 3.2, "rgba(190,250,240,0.8)");
+  g.fillStyle = "rgba(217,166,255,0.55)"; g.fillRect(40, 112, c.width - 80, 2);
+  spaced("DELICATED ARTIFICIAL ROBOTIC SYSTEM", 142, 17, 3.2, "rgba(236,214,255,0.85)");
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
   return t;
 }
 
-function glowTexture(color = "45,212,191") {
+function glowTexture(color = "187,78,255") {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const g = c.getContext("2d")!;
@@ -258,7 +258,7 @@ export default function Robot3D({ shake, onReady, onFail }: { shake: boolean; on
     let cursor = -totalW / 2;
     const footMat = track(new THREE.MeshStandardMaterial({ color: "#151719", metalness: 0.8, roughness: 0.45 }));
     const seamMat = track(new THREE.MeshBasicMaterial({ color: TEAL_HOT, toneMapped: false }));
-    const glassMat = track(new THREE.MeshPhysicalMaterial({ color: "#05080a", metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 }));
+    const glassMat = track(new THREE.MeshPhysicalMaterial({ color: "#07050b", metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 }));
     const metal = (tone: string, tex: THREE.Texture) => {
       const mat: THREE.MeshStandardMaterial = small
         ? new THREE.MeshStandardMaterial({ color: tone, metalness: 1, roughness: 0.42 })

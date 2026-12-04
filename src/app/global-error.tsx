@@ -9,7 +9,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           <div style={{ maxWidth: 520 }}>
             <h1 style={{ fontSize: "2.5rem", textTransform: "uppercase", margin: 0 }}>Something went wrong</h1>
             <p style={{ fontSize: "1.1rem" }}>Please try again in a moment.</p>
-            <button type="button" onClick={reset} style={{ padding: "0.9rem 1.4rem", fontWeight: 700, background: "#2dd4bf", color: "#050505", border: "1px solid #2dd4bf", borderRadius: 8, cursor: "pointer" }}>
+            <button type="button" onClick={reset} style={{ padding: "0.9rem 1.4rem", fontWeight: 700, background: "#bb4eff", color: "#050505", border: "1px solid #bb4eff", borderRadius: 8, cursor: "pointer" }}>
               Try again
             </button>
           </div>
