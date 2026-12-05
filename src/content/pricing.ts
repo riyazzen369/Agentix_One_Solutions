@@ -59,7 +59,7 @@ export const websiteEstimateNote = "Domain and hosting are billed separately: se
 
 export const websiteBillable = [
   ".in domain: ₹800 – ₹1,000 (1st year) | .com domain: ₹1,300 – ₹1,500 (1st year)",
-  "Hosting: free (Vercel/Netlify) until limits are exceeded",
+  "Hosting: depends on your requirements, consult our expert",
   "Annual renewals (domain, email) apply",
 ];
 
