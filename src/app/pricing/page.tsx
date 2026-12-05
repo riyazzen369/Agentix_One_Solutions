@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "AI Automation & Website Pricing",
-  description: "Starting prices in INR for websites, apps, AI chatbots, workflow automation and monthly AI retainers. GST extra; final quote in a written SOW.",
+  description: "Starting prices in INR for websites, apps, AI chatbots, automation and AI retainers. GST included on website plans; final quote in a written SOW.",
   path: "/pricing",
 });
 
@@ -23,7 +23,7 @@ export default async function PricingPage() {
   const tables = priceTables;
   return (
     <>
-      <PageHeader eyebrow="Pricing" title="Simple pricing. No hidden costs." text={`${PRICE_NOTE} GST and third-party costs are extra — see the notes below.`} />
+      <PageHeader eyebrow="Pricing" title="Simple pricing. No hidden costs." text={`${PRICE_NOTE} Website plan prices include GST. GST on other services and third-party costs are extra — see the notes below.`} />
 
       <section aria-labelledby="web-plans" className="container py-16 sm:py-20">
         <SectionHeading id="web-plans" eyebrow="Websites" title="Choose your website building plan" text="Get your business online and ready to grow." />

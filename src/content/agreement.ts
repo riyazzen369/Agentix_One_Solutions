@@ -80,13 +80,13 @@ export const msaClauses: Clause[] = [
   {
     id: "clause-4",
     title: "Fees, payment terms & taxes",
-    summary: "40–50% advance for projects, retainers paid in advance, GST extra where applicable.",
+    summary: "40–50% advance for projects, retainers paid in advance, GST extra where applicable (website plan prices include GST).",
     list: [
       "Fees are as set out in the approved SOW or invoice.",
       "Development projects: a 40–50% advance on signing, which is non-refundable once work is scheduled; the balance is due on staging approval, before live deployment and source-code handover.",
       "Monthly retainers: 100% payable in advance on or before the 1st of each billing month.",
       "Invoices are due by the date stated on the invoice. Overdue amounts may attract interest as stated in the SOW or invoice, or as the law allows. Work or active automations may be paused if payment is late.",
-      "Fees exclude GST, which is added where applicable. If the Client deducts TDS under applicable income-tax law, the Client will deposit it on time and share the TDS certificate.",
+      "Fees exclude GST, which is added where applicable, except that website plan prices include GST unless the SOW says otherwise. If the Client deducts TDS under applicable income-tax law, the Client will deposit it on time and share the TDS certificate.",
     ],
   },
   {

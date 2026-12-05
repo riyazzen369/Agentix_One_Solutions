@@ -56,7 +56,7 @@ export const signDocs: SignDoc[] = [
         list: [
           "Fees are as agreed in the SOW or quotation. An advance is payable before work starts and is non-refundable once work is scheduled. The balance is due on approval of the preview version and before the live launch and handover of access.",
           "Invoices are due by the date stated on the invoice. Overdue amounts may carry interest as stated in the invoice or as the law allows. Work may pause if payment is late.",
-          "Fees exclude GST, which is added where applicable. If the Client deducts TDS, the Client deposits it on time and shares the certificate.",
+          "Fees exclude GST, which is added where applicable, except that website plan prices include GST unless the SOW says otherwise. If the Client deducts TDS, the Client deposits it on time and shares the certificate.",
         ],
       },
       {

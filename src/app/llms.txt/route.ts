@@ -13,7 +13,7 @@ export function GET() {
 - [Services overview](${u}/services): the seven services we offer
 ${services.map((s) => `- [${s.title}](${u}/services/${s.slug}): ${s.short}`).join("\n")}
 - [AI automations](${u}/ai-automations): workflow, WhatsApp, CRM and follow-up use cases
-- [Pricing](${u}/pricing): starting prices in INR; GST as applicable
+- [Pricing](${u}/pricing): starting prices in INR; website plans include GST, other services GST as applicable
 
 ## Company
 - [Process](${u}/process): from free AI growth call to launch

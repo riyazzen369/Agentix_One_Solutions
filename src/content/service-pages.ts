@@ -57,6 +57,6 @@ export function serviceFaq(s: Service): Faq[] {
     { q: `Who is ${s.title} for?`, a: s.who },
     { q: `What is included in ${s.title}?`, a: `${s.included.join("; ")}.` },
     { q: `How long does ${s.title} take?`, a: `Typical timeline: ${s.timeline}. Each project's timeline is confirmed in its written scope.` },
-    { q: `How much does ${s.title} cost?`, a: `${s.price}. ${PRICE_NOTE} GST will be added as applicable.` },
+    { q: `How much does ${s.title} cost?`, a: `${s.price}. ${PRICE_NOTE} ${s.title === "Website & App Development" ? "Website plan prices include GST; GST on app development will be added as applicable." : "GST will be added as applicable."}` },
   ];
 }

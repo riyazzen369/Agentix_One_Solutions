@@ -233,7 +233,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   { q: "Are the prices on this site final?", a: "No. All prices are starting prices. Your final quote depends on scope, integrations, and complexity, and is confirmed in writing in the Statement of Work before work begins." },
   { q: "Are third-party costs included?", a: "No. Hosting, domain, WhatsApp Business API, OpenAI/API usage, SMS, calling minutes, and premium tools are billed separately by the respective providers." },
-  { q: "Is GST included?", a: "GST will be added as applicable." },
+  { q: "Is GST included?", a: "Website plan prices include GST. For other services, GST will be added as applicable." },
   { q: "How does payment work?", a: "A 40–50% advance is required to begin projects, and the balance is due at milestones defined in your SOW. Retainers are billed in advance each month. Every project is covered by a signed Master Service Agreement and SOW." },
   { q: "Do retainers include new development?", a: "Retainers cover support and optimization, not unlimited new development. New features or systems are scoped and quoted separately." },
   { q: "Who owns the work after the project?", a: "Ownership of deliverables is defined in your SOW. Typically, ownership of custom deliverables transfers to you once full payment is received; third-party tools remain under their own licences." },

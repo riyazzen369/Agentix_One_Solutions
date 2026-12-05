@@ -30,7 +30,7 @@ SOW and legal documents are **not** a service: they are part of the Terms & Cond
 
 Each service has: what it is, who it is for, what is included, business outcome, typical timeline, starting price, custom-quote CTA. Timelines other than the website plans are estimates and should be confirmed against delivery capacity.
 
-## Pricing (all prices are **starting prices**, GST extra)
+## Pricing (all prices are **starting prices**; website plan prices include GST, all other services GST extra)
 
 > Prices are now changed in code only (`src/content/pricing.ts`, mirrored in `site.ts`) — the `/admin` page was removed in the Zoho version (2 Dec 2026). Ask Claude to make the change, then publish `main`.
 

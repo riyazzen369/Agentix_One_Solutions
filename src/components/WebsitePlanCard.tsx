@@ -14,7 +14,7 @@ export function WebsitePlanCard({ plan }: { plan: WebsitePlan }) {
       <h3 className="mt-1 text-2xl">{plan.tag}</h3>
       <p className="mt-2 text-[15px] text-fg/80">{plan.audience}</p>
       <p className="mt-5 font-display text-5xl font-bold tracking-tight">{plan.price}</p>
-      <p className="mt-1 text-xs font-medium text-muted">Package fee. Final quote depends on scope and complexity.</p>
+      <p className="mt-1 text-xs font-medium text-muted">Package fee, GST included. Final quote depends on scope and complexity.</p>
 
       <h4 className="eyebrow mt-6 border-t border-line pt-5">Features &amp; inclusions</h4>
       <ul className="mt-3 space-y-2.5">
