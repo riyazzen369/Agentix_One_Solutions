@@ -55,7 +55,7 @@ export const websitePlans: WebsitePlan[] = [
   },
 ];
 
-export const websiteEstimateNote = "First year, with .in domain & free hosting.";
+export const websiteEstimateNote = "Domain and hosting are billed separately: see the notes below, and consult our expert for your requirements.";
 
 export const websiteBillable = [
   ".in domain: ₹800 – ₹1,000 (1st year) | .com domain: ₹1,300 – ₹1,500 (1st year)",

@@ -44,7 +44,7 @@ Standard line shown with prices: *"Starting price. Final quote depends on scope,
 | **Plan B — Complete online store** (recommended) | ₹9,999 | Fully functional store + payments | Home, Shop, Product, About, Contact & Policies, simple admin, WhatsApp order alerts, Razorpay, basic SEO, analytics, 1 month support | Razorpay | Simple admin + handover | 20 uploaded | ₹10,799 – ₹12,000 |
 | Plan C — Advanced e-commerce & CMS | ₹12,000 | Orders/payments + advanced admin | Everything in B + expanded admin, 3 months support | Razorpay | Advanced + handover | 30 uploaded | ₹12,800 – ₹14,000 |
 
-\*First year, with a .in domain and free hosting. Separately billable: .in domain ₹800–1,000 (1st year), .com ₹1,300–1,500 (1st year); hosting free on Vercel/Netlify until limits are exceeded; annual renewals (domain, email) apply.
+\*Domain and hosting are billed separately: see the notes below the plans and consult our expert for your requirements. Separately billable: .in domain ₹800–1,000 (1st year), .com ₹1,300–1,500 (1st year); hosting free on Vercel/Netlify until limits are exceeded; annual renewals (domain, email) apply.
 
 **All other services are priced 30% below the original brief** (rounded to the nearest rupee). This reduction was applied on the owner's instruction; it was not validated against market research.
 
