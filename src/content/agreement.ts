@@ -64,7 +64,7 @@ export const msaClauses: Clause[] = [
     title: "Third-party tools, APIs & hosting",
     summary: "Domains, hosting, API and platform costs are paid directly by you, in your name.",
     list: [
-      "Unless the SOW says otherwise, third-party costs — domain names, cloud hosting (e.g. Vercel, Netlify, AWS), app store developer accounts, paid plugins, AI usage (e.g. OpenAI), automation platforms (e.g. Make, Zapier, n8n) and the WhatsApp Business API — are paid directly by the Client using the Client's own payment method and accounts.",
+      "Unless the SOW says otherwise, third-party costs — domain names, cloud hosting (e.g. AWS), app store developer accounts, paid plugins, AI usage (e.g. OpenAI), automation platforms (e.g. Make, Zapier, n8n) and the WhatsApp Business API — are paid directly by the Client using the Client's own payment method and accounts.",
       "The Service Provider is not responsible for interruptions caused by third-party API changes, rate limits, plan or tier changes, or payment failures on the Client's external accounts.",
     ],
   },
